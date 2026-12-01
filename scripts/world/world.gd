@@ -29,6 +29,7 @@ func _open_menu() -> void:
 var camera: Camera2D
 
 func _ready():
+	Sound.play_music_context("world")
 	for enemy in get_tree().get_nodes_in_group("overworld_enemy"):
 		enemy.defeated.connect(_on_enemy_defeated)
 

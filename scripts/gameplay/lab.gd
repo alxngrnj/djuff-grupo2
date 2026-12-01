@@ -14,13 +14,31 @@ var prompt: Label
 var player: CharacterBody2D
 var interactables: Dictionary
 @onready var dialogue_manager: DialogueManager = $DialogueManager
+@onready var computer_exclamation: Label = $Interactables/ComputerExclamation
+@onready var supplies_exclamation: Label = $Interactables/SuppliesExclamation
+
+var _computer_hint_elapsed := 0.0
+var _computer_hint_origin_y := 0.0
+var _supplies_hint_elapsed := 0.0
+var _supplies_hint_origin_y := 0.0
 
 func _ready() -> void:
+	Sound.play_music_context("indoor")
 	player = $PlayerLena
+	_computer_hint_origin_y = computer_exclamation.position.y
+	_supplies_hint_origin_y = supplies_exclamation.position.y
 	_register_interactables()
 	_create_interface()
+	_update_supplies_exclamation()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if computer_exclamation.visible:
+		_computer_hint_elapsed += delta
+		computer_exclamation.position.y = _computer_hint_origin_y + sin(_computer_hint_elapsed * 3.2) * 7.0
+	if supplies_exclamation.visible:
+		_supplies_hint_elapsed += delta
+		supplies_exclamation.position.y = _supplies_hint_origin_y + sin(_supplies_hint_elapsed * 3.2) * 7.0
+
 	if active_interaction != "":
 		return
 
@@ -64,6 +82,9 @@ func _is_interactable_available(object_name: String) -> bool:
 	if object_name == "ingredients":
 		return mission_read and friends_called.size() == 3
 	return true
+
+func _update_supplies_exclamation() -> void:
+	supplies_exclamation.visible = _is_interactable_available("ingredients") and not supplies_collected
 
 func _register_interactables() -> void:
 	for object_node in $Interactables.get_children():
@@ -140,6 +161,7 @@ func _interact(target: String) -> void:
 
 func _show_computer() -> void:
 	active_interaction = "computer"
+	computer_exclamation.hide()
 	dialogue_manager.show_interaction("Computador", "Selecione uma opção para continuar.")
 	contacts_box.hide()
 	computer_navigation.show()
@@ -149,6 +171,7 @@ func _show_computer() -> void:
 
 func _show_quest() -> void:
 	mission_read = true
+	_update_supplies_exclamation()
 	dialogue_manager.update_interaction("Pedido da missão", "Reúna Kai, Sebastião e Sera. Depois, pegue os suprimentos na mesa de ingredientes.")
 	contacts_box.hide()
 	computer_navigation.hide()
@@ -173,6 +196,7 @@ func _show_contacts() -> void:
 func _invite_friend(contact: String) -> void:
 	if contact not in friends_called:
 		friends_called.append(contact)
+	_update_supplies_exclamation()
 	_show_contacts()
 
 func _collect_supplies() -> void:
@@ -186,6 +210,7 @@ func _collect_supplies() -> void:
 		_show_message("Mesa de ingredientes", "Ainda falta chamar todos os amigos antes de preparar os suprimentos.")
 		return
 	supplies_collected = true
+	_update_supplies_exclamation()
 	_show_message("Mesa de ingredientes", "Você separou os ingredientes necessários para a missão.")
 
 func _use_door() -> void:

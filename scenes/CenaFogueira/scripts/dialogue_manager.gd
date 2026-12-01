@@ -62,6 +62,9 @@ func close_interaction() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_interaction_active:
+		if event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			close_interaction()
 		return
 	#dialogo não está ativado
 	if not is_dialogue_active: #verifica se o dialogo está ativo

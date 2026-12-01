@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cv830nvsg2o4q" path="res://scenes/player.tscn" id="2_jb4g5"]
 [ext_resource type="Texture2D" uid="uid://ctqgmini0pugq" path="res://assets/pixel_cyberpunk_interior_free_1.0.1/pixel-cyberpunk-interior.png" id="2_t6rqj"]
 [ext_resource type="PackedScene" uid="uid://p5wa6sh0aq3p" path="res://scenes/CenaFogueira/dialogue_manager.tscn" id="4_dialogue"]
+[ext_resource type="FontFile" uid="uid://66ax5md5lblx" path="res://assets/fonts/Cyberphont/Cyberphont 2.0.ttf" id="font_exclamation"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_suw2g"]
 shader = ExtResource("2_03bqk")
@@ -592,7 +593,7 @@ region = Rect2(352.7032, 95.579765, 23.463562, 30.465813)
 size = Vector2(239, 49)
 
 [node name="Lab" type="Node2D" unique_id=1676310357]
-process_mode = 3
+process_mode = 1
 script = ExtResource("1_8au1k")
 
 [node name="Environment" type="CanvasLayer" parent="." unique_id=643788285]
@@ -713,6 +714,39 @@ offset_right = 412.0
 offset_bottom = 446.0
 text = "Computador"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ComputerExclamation" type="Label" parent="Interactables"]
+z_index = 10
+offset_left = 328.0
+offset_top = 230.0
+offset_right = 376.0
+offset_bottom = 284.0
+theme_override_colors/font_color = Color(1, 0.8, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("font_exclamation")
+theme_override_font_sizes/font_size = 44
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SuppliesExclamation" type="Label" parent="Interactables"]
+visible = false
+z_index = 10
+offset_left = 776.0
+offset_top = 286.0
+offset_right = 824.0
+offset_bottom = 340.0
+theme_override_colors/font_color = Color(1, 0.8, 0.24, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("font_exclamation")
+theme_override_font_sizes/font_size = 44
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Ingredients" type="Sprite2D" parent="Interactables" unique_id=1475598403]

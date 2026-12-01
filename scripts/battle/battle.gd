@@ -311,6 +311,7 @@ func _do_jump(action: BattleAction) -> void:
 	await player.move_to(target.position + Vector2(64.0, 0.0), 0.45)
 	player.hold_pose("attack", 0)
 	var land := target.position + Vector2(0.0, -target.head_height)
+	Sound.play_sfx_file("jump")
 	# Sem await: o pulo acontece enquanto o command espera o aperto.
 	player.hop_to(land, 0.55, 56.0, true)
 	var result: ActionCommand.Resultado = await _command.timing_sincronizado(player.impact)
@@ -331,6 +332,7 @@ func _do_melee(action: BattleAction) -> void:
 	player.play_anim("idle")
 	var result: ActionCommand.Resultado = await _command.timing_barra(1.1, 0.72, 0.045, 0.11)
 	player.play_anim("attack")
+	Sound.play_sfx_file("slash")
 	await _wait(SWORD_HIT_TIME)
 	_hit_enemy(target, _player_damage(action, result, target), result)
 	await _hitstop(0.05)
@@ -350,6 +352,7 @@ func _do_ranged(action: BattleAction) -> void:
 	var result: ActionCommand.Resultado = await _command.apertar_varias(2.0, 12)
 	_stop_charge_effect()
 	player.play_anim("attack")
+	Sound.play_sfx_file("ranged")
 	await _wait(SWORD_HIT_TIME)
 	for t in targets:
 		_fire_projectile(t)
@@ -368,6 +371,7 @@ func _do_support(action: BattleAction) -> void:
 	await _wait(0.25)
 	var result: ActionCommand.Resultado = await _command.timing_barra(1.4, 0.7, 0.07, 0.16)
 	var amount := action.power + _bonus(result)
+	Sound.play_sfx_file("support")
 	# Cura quem usou e, além dele, o aliado com menos vida (se houver outro).
 	var targets: Array[Battler] = [player]
 	var other: Battler = _lowest_hp_ally(player)

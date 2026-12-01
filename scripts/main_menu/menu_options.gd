@@ -4,6 +4,7 @@ extends VFlowContainer
 @export var settings_scene:PackedScene
 
 func _ready() -> void:
+	Sound.play_music_context("menu")
 	get_children()[0].grab_focus()
 	
 	if !OS.has_feature("pc"):
