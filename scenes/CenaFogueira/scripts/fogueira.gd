@@ -187,13 +187,7 @@ func transicionar_para_cena(caminho_cena: String) -> void:
 		
 	transicionando = true
 	show_buttons(false)
-	
-	var tween_saida = create_tween()
-	tween_saida.tween_property(fade_rect, "color:a", 1.0, 2.0)
-	# Abaixa o volume em paralelo com o escurecimento da tela
-	#if som_ambiente:
-		#tween_saida.parallel().tween_property(som_ambiente, "volume_db", -80.0, 2.0)
-	tween_saida.finished.connect(func(): get_tree().change_scene_to_file(caminho_cena))
+	await SceneTransition.change_to_file(caminho_cena)
 
 
 func _exit_tree() -> void:
