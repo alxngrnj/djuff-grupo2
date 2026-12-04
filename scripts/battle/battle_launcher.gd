@@ -37,7 +37,7 @@ func start_battle(encounter: BattleEncounter) -> String:
 
 	if result == "defeat":
 		PlayerData.reset_after_defeat()
-		get_tree().change_scene_to_file(Global.SCENE_MAIN_MENU)
+		SceneTransition.change_to_file(Global.SCENE_MAIN_MENU)
 	elif world != null and is_instance_valid(world):
 		world.process_mode = Node.PROCESS_MODE_INHERIT
 

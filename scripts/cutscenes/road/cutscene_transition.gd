@@ -17,11 +17,11 @@ var car_base_position: Vector2
 func _ready() -> void:
 	car_base_position = car.position
 	
-	if next_scene == null:
+	if next_scene.is_empty():
 		return
 		
 	await get_tree().create_timer(duration).timeout
-	get_tree().change_scene_to_file(next_scene)
+	SceneTransition.change_to_file(next_scene)
 
 
 func _process(delta: float) -> void:

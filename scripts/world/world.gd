@@ -87,4 +87,4 @@ func _check_remaining_enemies() -> void:
 
 	if not _transitioning_to_campfire:
 		_transitioning_to_campfire = true
-		get_tree().change_scene_to_file(CAMPFIRE_SCENE_PATH)
+		await SceneTransition.change_to_file(CAMPFIRE_SCENE_PATH, false)

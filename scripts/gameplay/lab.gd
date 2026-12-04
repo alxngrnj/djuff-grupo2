@@ -129,7 +129,7 @@ func _interact(target: String) -> void:
 		"ingredients":
 			_collect_supplies()
 		"portrait":
-			var portrait_position: Vector2 = interactables["computer"].position + Vector2(0, 70)
+			var portrait_position: Vector2 = interactables["computer"].position + Vector2(55, 0)
 			interactables["portrait"].sprite.position = portrait_position
 			interactables["portrait"].position = portrait_position
 			$Interactables/PortraitLabel.position = portrait_position + Vector2(-80, 55)
@@ -192,7 +192,9 @@ func _use_door() -> void:
 	if friends_called.size() < 3 or not supplies_collected:
 		_show_message("Porta", "A porta está fechada. Chame os três amigos e pegue os suprimentos.")
 		return
-	get_tree().change_scene_to_file(NEXT_SCENE)
+	$Interactables/Door.region_rect = Rect2(243.0, 242.0, 42.0, 46.0)
+	await get_tree().create_timer(1.0).timeout
+	await SceneTransition.change_to_file(NEXT_SCENE)
 
 func _show_message(title: String, message: String) -> void:
 	active_interaction = "message"

@@ -13,8 +13,8 @@ func _on_quit_pressed() -> void:
 	get_tree().quit()
 
 func _on_settings_pressed() -> void:
-	get_tree().change_scene_to_packed(settings_scene)
+	SceneTransition.change_to_file(settings_scene.resource_path)
 
-func _on_start_pressed():
-	get_tree().change_scene_to_file("res://scenes/gameplay/lab.tscn")
+func _on_start_pressed() -> void:
 	Global.reset_progress()
+	SceneTransition.change_to_file("res://scenes/gameplay/lab.tscn")
