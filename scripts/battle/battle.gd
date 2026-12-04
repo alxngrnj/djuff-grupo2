@@ -190,8 +190,10 @@ func _outro(result: String) -> void:
 		for m in _alive_party():
 			m.play_anim("idle")
 		_show_banner("VITÓRIA!", Color.GOLD)
+		Sound.play_sfx_file("victory")
 	else:
 		_show_banner("DERROTA...", Color(1.0, 0.4, 0.4))
+		Sound.play_sfx_file("defeat")
 	await _wait(1.4)
 	await _fade(1.0, 0.4)
 

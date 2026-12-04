@@ -34,7 +34,7 @@ var final_id: int = 1
 
 
 func _ready() -> void:
-	Sound.play_music_context("outdoor")
+	Sound.play_music_context("campfire")
 	# Escala 1.0 nessa cena
 	escala_original = get_window().content_scale_factor
 	get_window().content_scale_factor = 1.0

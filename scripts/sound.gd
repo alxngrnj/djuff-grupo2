@@ -3,24 +3,23 @@ extends Node
 
 const MUSIC_TRACKS := {
 	"menu": [
-		"res://assets/audio/musicas/tela_inicial(A).mp3",
-		"res://assets/audio/musicas/tela_inicial(B).mp3",
+		"res://assets/audio/musicas/Tela_Inicial.mp3",
 	],
 	"world": [
-		"res://assets/audio/musicas/mapa_mundo(A).mp3",
-		"res://assets/audio/musicas/mapa_mundo(B).mp3",
+		"res://assets/audio/musicas/Tema_Exterior.mp3",
 	],
 	"battle": [
-		"res://assets/audio/musicas/batalha_normal(A).mp3",
-		"res://assets/audio/musicas/batalha_normal(B).mp3",
+		"res://assets/audio/musicas/BatalhaA.mp3",
+		"res://assets/audio/musicas/BatalhaB.mp3",
 	],
 	"indoor": [
-		"res://assets/audio/musicas/area_interna(A).mp3",
-		"res://assets/audio/musicas/area_interna(B).mp3",
+		"res://assets/audio/musicas/Tema_Lab.mp3",
 	],
-	"outdoor": [
-		"res://assets/audio/musicas/area_externa(A).mp3",
-		"res://assets/audio/musicas/area_externa(B).mp3",
+	"road": [
+		"res://assets/audio/musicas/Cena_Estrada.mp3",
+	],
+	"campfire": [
+		"res://assets/audio/musicas/Tema_Fogueira.mp3",
 	],
 }
 
@@ -30,6 +29,8 @@ const SFX_TRACKS := {
 	"slash": "res://assets/audio/sfx/slash.wav",
 	"ranged": "res://assets/audio/sfx/ranged.wav",
 	"support": "res://assets/audio/sfx/support.wav",
+	"victory": "res://assets/audio/sfx/victory.wav",
+	"defeat": "res://assets/audio/sfx/defeat.wav",
 }
 
 var _music_player: AudioStreamPlayer

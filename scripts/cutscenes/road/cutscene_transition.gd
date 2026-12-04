@@ -17,7 +17,7 @@ var car_base_position: Vector2
 func _ready() -> void:
 	car_base_position = car.position
 	if next_scene != "":
-		Sound.play_music_context("outdoor")
+		Sound.play_music_context("road")
 	
 	if next_scene == null:
 		return
