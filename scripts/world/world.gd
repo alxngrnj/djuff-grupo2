@@ -32,12 +32,12 @@ func _ready():
 	for enemy in get_tree().get_nodes_in_group("overworld_enemy"):
 		enemy.defeated.connect(_on_enemy_defeated)
 
-	camera = $TileMap/player/Camera2D
+	camera = $player/Camera2D
 
 	var camada: TileMapLayer = $ground
 	var used: Rect2i = camada.get_used_rect()
 
-	var cliff: TileMapLayer = $TileMap/cliff
+	var cliff: TileMapLayer = $cliff
 	if cliff.get_used_rect().has_area():
 		used = used.merge(cliff.get_used_rect())
 

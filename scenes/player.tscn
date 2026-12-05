@@ -311,7 +311,7 @@ position = Vector2(0, -1)
 scale = Vector2(1.0208334, 0.9791667)
 sprite_frames = SubResource("SpriteFrames_8oqth")
 animation = &"back_idle"
-offset = Vector2(0, -15)
+offset = Vector2(0, -16.755)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=421630437]
 position = Vector2(1, -2)
