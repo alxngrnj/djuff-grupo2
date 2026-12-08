@@ -16,6 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CutsceneTransition" parent="." unique_id=1006589693 instance=ExtResource("1_vghtj")]
+next_scene = ""
 
 [node name="Title" type="Label" parent="." unique_id=394517004]
 layout_mode = 1

@@ -248,6 +248,7 @@ scale = Vector2(5.782051, 5.62)
 texture = SubResource("AtlasTexture_jo7ap")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Environment" unique_id=584802043]
+layer = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Environment/CanvasLayer" unique_id=1900284867]
 position = Vector2(495, 298)
