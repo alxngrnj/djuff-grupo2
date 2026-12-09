@@ -51,6 +51,15 @@ const SLIME_ANIMS_DOWN := {
 	"death": [12, 5, 8.0, false],
 }
 
+# Monstros "Topdown Monsters" (quadros de 80x80): nome: [linha, qtd de frames, fps, loop]
+const MONSTER_ANIMS := {
+	"idle": [0, 6, 6.0, true],
+	"move": [1, 8, 10.0, true],
+	"attack": [5, 6, 10.0, false],
+	"hurt": [6, 5, 8.0, false],
+	"death": [12, 8, 8.0, false],
+}
+
 const PLAYER_FRAME_SIZE := 48
 
 ## Cores usadas SÓ enquanto os personagens dividem o mesmo sprite (BattlerData.sheet vazio).
@@ -865,6 +874,15 @@ func _spawn_party() -> void:
 	player = party[0]
 
 
+var _monster_frames: Dictionary = {} # sheet_path -> SpriteFrames (evita remontar para cada cópia)
+
+
+func _get_monster_frames(data: EnemyData) -> SpriteFrames:
+	if not _monster_frames.has(data.sheet_path):
+		_monster_frames[data.sheet_path] = _make_frames(data.sheet_path, data.frame_size, MONSTER_ANIMS)
+	return _monster_frames[data.sheet_path]
+
+
 func _spawn_enemies() -> void:
 	# ALTERADO: usa SLIME_ANIMS (lateral) olhando para a direita
 	var slime_frames := _make_frames(SLIME_TEXTURE, 32, SLIME_ANIMS)
@@ -880,7 +898,7 @@ func _spawn_enemies() -> void:
 		e.hp = e.max_hp
 		e.attack = data.attack
 		e.defense = data.defense + def_bonus
-		e.head_height = 12.0 * data.sprite_scale
+		e.head_height = data.head_height * data.sprite_scale
 		# ALTERADO: inimigos em coluna vertical no lado ESQUERDO (24% da largura)
 		# ALTERADO: mais próximos do centro (0.36) e mais espaçados verticalmente (72.0)
 		# ALTERADO: espaçamento 54.0 mantém os inimigos e barras de HP dentro do chão
@@ -888,6 +906,9 @@ func _spawn_enemies() -> void:
 		e.position = e.home_position
 		_stage.add_child(e)
 		
-		e.setup_sprite(slime_frames, -8.0, false, data.tint, data.sprite_scale)
+		var frames: SpriteFrames = slime_frames
+		if data.sheet_path != "":
+			frames = _get_monster_frames(data)
+		e.setup_sprite(frames, data.sprite_offset_y, data.face_left, data.tint, data.sprite_scale)
 		e.create_hp_bar(28.0, -(e.head_height + 8.0))
 		enemies.append(e)
