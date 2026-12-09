@@ -2,12 +2,14 @@
 
 [ext_resource type="Resource" uid="uid://cup2tbgsc81u3" path="res://atack_pulo.tres" id="1_lsg3m"]
 [ext_resource type="Script" uid="uid://cv06yo5kw3vld" path="res://scripts/battle/battler_data.gd" id="1_vf5vq"]
-[ext_resource type="Texture2D" uid="uid://bpofcstm14p5o" path="res://assets/mystic_woods_free_2.2/sprites/characters/Lena/Lena idle.png" id="3_lsg3m"]
+[ext_resource type="Texture2D" path="res://assets/companions/battle/Kai/idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/companions/battle/Kai/run.png" id="3_walk"]
 
 [resource]
 script = ExtResource("1_vf5vq")
-nome = "Zapan"
-textura = ExtResource("3_lsg3m")
+nome = "Kai"
+idle_sheet = ExtResource("2_idle")
+walk_sheet = ExtResource("3_walk")
 hp_max = 16
 fp_max = 4
 ataque = ExtResource("1_lsg3m")

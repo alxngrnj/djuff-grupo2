@@ -1796,6 +1796,7 @@ size = Vector2(1241.75, 190)
 [node name="world" type="Node2D" unique_id=578013277]
 y_sort_enabled = true
 script = ExtResource("9_worldscript")
+follow_start_distance = 40.0
 
 [node name="ysort" type="TileMapLayer" parent="." unique_id=631430462]
 y_sort_enabled = true
@@ -1812,21 +1813,29 @@ format = 2
 [node name="player" parent="." unique_id=1977929669 instance=ExtResource("4_k0juu")]
 y_sort_enabled = false
 position = Vector2(-436, 51.845)
+speed = 100.0
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1781344732]
-zoom = Vector2(2, 2)
+zoom = Vector2(2.2, 2.2)
 
 [node name="OverworldEnemy" parent="." unique_id=1122334455 instance=ExtResource("10_enemyscene")]
-position = Vector2(-352, 31)
+position = Vector2(-280, 31)
+enemy_ids = Array[String](["monstro_03"])
+drop_item_id = "unha_de_troll"
 
 [node name="OverworldEnemy2" parent="." unique_id=812010668 instance=ExtResource("10_enemyscene")]
 position = Vector2(-97, 56)
-enemy_ids = Array[String](["slime_red"])
-hp_multiplier = 1.25
+enemy_ids = Array[String](["monstro_08", "monstro_03"])
+hp_multiplier = 1.5
+drop_item_id = "gosma_acida"
 
 [node name="OverworldEnemy3" parent="." unique_id=224949013 instance=ExtResource("10_enemyscene")]
-position = Vector2(166, -87)
-enemy_ids = Array[String](["slime"])
+position = Vector2(168, -70)
+enemy_ids = Array[String](["monstro_02", "monstro_03"])
+detect_radius = 120.0
+jump_attack = true
+hp_multiplier = 1.5
+drop_item_id = "essencia_vermelha_de_alma"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1156136464]
 visible = false

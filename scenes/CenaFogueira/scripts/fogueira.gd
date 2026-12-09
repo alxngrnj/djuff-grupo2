@@ -95,34 +95,38 @@ func _process(_delta: float) -> void:
 	luz.energy = base_energy + (noise.get_noise_1d(time_passed) * 0.2)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	# Bloqueia inputs durante a transição inicial, diálogos ou saída da cena
 	if not intro_concluida or dialogue_manager.is_dialogue_active or transicionando:
 		return
 
-	# Verifica se o evento é uma tecla do teclado sendo pressionada
-	if event is InputEventKey and event.pressed:
-		# A chama o P1
-		if event.keycode == KEY_A:
+	# Verifica se o evento é uma tecla do teclado sendo pressionada (sem repetição ao segurar)
+	if event is InputEventKey and event.pressed and not event.echo:
+		# A chama o P1 (Kai)
+		if event.keycode == KEY_A or event.physical_keycode == KEY_A:
+			get_viewport().set_input_as_handled()
 			inicializar_conversas("Kai")
 			
-		# S chama o P2
-		elif event.keycode == KEY_S:
-			inicializar_conversas("Sebastiao")
+		# S chama o P2 (Zapan)
+		elif event.keycode == KEY_S or event.physical_keycode == KEY_S:
+			get_viewport().set_input_as_handled()
+			inicializar_conversas("Zapan")
 			
-		# D chama o P3
-		elif event.keycode == KEY_D:
-			inicializar_conversas("Sera")
+		# D chama o P3 (Astra)
+		elif event.keycode == KEY_D or event.physical_keycode == KEY_D:
+			get_viewport().set_input_as_handled()
+			inicializar_conversas("Astra")
 			
 		# encerra a cena se clicar ENTER
 		elif event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
+			get_viewport().set_input_as_handled()
 			encerrar_fogueira()
 
 
 #colocar dialogos nessa função
 func inicializar_conversas(id_personagem: String) -> void:
 	# Evita contar o mesmo personagem mais de uma vez na lista de personagens conversados
-	if id_personagem in ["Kai", "Sebastiao", "Sera"] and not id_personagem in personagens_conversados:
+	if id_personagem in ["Kai", "Zapan", "Astra"] and not id_personagem in personagens_conversados:
 		personagens_conversados.append(id_personagem)
 		
 	em_conversas = true
@@ -135,13 +139,13 @@ func inicializar_conversas(id_personagem: String) -> void:
 		falas = [
 			{"nome": "Kai", "texto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod vel magna ac imperdiet. Curabitur sit amet arcu at felis imperdiet egestas. In eget ultricies dui. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec tempor dignissim sapien, nec lobortis leo suscipit id. Donec lacinia, tellus et porttitor interdum, justo ipsum efficitur urna, at aliquet leo arcu vel mauris. Donec tristique commodo nibh luctus tempus. Aenean fermentum, magna nec vestibulum malesuada, augue leo elementum mauris, at cursus diam urna eget metus. Cras et elit ipsum. Proin maximus ipsum libero, molestie vulputate massa mollis vel. Nunc in est massa. Maecenas justo quam, consectetur non mollis ut, finibus quis est. Maecenas cursus sem ut dictum commodo. Nulla sed neque laoreet arcu auctor condimentum eu rutrum dui. Vestibulum maximus ut ex et feugiat. "}
 		]
-	elif id_personagem == "Sebastiao":
+	elif id_personagem == "Zapan":
 		falas = [
-			{"nome": "Sebastião", "texto": "Quisque ultricies accumsan arcu a scelerisque. Quisque eleifend dapibus pellentesque. Mauris ut purus vehicula, commodo mauris eget, mattis risus. Phasellus elit lectus, faucibus nec dignissim at, sodales non nisl. Nam feugiat neque a semper mattis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus facilisis elit vitae ex accumsan, vitae scelerisque tellus viverra. Suspendisse posuere orci a sodales imperdiet. Phasellus vel semper leo, quis pharetra nibh. Etiam bibendum justo ipsum, eu lacinia metus dictum et. Donec at nibh nisl. Ut euismod nulla vel libero cursus, quis posuere ligula maximus. "}
+			{"nome": "Zapan", "texto": "Quisque ultricies accumsan arcu a scelerisque. Quisque eleifend dapibus pellentesque. Mauris ut purus vehicula, commodo mauris eget, mattis risus. Phasellus elit lectus, faucibus nec dignissim at, sodales non nisl. Nam feugiat neque a semper mattis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus facilisis elit vitae ex accumsan, vitae scelerisque tellus viverra. Suspendisse posuere orci a sodales imperdiet. Phasellus vel semper leo, quis pharetra nibh. Etiam bibendum justo ipsum, eu lacinia metus dictum et. Donec at nibh nisl. Ut euismod nulla vel libero cursus, quis posuere ligula maximus. "}
 		]
-	elif id_personagem == "Sera":
+	elif id_personagem == "Astra":
 		falas = [
-			{"nome": "Sera", "texto": "Suspendisse efficitur risus vel ex mollis, quis dapibus metus cursus. Fusce vitae mauris congue, mattis ante sed, pretium turpis. Donec molestie ultrices tortor aliquet mollis. Aliquam convallis sapien eget auctor condimentum. Duis tempor pellentesque mi quis posuere. Donec ultricies lacus ultrices convallis iaculis. Donec arcu nunc, vestibulum quis suscipit non, commodo vitae erat. "}
+			{"nome": "Astra", "texto": "Suspendisse efficitur risus vel ex mollis, quis dapibus metus cursus. Fusce vitae mauris congue, mattis ante sed, pretium turpis. Donec molestie ultrices tortor aliquet mollis. Aliquam convallis sapien eget auctor condimentum. Duis tempor pellentesque mi quis posuere. Donec ultricies lacus ultrices convallis iaculis. Donec arcu nunc, vestibulum quis suscipit non, commodo vitae erat. "}
 		]
 
 	#chama a função de iniciar o dialogo em dialogue_manager.gd

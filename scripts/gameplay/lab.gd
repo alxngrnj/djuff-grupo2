@@ -12,13 +12,28 @@ var computer_back_button: Button
 var close_button: Button
 var prompt: Label
 var player: CharacterBody2D
+var camera: Camera2D
 var interactables: Dictionary
 @onready var dialogue_manager: DialogueManager = $DialogueManager
 
 func _ready() -> void:
 	player = $PlayerLena
+	camera = $PlayerLena/Camera2D
+	camera.enabled = true
+	camera.make_current()
+	camera.zoom = Vector2(1.5, 1.5)
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 7.0
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = 1152
+	camera.limit_bottom = 648
 	_register_interactables()
 	_create_interface()
+
+
+# A Camera2D agora é filha da Lena na própria cena. Assim, acompanha apenas
+# a personagem sem alterar a posição relativa dos objetos do laboratório.
 
 func _process(_delta: float) -> void:
 	if active_interaction != "":
@@ -149,7 +164,7 @@ func _show_computer() -> void:
 
 func _show_quest() -> void:
 	mission_read = true
-	dialogue_manager.update_interaction("Pedido da missão", "Reúna Kai, Sebastião e Sera. Depois, pegue os suprimentos na mesa de ingredientes.")
+	dialogue_manager.update_interaction("Pedido da missão", "Reúna Kai, Astra e Zapan. Depois, pegue os suprimentos na mesa de ingredientes.")
 	contacts_box.hide()
 	computer_navigation.hide()
 	computer_back_button.position = Vector2(25, 210)
@@ -163,7 +178,7 @@ func _show_contacts() -> void:
 	contacts_box.show()
 	for child in contacts_box.get_children():
 		child.queue_free()
-	for contact in ["Kai", "Sebastião", "Sera"]:
+	for contact in ["Kai", "Astra", "Zapan"]:
 		var button := Button.new()
 		button.text = contact + (" (convidado)" if contact in friends_called else " - convidar para a quest")
 		button.disabled = contact in friends_called

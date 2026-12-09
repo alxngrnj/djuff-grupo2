@@ -6,6 +6,18 @@ extends Node
 ## têm prioridade). Cada botão recebe UMA ação, escolhida no menu do personagem.
 
 signal loadout_changed
+signal items_changed
+
+## Nomes dos itens coletados (ingredientes para as poções). Adicione novos ids aqui.
+## Nomes dos itens coletados (ingredientes para as poções). Adicione novos ids aqui.
+const ITEM_NAMES := {
+	"gosma_slime": "Gosma de Slime",
+	"essencia_vermelha": "Essência Vermelha",
+	"cristal_slime": "Cristal de Slime",
+	"unha_de_troll": "unha de troll",
+	"gosma_acida": "gosma ácida",
+	"essencia_vermelha_de_alma": "essência vermelha de alma",
+}
 
 const LOADOUT_FILE := "user://loadout.cfg"
 const LOADOUT_SECTION := "loadout"
@@ -45,6 +57,9 @@ var unlocked_actions: Array[String] = ["jump", "sword", "burst", "heal"]
 
 ## botão -> id da ação ("" = botão vazio)
 var slots: Dictionary = {}
+
+## Inventário de ingredientes: id do item -> quantidade.
+var items: Dictionary = {}
 
 
 func _ready() -> void:
@@ -147,6 +162,35 @@ func load_loadout() -> void:
 		var id: String = str(config.get_value(LOADOUT_SECTION, btn, get_action_id(btn)))
 		if id == "" or (unlocked_actions.has(id) and ActionDatabase.get_action(id) != null):
 			slots[btn] = id
+
+
+# ---------------------------------------------------------------------------
+# Inventário (itens coletados dos inimigos, usados depois para fazer poções)
+# ---------------------------------------------------------------------------
+func add_item(id: String, amount: int = 1) -> void:
+	items[id] = get_item_count(id) + amount
+	items_changed.emit()
+
+
+func get_item_count(id: String) -> int:
+	return int(items.get(id, 0))
+
+
+func has_item(id: String, amount: int = 1) -> bool:
+	return get_item_count(id) >= amount
+
+
+## Gasta itens (ex.: ao fazer uma poção). Devolve false se não tiver o suficiente.
+func remove_item(id: String, amount: int = 1) -> bool:
+	if not has_item(id, amount):
+		return false
+	items[id] = get_item_count(id) - amount
+	items_changed.emit()
+	return true
+
+
+func item_name(id: String) -> String:
+	return str(ITEM_NAMES.get(id, id))
 
 
 # ---------------------------------------------------------------------------
