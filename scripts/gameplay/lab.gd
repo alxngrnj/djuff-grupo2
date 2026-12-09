@@ -14,13 +14,28 @@ var prompt: Label
 var interface_layer: CanvasLayer
 var email_overlay: Control
 var player: CharacterBody2D
+var camera: Camera2D
 var interactables: Dictionary
 @onready var dialogue_manager: DialogueManager = $DialogueManager
 
 func _ready() -> void:
 	player = $PlayerLena
+	camera = $PlayerLena/Camera2D
+	camera.enabled = true
+	camera.make_current()
+	camera.zoom = Vector2(1.5, 1.5)
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 7.0
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = 1152
+	camera.limit_bottom = 648
 	_register_interactables()
 	_create_interface()
+
+
+# A Camera2D agora é filha da Lena na própria cena. Assim, acompanha apenas
+# a personagem sem alterar a posição relativa dos objetos do laboratório.
 
 func _process(_delta: float) -> void:
 	if active_interaction == "contact_dialogue" and not dialogue_manager.is_dialogue_active:

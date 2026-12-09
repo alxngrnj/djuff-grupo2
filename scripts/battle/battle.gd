@@ -51,6 +51,15 @@ const SLIME_ANIMS_DOWN := {
 	"death": [12, 5, 8.0, false],
 }
 
+# Monstros "Topdown Monsters" (quadros de 80x80): nome: [linha, qtd de frames, fps, loop]
+const MONSTER_ANIMS := {
+	"idle": [0, 6, 6.0, true],
+	"move": [1, 8, 10.0, true],
+	"attack": [5, 6, 10.0, false],
+	"hurt": [6, 5, 8.0, false],
+	"death": [12, 8, 8.0, false],
+}
+
 const PLAYER_FRAME_SIZE := 48
 
 ## Cores usadas So enquanto os personagens dividem o mesmo sprite (BattlerData.sheet vazio).
@@ -836,22 +845,35 @@ func _spawn_party() -> void:
 		m.max_fp = d.fp_max
 		m.fp = clampi(PlayerData.party_fp[i], 0, d.fp_max)
 		m.defense = PlayerData.defense
-		m.head_height = 21.0	
-		# ALTERADO: equipe em coluna vertical no lado DIREITO (78% da largura)
-		# ALTERADO: mais proximos do centro (0.64) e mais espacados verticalmente (62.0)
-		# ALTERADO: espacamento 46.0 mantem os 4 personagens dentro dos 2/3 de chao
-		m.home_position = Vector2(_vp.x * 0.64, _col_y(i, count, 46.0))
+		m.head_height = 24.0 * 1.15	
+		# Formação em bloco escalonado 2x2 no lado direito, evitando uma fileira.
+		var party_row: int = floori(float(i) / 2.0)
+		var party_col: int = i % 2
+		var party_center_y := (_vp.y - 78.0) * 0.60
+		m.home_position = Vector2(
+			_vp.x * 0.60 + party_col * 64.0,
+			party_center_y + (party_row - 0.5) * 62.0 + party_col * 6.0
+		)
 		m.position = m.home_position
 		_stage.add_child(m)
 
-		var sheet: Texture2D = d.sheet
-		if sheet == null:
-			sheet = load(PLAYER_TEXTURE)
 		var tint: Color = d.tint
-		if d.sheet == null:
-			tint = PARTY_TEST_TINTS[i]
-		# ALTERADO: usa PLAYER_ANIMS (lateral) com flip_h = true para olhar à esquerda
-		m.setup_sprite(SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS), -19.0, true, tint)
+		var party_frames: SpriteFrames
+		if d.nome in ["Kai", "Astra", "Zapan"]:
+			party_frames = _build_companion_battle_frames(d.nome)
+		elif d.idle_sheet != null and d.walk_sheet != null:
+			party_frames = _build_townsperson_battle_frames(d.idle_sheet, d.walk_sheet)
+		else:
+			var sheet: Texture2D = d.sheet
+			if sheet == null:
+				sheet = load(PLAYER_TEXTURE)
+				tint = PARTY_TEST_TINTS[i]
+			party_frames = SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS)
+		# Os novos sprites têm quadros de 48x48; flip horizontal faz a party olhar para os inimigos.
+		if d.nome in ["Kai", "Astra", "Zapan"]:
+			m.setup_sprite(party_frames, -23.0, true, tint, 0.96 * 1.15)
+		else:
+			m.setup_sprite(party_frames, -19.0, true, tint, 1.2 * 1.15)
 		
 		m.create_hp_bar(28.0, 3.0) # barrinha de vida embaixo dos pes
 		# ALTERADO: renderiza a fonte maior e aplica escala inversa para nao pixelar com o zoom
@@ -865,12 +887,62 @@ func _spawn_party() -> void:
 	player = party[0]
 
 
+func _build_companion_battle_frames(character_name: String) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	var path := "res://assets/companions/battle/%s/" % character_name
+	_add_townsperson_animation(frames, "idle", load(path + "idle.png"), true, 6.0)
+	_add_townsperson_animation(frames, "move", load(path + "run.png"), true, 12.0)
+	_add_townsperson_animation(frames, "attack", load(path + "attack1.png"), false, 12.0)
+	_add_townsperson_animation(frames, "hurt", load(path + "hurt.png"), false, 8.0)
+	_add_townsperson_animation(frames, "death", load(path + "death.png"), false, 8.0)
+	return frames
+
+
+func _build_townsperson_battle_frames(idle_texture: Texture2D, walk_texture: Texture2D) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	if frames.has_animation("default"):
+		frames.remove_animation("default")
+	_add_townsperson_animation(frames, "idle", idle_texture, true, 6.0)
+	_add_townsperson_animation(frames, "move", walk_texture, true, 10.0)
+	_add_townsperson_animation(frames, "attack", idle_texture, false, 8.0)
+	_add_townsperson_animation(frames, "death", idle_texture, false, 5.0, 1)
+	return frames
+
+
+func _add_townsperson_animation(frames: SpriteFrames, animation_name: String,
+		texture: Texture2D, looping: bool, fps: float, max_frames: int = -1) -> void:
+	frames.add_animation(animation_name)
+	frames.set_animation_loop(animation_name, looping)
+	frames.set_animation_speed(animation_name, fps)
+	var count := int(texture.get_width() / 48)
+	if max_frames > 0:
+		count = mini(count, max_frames)
+	for i in count:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = texture
+		atlas.region = Rect2(i * 48, 0, 48, 48)
+		frames.add_frame(animation_name, atlas)
+
+
+var _monster_frames: Dictionary = {} # sheet_path -> SpriteFrames (evita remontar para cada cópia)
+
+
+func _get_monster_frames(data: EnemyData) -> SpriteFrames:
+	if not _monster_frames.has(data.sheet_path):
+		_monster_frames[data.sheet_path] = _make_frames(data.sheet_path, data.frame_size, MONSTER_ANIMS)
+	return _monster_frames[data.sheet_path]
+
+
 func _spawn_enemies() -> void:
 	# ALTERADO: usa SLIME_ANIMS (lateral) olhando para a direita
 	var slime_frames := _make_frames(SLIME_TEXTURE, 32, SLIME_ANIMS)
 	var count := encounter.enemy_ids.size()
 	for i in count:
-		var data: EnemyData = EnemyDatabase.get_enemy(encounter.enemy_ids[i])
+		var enemy_id: String = encounter.enemy_ids[i]
+		if encounter.enemy_ids == ["monstro_02", "monstro_03"]:
+			enemy_id = "ogro_final_grande" if i == 0 else "ogro_final_pequeno"
+		var data: EnemyData = EnemyDatabase.get_enemy(enemy_id)
 		var e := Battler.new()
 		e.data = data
 		e.display_name = data.display_name
@@ -880,14 +952,21 @@ func _spawn_enemies() -> void:
 		e.hp = e.max_hp
 		e.attack = data.attack
 		e.defense = data.defense + def_bonus
-		e.head_height = 12.0 * data.sprite_scale
-		# ALTERADO: inimigos em coluna vertical no lado ESQUERDO (24% da largura)
-		# ALTERADO: mais proximos do centro (0.36) e mais espacados verticalmente (72.0)
-		# ALTERADO: espacamento 54.0 mantem os inimigos e barras de HP dentro do chao
-		e.home_position = Vector2(_vp.x * 0.36 - (i % 2) * 24.0, _col_y(i, count, 54.0))
+		e.head_height = data.head_height * data.sprite_scale * 1.15
+		# Formação inimiga também escalonada, com posições alternadas em profundidade.
+		var enemy_row: int = floori(float(i) / 2.0)
+		var enemy_col: int = i % 2
+		var enemy_center_y := (_vp.y - 78.0) * 0.585
+		e.home_position = Vector2(
+			_vp.x * 0.36 + enemy_col * 34.0,
+			enemy_center_y + (enemy_row - (ceil(float(count) / 2.0) - 1.0) / 2.0) * 58.0 + enemy_col * 14.0
+		)
 		e.position = e.home_position
 		_stage.add_child(e)
 		
-		e.setup_sprite(slime_frames, -8.0, false, data.tint, data.sprite_scale)
-		e.create_hp_bar(28.0, -(e.head_height + 8.0))
+		var frames: SpriteFrames = slime_frames
+		if data.sheet_path != "":
+			frames = _get_monster_frames(data)
+		e.setup_sprite(frames, data.sprite_offset_y, data.face_left, data.tint, data.sprite_scale * 1.15)
+		e.create_hp_bar(34.0, -(e.head_height + 9.0))
 		enemies.append(e)

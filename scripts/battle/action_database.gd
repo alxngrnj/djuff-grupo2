@@ -40,8 +40,8 @@ static func _build() -> void:
 	_add("jump", "Pulo",
 		"Pule na cabeca do inimigo. Aperte o botao ao pousar.",
 		0, 2, BattleAction.Command.SYNC, BattleAction.Target.ENEMY_SINGLE, BattleAction.Style.JUMP)
-	_add("sword", "Espada",
-		"Corte um inimigo. Aperte quando o cursor estiver na zona dourada.",
+	_add("sword", "Soco",
+		"Dê um soco no inimigo. Aperte quando o cursor estiver na zona dourada.",
 		0, 3, BattleAction.Command.BAR, BattleAction.Target.ENEMY_SINGLE, BattleAction.Style.MELEE)
 	_add("burst", "Rajada",
 		"Atinge TODOS os inimigos. Aperte o botao varias vezes!",

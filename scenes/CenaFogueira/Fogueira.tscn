@@ -21,8 +21,10 @@
 [ext_resource type="Texture2D" uid="uid://m37v7miflm36" path="res://scenes/CenaFogueira/background/Tiles/Tall Grass.png" id="14_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b7nmdjrx0qevk" path="res://scenes/CenaFogueira/background/Tiles/everything grass.png" id="15_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b10lf2723ldkf" path="res://scenes/CenaFogueira/background/Tiles/Campfire sheet.png" id="16_6o8vk"]
-[ext_resource type="Texture2D" uid="uid://b7g0pqgcnbmnw" path="res://scenes/CenaFogueira/characters/male_hero_template-idle.png" id="23_p1eju"]
 [ext_resource type="AudioStream" uid="uid://gq6uy4ivcjkj" path="res://scenes/CenaFogueira/Audio/bbc_moorland--_nhu0510424.mp3" id="24_6o8vk"]
+[ext_resource type="Texture2D" uid="uid://bbl7jyqxvssfc" path="res://assets/companions/world/Astra/Idle.png" id="idle_Astra"]
+[ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
+[ext_resource type="Texture2D" uid="uid://dl75i5wkh6xg6" path="res://assets/companions/world/Zapan/Idle.png" id="idle_Zapan"]
 
 [sub_resource type="Environment" id="Environment_3sytw"]
 glow_enabled = true
@@ -1488,84 +1490,41 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p1eju"]
-light_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eblis"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(0, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="Atlas_Kai_0"]
+atlas = ExtResource("idle_Kai")
+region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cv1td"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(128, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="Atlas_Kai_1"]
+atlas = ExtResource("idle_Kai")
+region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mncx8"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(256, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="Atlas_Kai_2"]
+atlas = ExtResource("idle_Kai")
+region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6rn0y"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(384, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="Atlas_Kai_3"]
+atlas = ExtResource("idle_Kai")
+region = Rect2(144, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_q7vwd"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_emkwi"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(640, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_55304"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(768, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j88o2"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(896, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fvl7v"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(1024, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_14hx8"]
-atlas = ExtResource("23_p1eju")
-region = Rect2(1152, 0, 128, 128)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_05jeh"]
+[sub_resource type="SpriteFrames" id="Frames_Kai"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_eblis")
+"texture": SubResource("Atlas_Kai_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cv1td")
+"texture": SubResource("Atlas_Kai_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mncx8")
+"texture": SubResource("Atlas_Kai_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6rn0y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q7vwd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_emkwi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_55304")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j88o2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fvl7v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_14hx8")
+"texture": SubResource("Atlas_Kai_3")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 8.0
+"speed": 6.0
 }]
 
 [sub_resource type="Gradient" id="Gradient_p1eju"]
@@ -1575,6 +1534,78 @@ colors = PackedColorArray(0, 0, 0, 0, 0.81960785, 0.80784315, 0.3882353, 1)
 gradient = SubResource("Gradient_p1eju")
 fill_from = Vector2(0.039130434, 0.4695652)
 fill_to = Vector2(1, 0.5173913)
+
+[sub_resource type="AtlasTexture" id="Atlas_Zapan_0"]
+atlas = ExtResource("idle_Zapan")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Zapan_1"]
+atlas = ExtResource("idle_Zapan")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Zapan_2"]
+atlas = ExtResource("idle_Zapan")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Zapan_3"]
+atlas = ExtResource("idle_Zapan")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="Frames_Zapan"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Zapan_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Zapan_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Zapan_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Zapan_3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_0"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_1"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_2"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_3"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="Frames_Astra"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [node name="Fogueira" type="Node2D" unique_id=1613490273]
 script = ExtResource("1_b8aap")
@@ -1804,60 +1835,58 @@ texture = SubResource("GradientTexture2D_3sytw")
 [node name="Characters" type="Node2D" parent="." unique_id=1809471546]
 
 [node name="SpriteTemp1" type="AnimatedSprite2D" parent="Characters" unique_id=1678876891]
-process_mode = 3
 light_mask = 3
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
 position = Vector2(624, 534)
-scale = Vector2(2.1601563, 2.1601563)
-sprite_frames = SubResource("SpriteFrames_05jeh")
-frame_progress = 0.62588423
+scale = Vector2(3, 3)
+sprite_frames = SubResource("Frames_Kai")
+autoplay = "default"
+offset = Vector2(0, -8)
 
 [node name="LuzNoPersonagem" type="PointLight2D" parent="Characters/SpriteTemp1" unique_id=1956897014]
 position = Vector2(-0.46291828, 0.92585206)
 scale = Vector2(0.20976488, 0.5207956)
-color = Color(0.99607843, 0.77254903, 0, 1)
-energy = 4.14
+color = Color(1, 0.9, 0.65, 1)
+energy = 2.0
 range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_twkuq")
 
 [node name="SpriteTemp2" type="AnimatedSprite2D" parent="Characters" unique_id=1128673531]
-process_mode = 3
 light_mask = 3
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
 position = Vector2(493.00006, 534)
-scale = Vector2(2.1601563, 2.1601563)
-sprite_frames = SubResource("SpriteFrames_05jeh")
+scale = Vector2(3, 3)
+sprite_frames = SubResource("Frames_Zapan")
 autoplay = "default"
-frame_progress = 0.62588423
+offset = Vector2(0, -8)
 
 [node name="LuzNoPersonagem2" type="PointLight2D" parent="Characters/SpriteTemp2" unique_id=504986383]
 position = Vector2(-0.46291828, 0.92585206)
 scale = Vector2(0.20976488, 0.5207956)
-color = Color(0.99607843, 0.77254903, 0, 1)
-energy = 4.14
+color = Color(1, 0.9, 0.65, 1)
+energy = 2.0
 range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_twkuq")
 
 [node name="SpriteTemp3" type="AnimatedSprite2D" parent="Characters" unique_id=371794807]
-process_mode = 3
 light_mask = 3
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
 position = Vector2(768, 536)
-scale = Vector2(2.1601563, 2.1601563)
-sprite_frames = SubResource("SpriteFrames_05jeh")
+scale = Vector2(3, 3)
+sprite_frames = SubResource("Frames_Astra")
 autoplay = "default"
-frame_progress = 0.62588423
+offset = Vector2(0, -8)
 flip_h = true
 
 [node name="LuzNoPersonagem3" type="PointLight2D" parent="Characters/SpriteTemp3" unique_id=1681353610]
 position = Vector2(-1.2165895, 1.3887813)
 rotation = -3.1415927
 scale = Vector2(0.28747848, 0.5207956)
-color = Color(0.99607843, 0.77254903, 0, 1)
-energy = 4.14
+color = Color(1, 0.9, 0.65, 1)
+energy = 2.0
 range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_twkuq")
 
