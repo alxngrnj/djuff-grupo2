@@ -1,7 +1,7 @@
 class_name BattlerData extends Resource
 @export var nome := "Player 1"
 ## Folha de sprites no MESMO layout do player.png (48x48 por quadro).
-## Vazio = usa o sprite padrão do herói, com uma cor de teste diferente para cada personagem.
+## Vazio = usa o sprite padrao do heroi, com uma cor de teste diferente para cada personagem.
 @export var sheet: Texture2D
 ## Spritesheets de exploração usados também na batalha (quadros de 48x48).
 @export var idle_sheet: Texture2D

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://2kov0vvm3d26"]
+
+[ext_resource type="Script" uid="uid://dj0ammxr1rdld" path="res://scripts/cutscenes/lab_intro.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://6tkrn0aqsjmf" path="res://scenes/cutscenes/cutscene_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" uid="uid://p5wa6sh0aq3p" path="res://scenes/CenaFogueira/dialogue_manager.tscn" id="3_dialogue"]
+[ext_resource type="Texture2D" uid="uid://ctqgmini0pugq" path="res://assets/pixel_cyberpunk_interior_free_1.0.1/pixel-cyberpunk-interior.png" id="3_fra24"]
+[ext_resource type="Shader" uid="uid://cutkl4li3n20m" path="res://assets/shaders/lab_intro_blue_bloom.gdshader" id="4_blue_bloom"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8l5cb"]
+atlas = ExtResource("3_fra24")
+region = Rect2(386.69427, 161.91188, 59.580322, 23.22432)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_topl8"]
+atlas = ExtResource("3_fra24")
+region = Rect2(207.95477, 64.95729, 64.164185, 28.170578)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blue_bloom"]
+shader = ExtResource("4_blue_bloom")
+shader_parameter/center = Vector2(0.5, 0.3)
+shader_parameter/radius = Vector2(1.5, 1)
+shader_parameter/bloom_color = Vector3(0.08, 0.5, 1)
+shader_parameter/intensity = 0.8
+shader_parameter/falloff = 2.5
+
+[node name="LabIntroCutscene" type="Control" unique_id=1670825941]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1949140622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0156863, 0.0156863, 0.0313726, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=1173741258]
+position = Vector2(576, 478)
+scale = Vector2(19, 19)
+texture = SubResource("AtlasTexture_8l5cb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1742366208]
+position = Vector2(583, 267)
+scale = Vector2(16.34, 16.467163)
+texture = SubResource("AtlasTexture_topl8")
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1011176318]
+modulate = Color(1, 1, 1, 0.6156863)
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="BlueBloom" type="ColorRect" parent="Background" unique_id=1305985776]
+material = SubResource("ShaderMaterial_blue_bloom")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueManager" parent="." unique_id=2042404153 instance=ExtResource("3_dialogue")]

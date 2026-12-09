@@ -1,8 +1,8 @@
 extends CanvasLayer
-## Menu do personagem (versão simples): escolhe qual ação fica em cada botão de batalha.
+## Menu do personagem (versao simples): escolhe qual acao fica em cada botao de batalha.
 ##
-##   Cima/Baixo ........ escolhe o botão
-##   Esquerda/Direita .. troca a ação (ou aperte confirmar para avançar)
+##   Cima/Baixo ........ escolhe o botao
+##   Esquerda/Direita .. troca a acao (ou aperte confirmar para avancar)
 ##   Esc / Tab ......... fecha
 ##
 ## Troque este menu pelo seu: basta chamar PlayerData.assign(botao, id_da_acao)
@@ -48,7 +48,7 @@ func _build() -> void:
 	margin.add_child(box)
 
 	var title := Label.new()
-	title.text = "Botões de batalha"
+	title.text = "Botoes de batalha"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 
@@ -71,7 +71,7 @@ func _build() -> void:
 	box.add_child(_desc)
 
 	var hint := Label.new()
-	hint.text = "< > troca a ação   |   Esc / Tab fecha"
+	hint.text = "< > troca a acao   |   Esc / Tab fecha"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(hint)
 
@@ -86,7 +86,7 @@ func _refresh() -> void:
 			name_text = action.display_name
 			if action.fp_cost > 0:
 				name_text += "  (%d FP)" % action.fp_cost
-		row.text = "Botão %s  [%s]    %s" % [PlayerData.button_label(btn), PlayerData.button_hint(btn), name_text]
+		row.text = "Botao %s  [%s]    %s" % [PlayerData.button_label(btn), PlayerData.button_hint(btn), name_text]
 	var focus := get_viewport().gui_get_focus_owner()
 	for btn: String in PlayerData.BUTTONS:
 		if _rows[btn] == focus:
@@ -96,7 +96,7 @@ func _refresh() -> void:
 func _update_desc(btn: String) -> void:
 	var action: BattleAction = PlayerData.get_action_for(btn)
 	if action == null:
-		_desc.text = "Nenhuma ação neste botão."
+		_desc.text = "Nenhuma acao neste botao."
 	else:
 		_desc.text = action.description
 

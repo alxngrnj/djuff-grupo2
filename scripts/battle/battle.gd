@@ -1,17 +1,17 @@
 extends Node
 ## Cena de batalha por turnos com action commands (estilo Paper Mario).
 ##
-## Não há menu de ações: cada ação está ligada a um botão (A/B/X/Y), escolhido
+## Nao ha menu de acoes: cada acao esta ligada a um botao (A/B/X/Y), escolhido
 ## antes no menu do personagem (PlayerData.slots). No turno do jogador, basta
-## apertar o botão da ação. Esquerda/direita trocam o alvo.
+## apertar o botao da acao. Esquerda/direita trocam o alvo.
 ##
-## PARTY: são 4 personagens (PlayerData.party_data), um por botão. O botão A é do
-## personagem 1, o B do 2, o X do 3 e o Y do 4; o ataque de cada um é a ação que
-## está naquele botão. Em cada rodada cada personagem age UMA vez, na ordem que
-## você apertar. A cada ataque de um personagem, UM inimigo ataca um personagem
+## PARTY: sao 4 personagens (PlayerData.party_data), um por botao. O botao A e do
+## personagem 1, o B do 2, o X do 3 e o Y do 4; o ataque de cada um e a acao que
+## esta naquele botao. Em cada rodada cada personagem age UMA vez, na ordem que
+## voce apertar. A cada ataque de um personagem, UM inimigo ataca um personagem
 ## sorteado, e assim por diante (os inimigos se revezam).
 ##
-## Tudo é montado por código; a cena battle.tscn só tem este script.
+## Tudo e montado por codigo; a cena battle.tscn so tem este script.
 
 signal battle_finished(result: String)
 signal action_chosen(member_index: int)
@@ -62,7 +62,7 @@ const MONSTER_ANIMS := {
 
 const PLAYER_FRAME_SIZE := 48
 
-## Cores usadas SÓ enquanto os personagens dividem o mesmo sprite (BattlerData.sheet vazio).
+## Cores usadas So enquanto os personagens dividem o mesmo sprite (BattlerData.sheet vazio).
 const PARTY_TEST_TINTS: Array[Color] = [
 	Color(1.0, 1.0, 1.0),
 	Color(1.0, 0.72, 0.72),
@@ -70,7 +70,7 @@ const PARTY_TEST_TINTS: Array[Color] = [
 	Color(0.75, 1.0, 0.75),
 ]
 
-const SWORD_HIT_TIME := 0.125 # frame 1 da animação de ataque a 8 fps
+const SWORD_HIT_TIME := 0.125 # frame 1 da animacao de ataque a 8 fps
 const FP_REGEN_PER_TURN := 1
 const DEATH_TIME := 0.95
 const STAGE_ZOOM := 2 # NOVO: controle o zoom da batalha aqui (ex: 1.5 a 1.8)
@@ -85,11 +85,11 @@ const BUTTON_COLORS := {
 
 var encounter: BattleEncounter = null
 var party: Array[Battler] = []
-## O personagem que está AGINDO agora (as funções _do_* usam esta variável).
+## O personagem que esta AGINDO agora (as funcoes _do_* usam esta variavel).
 var player: Battler = null
 var enemies: Array[Battler] = []
 
-var _acted: Array[bool] = [] # quem já agiu nesta rodada
+var _acted: Array[bool] = [] # quem ja agiu nesta rodada
 var _enemy_cursor: int = 0 # qual inimigo ataca a seguir
 
 var _state: State = State.BUSY
@@ -110,7 +110,7 @@ var _slots: Dictionary = {}
 var _charge_tween: Tween = null
 
 
-## Chame ANTES de adicionar a cena à árvore.
+## Chame ANTES de adicionar a cena à arvore.
 func setup(new_encounter: BattleEncounter) -> void:
 	encounter = new_encounter
 
@@ -166,7 +166,7 @@ func _run_battle() -> void:
 		if finished:
 			break
 		if not acted_any:
-			# Ninguém conseguiu agir (sem mana): um inimigo ataca para o jogo andar.
+			# Ninguem conseguiu agir (sem mana): um inimigo ataca para o jogo andar.
 			await _enemy_turn()
 			if _alive_party().is_empty():
 				result = "defeat"
@@ -198,7 +198,7 @@ func _outro(result: String) -> void:
 	if result == "victory":
 		for m in _alive_party():
 			m.play_anim("idle")
-		_show_banner("VITÓRIA!", Color.GOLD)
+		_show_banner("VIToRIA!", Color.GOLD)
 	else:
 		_show_banner("DERROTA...", Color(1.0, 0.4, 0.4))
 	await _wait(1.4)
@@ -257,7 +257,7 @@ func _wait_for_action() -> int:
 func _unhandled_input(event: InputEvent) -> void:
 	if _state != State.WAIT_PLAYER:
 		return
-	# ALTERADO: aceita cima/baixo além de esquerda/direita para navegar na coluna
+	# ALTERADO: aceita cima/baixo alem de esquerda/direita para navegar na coluna
 	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"):
 		_change_target(-1)
 	elif event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
@@ -377,7 +377,7 @@ func _do_support(action: BattleAction) -> void:
 	await _wait(0.25)
 	var result: ActionCommand.Resultado = await _command.timing_barra(1.4, 0.7, 0.07, 0.16)
 	var amount := action.power + _bonus(result)
-	# Cura quem usou e, além dele, o aliado com menos vida (se houver outro).
+	# Cura quem usou e, alem dele, o aliado com menos vida (se houver outro).
 	var targets: Array[Battler] = [player]
 	var other: Battler = _lowest_hp_ally(player)
 	if other != null:
@@ -410,7 +410,7 @@ func _enemy_attack(e: Battler) -> void:
 		return
 	# ALTERADO: inimigo para 26px à ESQUERDA do aliado ao atacar
 	var contact := victim.position + Vector2(-26.0, 0.0)
-	_command.set_buttons(PlayerData.BUTTONS) # qualquer botão de batalha defende
+	_command.set_buttons(PlayerData.BUTTONS) # qualquer botao de batalha defende
 	# ALTERADO: usa to_global() para o alerta acompanhar o zoom do palco
 	_command.posicao_alerta = _stage.to_global(e.position + Vector2(0.0, -(e.head_height + 20.0)))
 	_command.piscar_alerta(e.data.windup)
@@ -475,7 +475,7 @@ func _hit_player(victim: Battler, damage: int, guard: ActionCommand.Resultado) -
 	_shake(2.0 + damage * 0.8, 0.2)
 
 
-## Personagens que chegaram a 0 de vida caem (ficam deitados até o fim da batalha).
+## Personagens que chegaram a 0 de vida caem (ficam deitados ate o fim da batalha).
 func _check_party_deaths() -> void:
 	for m in party:
 		if not m.is_alive() and not m.is_dying:
@@ -496,7 +496,7 @@ func _resolve_deaths() -> void:
 
 
 func _shake(strength: float, duration: float) -> void:
-	var base := _stage_base_pos() # NOVO: guarda a posição base do zoom
+	var base := _stage_base_pos() # NOVO: guarda a posicao base do zoom
 	var tw := create_tween()
 	var steps := 6
 	for i in steps:
@@ -535,7 +535,7 @@ func _fire_projectile(target: Battler) -> void:
 	shot.polygon = points
 	shot.color = Color(1.0, 0.65, 0.15)
 	shot.z_index = 70
-	# ALTERADO: projétil sai da frente do personagem (esquerda) na altura do torso
+	# ALTERADO: projetil sai da frente do personagem (esquerda) na altura do torso
 	shot.position = player.position + Vector2(-16.0, -player.head_height * 0.6)
 	_stage.add_child(shot)
 	var end := target.position + Vector2(0.0, -target.head_height * 0.5)
@@ -576,7 +576,7 @@ func _pick_victim() -> Battler:
 	return alive[randi() % alive.size()]
 
 
-## Aliado vivo com a menor proporção de vida (ignora o personagem "exclude"). Null se não houver.
+## Aliado vivo com a menor proporcao de vida (ignora o personagem "exclude"). Null se nao houver.
 func _lowest_hp_ally(exclude: Battler = null) -> Battler:
 	var best: Battler = null
 	var best_ratio := 2.0
@@ -625,7 +625,7 @@ func _process(_delta: float) -> void:
 
 
 # ===========================================================================
-# Montagem da cena (tudo por código)
+# Montagem da cena (tudo por codigo)
 # ===========================================================================
 func _build_layers() -> void:
 	_canvas = CanvasLayer.new()
@@ -634,7 +634,7 @@ func _build_layers() -> void:
 	
 	
 
-	# Chão visto de cima: um gramado na tela inteira, com tufos de grama.
+	# Chao visto de cima: um gramado na tela inteira, com tufos de grama.
 	#var grass := ColorRect.new()
 	#grass.color = Color(0.36, 0.64, 0.30)
 	#grass.size = _vp
@@ -659,10 +659,10 @@ func _build_layers() -> void:
 	var arena_path: String = encounter.get_meta("arena_scene", "res://scenes/battle/battle_arena.tscn")
 	if ResourceLoader.exists(arena_path):
 		var arena: Node2D = load(arena_path).instantiate()
-		arena.z_index = -10 # mantém o cenário atrás dos personagens (0) e do cursor (60)
+		arena.z_index = -10 # mantem o cenario atras dos personagens (0) e do cursor (60)
 		_stage.add_child(arena)
 	else:
-		push_warning("Cenário não encontrado em: " + arena_path)
+		push_warning("Cenario nao encontrado em: " + arena_path)
 
 	_cursor = Polygon2D.new()
 	_cursor.polygon = PackedVector2Array([Vector2(-6.0, -9.0), Vector2(6.0, -9.0), Vector2(0.0, 0.0)])
@@ -689,7 +689,7 @@ func _build_layers() -> void:
 
 
 func _build_hud() -> void:
-	# Uma caixa por personagem (parte de baixo): botão, nome, vida, ataque e barras.
+	# Uma caixa por personagem (parte de baixo): botao, nome, vida, ataque e barras.
 	var count := PlayerData.BUTTONS.size()
 	var gap := 6.0
 	var slot_h := 50.0
@@ -875,8 +875,8 @@ func _spawn_party() -> void:
 		else:
 			m.setup_sprite(party_frames, -19.0, true, tint, 1.2 * 1.15)
 		
-		m.create_hp_bar(28.0, 3.0) # barrinha de vida embaixo dos pés
-		# ALTERADO: renderiza a fonte maior e aplica escala inversa para não pixelar com o zoom
+		m.create_hp_bar(28.0, 3.0) # barrinha de vida embaixo dos pes
+		# ALTERADO: renderiza a fonte maior e aplica escala inversa para nao pixelar com o zoom
 		var name_label := _make_label(m, d.nome, roundi(9 * STAGE_ZOOM), Color.WHITE, Vector2(-30.0, 9.0))
 		name_label.custom_minimum_size = Vector2(60.0 * STAGE_ZOOM, 0.0)
 		name_label.scale = Vector2.ONE / STAGE_ZOOM

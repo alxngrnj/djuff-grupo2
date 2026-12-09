@@ -1,13 +1,13 @@
 extends CharacterBody2D
 ## Slime do mapa: persegue o jogador e, ao encostar nele, abre a batalha.
-## Para criar um inimigo mais forte, coloque outra cópia desta cena no mapa e
+## Para criar um inimigo mais forte, coloque outra copia desta cena no mapa e
 ## mude "Enemy Ids" e "Tint" no Inspetor (ids do EnemyDatabase, ex.: "slime", "slime_red").
 
 ## Quais inimigos aparecem na batalha.
 @export var enemy_ids: Array[String] = ["slime"]
 ## Cor do slime no mapa (para diferenciar o mais forte).
 @export var tint: Color = Color.WHITE
-## Distância (em pixels) a partir da qual a batalha começa.
+## Distancia (em pixels) a partir da qual a batalha comeca.
 @export var contact_distance: float = 14.0
 
 var speed = 40
@@ -34,7 +34,7 @@ func _physics_process(delta):
 		else:
 			$AnimatedSprite2D.flip_h = false
 
-		# Encostou no jogador: começa a batalha.
+		# Encostou no jogador: comeca a batalha.
 		if global_position.distance_to(player.global_position) <= contact_distance:
 			_start_battle()
 	else:
@@ -53,7 +53,7 @@ func _start_battle() -> void:
 		_in_battle = false
 
 
-## O jogador é quem está no grupo "player" (ou o nó se chama "player").
+## O jogador e quem esta no grupo "player" (ou o no se chama "player").
 func _is_player(body: Node) -> bool:
 	return body != self and (body.is_in_group("player") or String(body.name).to_lower() == "player")
 

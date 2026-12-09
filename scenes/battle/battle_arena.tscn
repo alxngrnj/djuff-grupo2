@@ -2503,7 +2503,7 @@ sources/2 = SubResource("TileSetAtlasSource_mcm4k")
 
 [node name="BattleArena" type="Node2D" unique_id=1612510754]
 
-[node name="Céu" type="Sprite2D" parent="." unique_id=1645779272]
+[node name="Ceu" type="Sprite2D" parent="." unique_id=1645779272]
 position = Vector2(579, 137)
 scale = Vector2(0.6127168, 0.61271673)
 texture = ExtResource("1_qqjyi")
