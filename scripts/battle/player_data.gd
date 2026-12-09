@@ -1,16 +1,16 @@
 extends Node
-## Autoload "PlayerData": status de batalha do jogador + configuração dos botões.
+## Autoload "PlayerData": status de batalha do jogador + configuracao dos botoes.
 ##
-## Os 4 botões de batalha (A, B, X, Y) são registrados no InputMap por código
-## (se você já criou as ações battle_btn_* em Projeto > Mapa de Entrada, as suas
-## têm prioridade). Cada botão recebe UMA ação, escolhida no menu do personagem.
+## Os 4 botoes de batalha (A, B, X, Y) sao registrados no InputMap por codigo
+## (se voce ja criou as acoes battle_btn_* em Projeto > Mapa de Entrada, as suas
+## tem prioridade). Cada botao recebe UMA acao, escolhida no menu do personagem.
 
 signal loadout_changed
 
 const LOADOUT_FILE := "user://loadout.cfg"
 const LOADOUT_SECTION := "loadout"
 
-## Ordem em que os botões aparecem na tela.
+## Ordem em que os botoes aparecem na tela.
 const BUTTONS: Array[String] = ["battle_btn_a", "battle_btn_b", "battle_btn_x", "battle_btn_y"]
 
 const BUTTON_INFO := {
@@ -28,7 +28,7 @@ var fp: int = 8
 var attack_bonus: int = 0
 var defense: int = 0
 
-## Os 4 personagens da party (um por botão A/B/X/Y). Se mover os .tres de pasta, ajuste os caminhos.
+## Os 4 personagens da party (um por botao A/B/X/Y). Se mover os .tres de pasta, ajuste os caminhos.
 const PARTY_PATHS: Array[String] = [
 	"res://player_1.tres",
 	"res://player_2.tres",
@@ -40,10 +40,10 @@ var party_data: Array[BattlerData] = []
 var party_hp: Array[int] = []
 var party_fp: Array[int] = []
 
-## Ações que o jogador já desbloqueou (adicione ids aqui ao dar novas habilidades).
+## Acoes que o jogador ja desbloqueou (adicione ids aqui ao dar novas habilidades).
 var unlocked_actions: Array[String] = ["jump", "sword", "burst", "heal"]
 
-## botão -> id da ação ("" = botão vazio)
+## botao -> id da acao ("" = botao vazio)
 var slots: Dictionary = {}
 
 
@@ -55,7 +55,7 @@ func _ready() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Botões / entrada
+# Botoes / entrada
 # ---------------------------------------------------------------------------
 func _register_inputs() -> void:
 	for btn in BUTTONS:
@@ -91,7 +91,7 @@ func button_hint(btn: String) -> String:
 
 
 # ---------------------------------------------------------------------------
-# Loadout (qual ação está em qual botão)
+# Loadout (qual acao esta em qual botao)
 # ---------------------------------------------------------------------------
 func _set_default_slots() -> void:
 	slots.clear()
@@ -110,7 +110,7 @@ func get_action_for(btn: String) -> BattleAction:
 	return ActionDatabase.get_action(id)
 
 
-## Coloca a ação no botão. Se ela já estava em outro botão, os dois trocam de lugar.
+## Coloca a acao no botao. Se ela ja estava em outro botao, os dois trocam de lugar.
 func assign(btn: String, action_id: String) -> void:
 	var previous: String = get_action_id(btn)
 	for other: String in BUTTONS:
@@ -121,7 +121,7 @@ func assign(btn: String, action_id: String) -> void:
 	save_loadout()
 
 
-## Passa para a próxima (dir = 1) ou anterior (dir = -1) ação disponível naquele botão.
+## Passa para a proxima (dir = 1) ou anterior (dir = -1) acao disponível naquele botao.
 func cycle(btn: String, dir: int) -> void:
 	var options: Array[String] = [""]
 	options.append_array(unlocked_actions)
@@ -160,7 +160,7 @@ func heal_full() -> void:
 		party_fp[i] = party_data[i].fp_max
 
 
-## Carrega os 4 BattlerData. Se um arquivo não existir, cria um personagem padrão.
+## Carrega os 4 BattlerData. Se um arquivo nao existir, cria um personagem padrao.
 func _load_party() -> void:
 	party_data.clear()
 	party_hp.clear()

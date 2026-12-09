@@ -13,6 +13,7 @@ extends Node2D
 
 var elapsed := 0.0
 var car_base_position: Vector2
+var _transition_started := false
 
 func _ready() -> void:
 	car_base_position = car.position
@@ -21,7 +22,30 @@ func _ready() -> void:
 		return
 		
 	await get_tree().create_timer(duration).timeout
-	SceneTransition.change_to_file(next_scene)
+	if _transition_started:
+		return
+
+	_transition_started = true
+	await SceneTransition.change_to_file(next_scene)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if next_scene.is_empty() or _transition_started or not _is_skip_input(event):
+		return
+
+	get_viewport().set_input_as_handled()
+	_transition_started = true
+	call_deferred("_change_to_next_scene")
+
+
+func _is_skip_input(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+		return true
+	return event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+
+
+func _change_to_next_scene() -> void:
+	await SceneTransition.change_to_file(next_scene)
 
 
 func _process(delta: float) -> void:

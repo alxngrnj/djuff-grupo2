@@ -1,6 +1,6 @@
 class_name SpriteSheet
 extends RefCounted
-## Monta um SpriteFrames a partir de um spritesheet em grade, por código.
+## Monta um SpriteFrames a partir de um spritesheet em grade, por codigo.
 ##
 ## anims = { "nome": [linha, qtd_frames, fps, loop], ... }
 

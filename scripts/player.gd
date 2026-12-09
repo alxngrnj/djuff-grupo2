@@ -8,6 +8,10 @@ func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 
 func _physics_process(_delta: float) -> void:
+	if get_tree().paused:
+		velocity = Vector2.ZERO
+		return
+
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	velocity = direction * speed
 	if direction != Vector2.ZERO:

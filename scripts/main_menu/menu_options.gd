@@ -17,4 +17,4 @@ func _on_settings_pressed() -> void:
 
 func _on_start_pressed() -> void:
 	Global.reset_progress()
-	SceneTransition.change_to_file("res://scenes/gameplay/lab.tscn")
+	SceneTransition.change_to_file("res://scenes/cutscenes/lab_intro.tscn")

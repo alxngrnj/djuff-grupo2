@@ -1,7 +1,7 @@
 class_name Battler
 extends Node2D
 ## Um combatente (jogador ou inimigo): sprite, vida, movimentos e efeitos visuais.
-## A origem do nó fica nos PÉS do personagem.
+## A origem do no fica nos PeS do personagem.
 
 ## Emitido no instante em que um golpe/pouso "acerta" (usado pelos action commands).
 signal impact
@@ -21,7 +21,7 @@ var fp: int = 0
 var attack: int = 1
 var defense: int = 0
 var data: EnemyData = null
-## Distância dos pés até o topo da cabeça (onde o jogador "pousa" no pulo).
+## Distancia dos pes ate o topo da cabeca (onde o jogador "pousa" no pulo).
 var head_height: float = 20.0
 var home_position: Vector2 = Vector2.ZERO
 var default_face_left: bool = false
@@ -81,7 +81,7 @@ func _update_bar() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Animação
+# Animacao
 # ---------------------------------------------------------------------------
 func is_alive() -> bool:
 	return hp > 0
@@ -95,7 +95,7 @@ func play_anim(anim_name: String) -> void:
 	sprite.play(anim_name)
 
 
-## Congela a animação num frame (ex.: pose de pulo).
+## Congela a animacao num frame (ex.: pose de pulo).
 func hold_pose(anim_name: String, frame: int) -> void:
 	if sprite == null or not sprite.sprite_frames.has_animation(anim_name):
 		return
@@ -122,7 +122,7 @@ func restore_facing() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Movimento (todas são corrotinas: use await)
+# Movimento (todas sao corrotinas: use await)
 # ---------------------------------------------------------------------------
 func move_to(target: Vector2, duration: float, anim_name: String = "move") -> void:
 	_face_towards(target.x)
@@ -152,7 +152,7 @@ func _hop_step(t: float, start: Vector2, target: Vector2, height: float) -> void
 	position = p
 
 
-## Ataque do slime: agacha, salta até o alvo e emite `impact` ao pousar.
+## Ataque do slime: agacha, salta ate o alvo e emite `impact` ao pousar.
 func hop_attack(contact: Vector2) -> void:
 	_face_towards(contact.x)
 	play_anim("attack")
@@ -164,7 +164,7 @@ func hop_attack(contact: Vector2) -> void:
 	await get_tree().create_timer(LAND_TIME).timeout
 
 
-## Achata o sprite (antecipação do ataque).
+## Achata o sprite (antecipacao do ataque).
 func squash(duration: float) -> void:
 	var tw := create_tween()
 	tw.tween_property(sprite, "scale", _base_scale * Vector2(1.18, 0.78), duration) \
@@ -174,7 +174,7 @@ func squash(duration: float) -> void:
 
 
 # ---------------------------------------------------------------------------
-# Vida e reações
+# Vida e reacoes
 # ---------------------------------------------------------------------------
 func take_damage(amount: int) -> void:
 	hp = maxi(hp - amount, 0)
@@ -229,7 +229,7 @@ func die(fade: bool = true) -> void:
 			queue_free()
 
 
-## Texto flutuante (dano, cura, avisos). Fica no pai, então não acompanha o movimento do battler.
+## Texto flutuante (dano, cura, avisos). Fica no pai, entao nao acompanha o movimento do battler.
 func float_text(text: String, color: Color, y_offset: float = -10.0) -> void:
 	var parent := get_parent()
 	if parent == null:

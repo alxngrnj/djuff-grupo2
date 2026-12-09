@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://6tkrn0aqsjmf"]
+
+[ext_resource type="FontFile" uid="uid://bgmokmv2l4mq5" path="res://assets/fonts/CyberpunkCraftpixPixel.otf" id="1_font"]
+
+[resource]
+default_font = ExtResource("1_font")

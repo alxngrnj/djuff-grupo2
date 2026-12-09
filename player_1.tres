@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_vf5vq")
-nome = "Zapan"
+nome = "Bram"
 textura = ExtResource("3_lsg3m")
 hp_max = 16
 fp_max = 4

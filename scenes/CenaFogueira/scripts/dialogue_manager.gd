@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name DialogueManager
 
+signal dialogue_finished
+
 @onready var dialogue_box: Control = $DialogueBox
 @onready var dialogue_text: Label = $DialogueBox/DialogueText
 @onready var name_text: Label = $DialogueBox/NameText
@@ -63,25 +65,34 @@ func close_interaction() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if is_interaction_active:
 		return
-	#dialogo não está ativado
-	if not is_dialogue_active: #verifica se o dialogo está ativo
+	if not is_dialogue_active:
 		return
-	#se estiver ativo, espera o jogador apertar o botão esquerdo do mouse para passar a fala
+
+	var should_advance := false
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		advance_dialogue() 
+		should_advance = true
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+		should_advance = true
+
+	if should_advance:
+		get_viewport().set_input_as_handled()
+		advance_dialogue()
 
 
 func advance_dialogue():
-	### Paginação
-	var total_linhas = dialogue_text.get_line_count()
-	var limite_por_pagina = dialogue_text.max_lines_visible
+	### Paginacao
+	var total_linhas: int = dialogue_text.get_line_count()
+	var limite_por_pagina: int = dialogue_text.get_visible_line_count()
+
+	if limite_por_pagina <= 0:
+		return
 	
 	# Verifica se o texto atual ainda tem linhas para serem mostradas
 	if dialogue_text.lines_skipped + limite_por_pagina < total_linhas:
 		dialogue_text.lines_skipped += limite_por_pagina
 		
 	else: 
-		# Se a fala atual já foi toda lida, verifica se ainda existem mais falas no array de diálogos
+		# Se a fala atual ja foi toda lida, verifica se ainda existem mais falas no array de dialogos
 		if current_line_index < dialogue_lines.size() - 1:
 			current_line_index += 1
 			_atualizar_fala()
@@ -92,13 +103,13 @@ func advance_dialogue():
 
 
 func _atualizar_fala() -> void:
-	# Pega o dicionário com os dados da fala atual (nome e texto) baseado no índice
+	# Pega o dicionario com os dados da fala atual (nome e texto) baseado no índice
 	var fala_atual = dialogue_lines[current_line_index]
 	# Atualiza o Label do nome do personagem no jogo
 	name_text.text = fala_atual["nome"]
-	# Atualiza o Label com o texto do diálogo
+	# Atualiza o Label com o texto do dialogo
 	dialogue_text.text = fala_atual["texto"]
-	# Reseta para começar a ler a nova fala
+	# Reseta para comecar a ler a nova fala
 	dialogue_text.lines_skipped = 0
 
 
@@ -107,3 +118,4 @@ func _encerrar_fala() -> void:
 	is_dialogue_active = false 
 	dialogue_box.visible = false #caixa de texto desaparece
 	get_tree().paused = false #despausa o jogo
+	dialogue_finished.emit()

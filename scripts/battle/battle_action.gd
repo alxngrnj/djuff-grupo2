@@ -1,10 +1,10 @@
 class_name BattleAction
 extends Resource
-## Uma ação que o jogador pode ligar a um botão (pulo, espada, cura...).
+## Uma acao que o jogador pode ligar a um botao (pulo, espada, cura...).
 
-## Tipo de action command usado pela ação.
+## Tipo de action command usado pela acao.
 enum Command { SYNC, BAR, MASH }
-## Em quem a ação atua.
+## Em quem a acao atua.
 enum Target { ENEMY_SINGLE, ENEMY_ALL, SELF }
 ## Como o jogador se move/anima ao executar.
 enum Style { JUMP, MELEE, RANGED, SUPPORT }

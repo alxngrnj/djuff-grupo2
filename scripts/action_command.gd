@@ -2,30 +2,30 @@ class_name ActionCommand
 extends CanvasLayer
 ## Action Commands estilo Paper Mario (Godot 4.x).
 ##
-## A interface é criada por código. Quem usa (a cena de batalha) diz quais botões
+## A interface e criada por codigo. Quem usa (a cena de batalha) diz quais botoes
 ## valem com set_buttons([...]) antes de chamar um command.
 ##
 ##   timing_barra()         -> barra com cursor e zona de acerto
-##   timing_sincronizado()  -> aperta na hora do impacto de uma animação/pulo
+##   timing_sincronizado()  -> aperta na hora do impacto de uma animacao/pulo
 ##   defender()             -> aperta um pouco ANTES do golpe inimigo (guard)
-##   apertar_varias()       -> mash de botão (retorna Resultado; veja ultima_proporcao)
+##   apertar_varias()       -> mash de botao (retorna Resultado; veja ultima_proporcao)
 
 enum Resultado { ERRO, BOM, PERFEITO }
 
 const LARGURA := 360.0
 const ALTURA := 22.0
-const TIMEOUT := 5.0 # segurança: nunca trava se o sinal de impacto não vier
+const TIMEOUT := 5.0 # seguranca: nunca trava se o sinal de impacto nao vier
 
 ## Camada de desenho (precisa ser maior que a da cena que a usa).
 @export var camada: int = 100
-## Distância da barra até o topo da tela.
+## Distancia da barra ate o topo da tela.
 @export var margem_topo: float = 26.0
-## Posição (em pixels da tela) do "!" de alerta. Ajuste antes de piscar_alerta().
+## Posicao (em pixels da tela) do "!" de alerta. Ajuste antes de piscar_alerta().
 @export var posicao_alerta: Vector2 = Vector2(320.0, 120.0)
 
-## Proporção (0.0 a 1.0) alcançada no último apertar_varias().
+## Proporcao (0.0 a 1.0) alcancada no ultimo apertar_varias().
 var ultima_proporcao: float = 0.0
-## Ações do InputMap que contam como "aperto" neste momento.
+## Acoes do InputMap que contam como "aperto" neste momento.
 var acoes_entrada: Array[String] = ["battle_btn_a", "battle_btn_b", "battle_btn_x", "battle_btn_y"]
 
 var _raiz: Control
@@ -45,7 +45,7 @@ func _ready() -> void:
 	_esconder_tudo()
 
 
-## Define quais ações do InputMap valem como aperto.
+## Define quais acoes do InputMap valem como aperto.
 func set_buttons(botoes: Array) -> void:
 	acoes_entrada.clear()
 	for b in botoes:
@@ -57,7 +57,7 @@ func set_buttons(botoes: Array) -> void:
 # ---------------------------------------------------------------------------
 func timing_barra(
 		duracao := 1.2,
-		centro := 0.75,         # posição ideal na barra (0.0 a 1.0)
+		centro := 0.75,         # posicao ideal na barra (0.0 a 1.0)
 		meia_perfeita := 0.05,  # meia-largura da zona perfeita
 		meia_boa := 0.12        # meia-largura da zona boa
 ) -> Resultado:
@@ -94,9 +94,9 @@ func timing_barra(
 
 
 # ---------------------------------------------------------------------------
-# 2) TIMING SINCRONIZADO COM ANIMAÇÃO
+# 2) TIMING SINCRONIZADO COM ANIMAcaO
 # Chame ANTES do impacto. O resultado sai assim que o aperto E o impacto
-# aconteceram (não precisa esperar a janela inteira).
+# aconteceram (nao precisa esperar a janela inteira).
 # ---------------------------------------------------------------------------
 func timing_sincronizado(
 		impacto: Signal,
@@ -114,9 +114,9 @@ func timing_sincronizado(
 		if t_aperto < 0.0 and _pressionou(frame_inicio):
 			t_aperto = _agora()
 		if _t_impacto >= 0.0 and t_aperto >= 0.0:
-			break # já dá para julgar
+			break # ja da para julgar
 		if _t_impacto >= 0.0 and _agora() > _t_impacto + meia_boa:
-			break # passou da janela e ninguém apertou
+			break # passou da janela e ninguem apertou
 
 	_desconectar(impacto)
 
@@ -134,8 +134,8 @@ func timing_sincronizado(
 
 # ---------------------------------------------------------------------------
 # 3) DEFESA (GUARD)
-# Aperte um pouco ANTES do golpe acertar. Só o PRIMEIRO aperto conta:
-# apertar cedo demais (ou martelar o botão) não funciona.
+# Aperte um pouco ANTES do golpe acertar. So o PRIMEIRO aperto conta:
+# apertar cedo demais (ou martelar o botao) nao funciona.
 # ---------------------------------------------------------------------------
 func defender(
 		impacto: Signal,
@@ -158,7 +158,7 @@ func defender(
 	var resultado := Resultado.ERRO
 	if t_aperto >= 0.0 and _t_impacto >= 0.0:
 		var d := _t_impacto - t_aperto # positivo = apertou antes do golpe
-		if d >= -0.03 and d <= meia_perfeita:  # -0.03 = tolerância de 1~2 frames
+		if d >= -0.03 and d <= meia_perfeita:  # -0.03 = tolerancia de 1~2 frames
 			resultado = Resultado.PERFEITO
 		elif d >= -0.03 and d <= janela:
 			resultado = Resultado.BOM
@@ -168,9 +168,9 @@ func defender(
 
 
 # ---------------------------------------------------------------------------
-# 4) MASH DE BOTÃO
+# 4) MASH DE BOTaO
 # Retorna PERFEITO (bateu a meta), BOM (>= metade) ou ERRO.
-# A proporção exata fica em ultima_proporcao.
+# A proporcao exata fica em ultima_proporcao.
 # ---------------------------------------------------------------------------
 func apertar_varias(duracao := 2.0, meta := 12) -> Resultado:
 	_posicionar()
@@ -210,7 +210,7 @@ func apertar_varias(duracao := 2.0, meta := 12) -> Resultado:
 
 
 # ---------------------------------------------------------------------------
-# "!" de alerta (chame quando o inimigo começa a se preparar para atacar).
+# "!" de alerta (chame quando o inimigo comeca a se preparar para atacar).
 # ---------------------------------------------------------------------------
 func piscar_alerta(duracao := 0.3) -> void:
 	_alerta.position = posicao_alerta - Vector2(8.0, 34.0)
@@ -223,8 +223,8 @@ func piscar_alerta(duracao := 0.3) -> void:
 # ===========================================================================
 # Internos
 # ===========================================================================
-## frame_ignorado: um aperto no MESMO frame em que o command começou é o aperto
-## que escolheu a ação, então não conta.
+## frame_ignorado: um aperto no MESMO frame em que o command comecou e o aperto
+## que escolheu a acao, entao nao conta.
 func _pressionou(frame_ignorado: int) -> bool:
 	if Engine.get_process_frames() == frame_ignorado:
 		return false

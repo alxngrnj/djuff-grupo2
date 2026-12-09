@@ -1,6 +1,6 @@
 class_name EnemyDatabase
 extends RefCounted
-## Catálogo de inimigos. Para criar um inimigo novo, adicione uma linha em _build().
+## Catalogo de inimigos. Para criar um inimigo novo, adicione uma linha em _build().
 
 static var _enemies: Dictionary = {}
 

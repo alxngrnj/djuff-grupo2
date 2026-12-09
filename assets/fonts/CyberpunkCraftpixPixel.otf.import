@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bgmokmv2l4mq5"
-path="res://.godot/imported/CyberpunkCraftpixPixel.otf-28f34f27a054a9f9cfa80a2d82c02279.fontdata"
+path="res://.godot/imported/CyberpunkCraftpixPixel.otf-c34d5fc11b507182076a66cd61c22c52.fontdata"
 
 [deps]
 
-source_file="res://assets/Free-GUI-for-Cyberpunk-Pixel-Art1/CyberpunkCraftpixPixel.otf"
-dest_files=["res://.godot/imported/CyberpunkCraftpixPixel.otf-28f34f27a054a9f9cfa80a2d82c02279.fontdata"]
+source_file="res://assets/fonts/CyberpunkCraftpixPixel.otf"
+dest_files=["res://.godot/imported/CyberpunkCraftpixPixel.otf-c34d5fc11b507182076a66cd61c22c52.fontdata"]
 
 [params]
 

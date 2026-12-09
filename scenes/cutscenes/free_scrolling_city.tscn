@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://oathnduu54rq"]
+
+[ext_resource type="Script" uid="uid://cyoslttn862x6" path="res://scripts/cutscenes/free_scrolling_city.gd" id="1_script"]
+
+[node name="FreeScrollingCity" type="Node2D" unique_id=1376271592]
+script = ExtResource("1_script")
+time_of_day = "Night"

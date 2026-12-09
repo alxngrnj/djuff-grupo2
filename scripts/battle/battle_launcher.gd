@@ -11,7 +11,7 @@ const BATTLE_SCENE_PATH := "res://scenes/battle/battle.tscn"
 
 var in_battle: bool = false
 
-var _battle = null # sem tipo: usamos o sinal/método da cena por nome
+var _battle = null # sem tipo: usamos o sinal/metodo da cena por nome
 
 
 func start_battle(encounter: BattleEncounter) -> String:

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://vtg13r73pmrg"]
+
+[ext_resource type="Script" uid="uid://b62ru4rmxd7bc" path="res://scripts/finais/final_placeholder.gd" id="1"]
+[ext_resource type="Theme" uid="uid://6tkrn0aqsjmf" path="res://scenes/cutscenes/cutscene_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" uid="uid://oathnduu54rq" path="res://scenes/cutscenes/free_scrolling_city.tscn" id="3_ja63r"]
+
+[node name="Final3" type="Control" unique_id=1563337688]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1")
+ending_id = 3
+
+[node name="FreeScrollingCity" parent="." unique_id=1376271592 instance=ExtResource("3_ja63r")]
+time_of_day = "Day"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1656101179]
+z_index = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 450.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer" unique_id=1841356915]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Narration" type="Label" parent="CenterContainer/Content" unique_id=171011175]
+custom_minimum_size = Vector2(980, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="First" type="Label" parent="CenterContainer/Content" unique_id=1074890043]
+visible = false
+custom_minimum_size = Vector2(980, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Second" type="Label" parent="CenterContainer/Content" unique_id=1507939861]
+visible = false
+custom_minimum_size = Vector2(980, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+autowrap_mode = 3

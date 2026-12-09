@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dpicmplffpula" path="res://scenes/settings/settings.tscn" id="3_2osu0"]
 [ext_resource type="PackedScene" uid="uid://cee5dna3u27jf" path="res://scenes/assets/select_sfx.tscn" id="4_82nwe"]
 [ext_resource type="Texture2D" uid="uid://73ws0btvn6c5" path="res://assets/Free-GUI-for-Cyberpunk-Pixel-Art1/BarsAndOther.png" id="7_thkx5"]
-[ext_resource type="FontFile" uid="uid://bgmokmv2l4mq5" path="res://assets/Free-GUI-for-Cyberpunk-Pixel-Art1/CyberpunkCraftpixPixel.otf" id="8_thkx5"]
+[ext_resource type="FontFile" uid="uid://bgmokmv2l4mq5" path="res://assets/fonts/CyberpunkCraftpixPixel.otf" id="8_thkx5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_topl8"]
 atlas = ExtResource("7_thkx5")

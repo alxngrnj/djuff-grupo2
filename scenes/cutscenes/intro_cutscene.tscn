@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dkug8d71utu1"]
+
+[ext_resource type="Script" uid="uid://bhainao1woh8a" path="res://scripts/cutscenes/intro_cutscene.gd" id="1_script"]
+[ext_resource type="Theme" path="res://scenes/cutscenes/cutscene_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://bgmokmv2l4mq5" path="res://assets/fonts/CyberpunkCraftpixPixel.otf" id="3_iwduf"]
+[ext_resource type="PackedScene" uid="uid://oathnduu54rq" path="res://scenes/cutscenes/free_scrolling_city.tscn" id="3_jfsk7"]
+
+[node name="IntroCutscene" type="Control" unique_id=1586736282]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=186581160]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0156863, 0.0156863, 0.0313726, 1)
+
+[node name="FreeScrollingCity" parent="." unique_id=1376271592 instance=ExtResource("3_jfsk7")]
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1682492699]
+z_index = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 450.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer" unique_id=891992722]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Narration" type="Label" parent="CenterContainer/Content" unique_id=260315284]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_iwduf")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FutureFirst" type="Label" parent="CenterContainer/Content" unique_id=720158385]
+visible = false
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_iwduf")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FutureSecond" type="Label" parent="CenterContainer/Content" unique_id=1745103814]
+visible = false
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_iwduf")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -1,5 +1,5 @@
 extends Node2D
-## Script da cena do mundo: abre o menu do personagem (Tab / botão Select).
+## Script da cena do mundo: abre o menu do personagem (Tab / botao Select).
 
 const CHARACTER_MENU_PATH := "res://scenes/character_menu/character_menu.tscn"
 const CAMPFIRE_SCENE_PATH := "res://scenes/CenaFogueira/Fogueira.tscn"
