@@ -97,7 +97,7 @@ script = ExtResource("1_onrkg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1769259514]
 position = Vector2(0, -1)
-scale = Vector2(3, 2.877)
+scale = Vector2(2.8, 2.685)
 sprite_frames = SubResource("SpriteFrames_8oqth")
 animation = &"front_idle"
 offset = Vector2(0, -16.755)

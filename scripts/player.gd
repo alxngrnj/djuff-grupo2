@@ -1,9 +1,11 @@
 extends CharacterBody2D
 
-@export var speed := 150.0
+@export var speed := 180.0
 @export var escala_sprite := Vector2(1.0, 1.0)
 ## Pasta do personagem no pacote de sprites: 1, 3, 11 ou 12.
 @export_enum("1", "3", "11", "12") var sprite_folder: String = "12"
+
+@export var companion_sprite_path := ""
 
 var current_dir := "down"
 
@@ -16,6 +18,8 @@ func _ready() -> void:
 
 func _setup_townsperson_frames() -> void:
 	var base_path := "res://assets/townspeople/%s/" % sprite_folder
+	if not companion_sprite_path.is_empty():
+		base_path = companion_sprite_path
 	var idle_texture := load(base_path + "Idle.png") as Texture2D
 	var walk_texture := load(base_path + "Walk.png") as Texture2D
 	if idle_texture == null or walk_texture == null:

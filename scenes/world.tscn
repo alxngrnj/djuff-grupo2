@@ -1796,6 +1796,7 @@ size = Vector2(1241.75, 190)
 [node name="world" type="Node2D" unique_id=578013277]
 y_sort_enabled = true
 script = ExtResource("9_worldscript")
+follow_start_distance = 40.0
 
 [node name="ysort" type="TileMapLayer" parent="." unique_id=631430462]
 y_sort_enabled = true
@@ -1813,7 +1814,6 @@ format = 2
 y_sort_enabled = false
 position = Vector2(-436, 51.845)
 speed = 100.0
-escala_sprite = Vector2(1.2, 1.2)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1781344732]
 zoom = Vector2(2.2, 2.2)

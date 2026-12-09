@@ -371,7 +371,8 @@ shape = SubResource("RectangleShape2D_gvguv")
 [node name="PlayerLena" parent="." unique_id=42786179 instance=ExtResource("2_jb4g5")]
 z_index = 1
 position = Vector2(576, 456)
-escala_sprite = Vector2(3, 3)
+speed = 210.0
+escala_sprite = Vector2(2.8, 2.8)
 
 [node name="Camera2D" type="Camera2D" parent="PlayerLena" unique_id=1629786265]
 position = Vector2(0, -132)

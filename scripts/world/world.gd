@@ -7,7 +7,7 @@ const CAMPFIRE_SCENE_PATH := "res://scenes/CenaFogueira/Fogueira.tscn"
 
 ## Quantos pixels a personagem precisa andar após derrotar o último inimigo
 ## para disparar a cutscene rumo à fogueira.
-@export var distancia_para_cutscene: float = 140.0
+@export var distancia_para_cutscene: float = 420.0
 
 var _menu_open: bool = false
 var _transitioning_to_campfire := false
@@ -22,6 +22,16 @@ var camera: Camera2D
 var friends: Array[CharacterBody2D] = []
 var friend_names: Array[String] = ["Kai", "Astra", "Zapan"]
 var friend_sprite_folders: Array[String] = ["1", "3", "11"]
+var friend_offsets: Array[Vector2] = [
+	Vector2(-28, 18),
+	Vector2(28, 18),
+	Vector2(0, 38)
+]
+
+var friend_following: Array[bool] = [false, false, false]
+
+@export var follow_start_distance: float = 55.0
+@export var follow_stop_distance: float = 18.0
 @onready var player: CharacterBody2D = $player
 
 
@@ -78,7 +88,7 @@ func _ready() -> void:
 	_create_world_boundaries(map_rect)
 
 
-## Cria companheiros com os sprites individuais do pacote townspeople.
+## Cria companheiros com os sprites individuais do novo pacote cyberpunk.
 func _create_following_friends() -> void:
 	var packed := load("res://scenes/player.tscn") as PackedScene
 	if packed == null:
@@ -88,6 +98,8 @@ func _create_following_friends() -> void:
 		var friend := packed.instantiate() as CharacterBody2D
 		friend.name = friend_names[i]
 		friend.set("sprite_folder", friend_sprite_folders[i])
+		friend.set("companion_sprite_path", "res://assets/companions/world/%s/" % friend_names[i])
+		friend.set("escala_sprite", player.get("escala_sprite") * 0.8)
 		add_child(friend)
 		move_child(friend, player.get_index() + i + 1)
 		friend.remove_from_group("player")
@@ -100,9 +112,7 @@ func _create_following_friends() -> void:
 		var collision := friend.get_node_or_null("CollisionShape2D") as CollisionShape2D
 		if collision != null:
 			collision.set_deferred("disabled", true)
-		var direction := _player_facing_vector()
-		var side := Vector2(-direction.y, direction.x)
-		friend.global_position = player.global_position - direction * (28.0 * (i + 1)) + side * (12.0 if i % 2 == 0 else -12.0)
+		friend.global_position = player.global_position + friend_offsets[i]
 		friends.append(friend)
 
 
@@ -123,7 +133,7 @@ func _update_friend_animation(friend: CharacterBody2D, movement: Vector2) -> voi
 	var sprite := friend.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	if sprite == null:
 		return
-	var moving := movement.length() > 1.0
+	var moving := movement.length() > 0.01
 	var dir: String = str(friend.get("current_dir"))
 	if moving:
 		if absf(movement.x) > absf(movement.y):
@@ -149,19 +159,40 @@ func _update_friend_animation(friend: CharacterBody2D, movement: Vector2) -> voi
 func _update_following_friends(delta: float) -> void:
 	if not is_instance_valid(player) or friends.is_empty():
 		return
-	var direction := _player_facing_vector()
-	var side := Vector2(-direction.y, direction.x)
-	var speed: float = float(player.get("speed")) * 1.0
+
 	for i in friends.size():
 		var friend := friends[i]
+
 		if not is_instance_valid(friend):
 			continue
-		var side_offset := 12.0 if i % 2 == 0 else -12.0
-		var target := player.global_position - direction * (28.0 * (i + 1)) + side * side_offset
-		var previous_position := friend.global_position
-		friend.global_position = friend.global_position.move_toward(target, speed * delta)
-		_update_friend_animation(friend, friend.global_position - previous_position)
 
+		var target = player.global_position + friend_offsets[i]
+		var distance = friend.global_position.distance_to(target)
+
+		# Começa a seguir somente quando Lena se afasta.
+		if not friend_following[i]:
+			if distance > follow_start_distance:
+				friend_following[i] = true
+
+		# Para quando chega perto da posição desejada.
+		else:
+			if distance <= follow_stop_distance:
+				friend_following[i] = false
+
+		if friend_following[i]:
+			var previous_position = friend.global_position
+
+			friend.global_position = friend.global_position.move_toward(
+				target,
+				float(player.get("speed")) * delta
+			)
+
+			_update_friend_animation(
+				friend,
+				friend.global_position - previous_position
+			)
+		else:
+			_update_friend_animation(friend, Vector2.ZERO)
 
 func _create_world_boundaries(map_rect: Rect2) -> void:
 	var bounds: StaticBody2D = $WorldBounds
@@ -217,6 +248,8 @@ func _check_remaining_enemies() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _transitioning_to_campfire:
+		return
 	_update_following_friends(delta)
 	if not _todos_inimigos_derrotados or _transitioning_to_campfire or _menu_open or BattleLauncher.in_battle:
 		return
@@ -239,8 +272,12 @@ func _iniciar_cutscene_fogueira() -> void:
 	if is_instance_valid(player):
 		player.set_physics_process(false)
 		player.set_process_unhandled_input(false)
-		if "velocity" in player:
-			player.velocity = Vector2.ZERO
+		player.velocity = Vector2.ZERO
+		player.call("play_anim", 0)
+	for friend in friends:
+		if is_instance_valid(friend):
+			friend.velocity = Vector2.ZERO
+			_update_friend_animation(friend, Vector2.ZERO)
 
 	# Cria barras cinematográficas e fala de transição
 	var layer := CanvasLayer.new()

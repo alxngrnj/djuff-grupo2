@@ -67,3 +67,15 @@ static func _build() -> void:
 	_add_monster(8, "Homem-Pássaro", 6, 3, 0, 0.6)
 	_add_monster(9, "Demônio Vermelho", 11, 4, 1, 0.5)
 	_add_monster(10, "Guerreiro Pálido", 9, 3, 1, 0.6)
+
+	# Variantes exclusivas do encontro final; preservam os atributos originais.
+	var large: EnemyData = _enemies["monstro_02"].duplicate()
+	large.id = "ogro_final_grande"
+	large.sprite_scale = 1.12
+	_enemies[large.id] = large
+	var small: EnemyData = _enemies["monstro_03"].duplicate()
+	small.id = "ogro_final_pequeno"
+	small.display_name = "Ogro Verde Pequeno"
+	small.sheet_path = MONSTER_DIR + "02.png"
+	small.sprite_scale = 0.78
+	_enemies[small.id] = small

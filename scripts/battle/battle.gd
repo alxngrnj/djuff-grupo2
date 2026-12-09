@@ -845,21 +845,23 @@ func _spawn_party() -> void:
 		m.max_fp = d.fp_max
 		m.fp = clampi(PlayerData.party_fp[i], 0, d.fp_max)
 		m.defense = PlayerData.defense
-		m.head_height = 21.0	
+		m.head_height = 24.0 * 1.15	
 		# Formação em bloco escalonado 2x2 no lado direito, evitando uma fileira.
 		var party_row: int = floori(float(i) / 2.0)
 		var party_col: int = i % 2
-		var party_center_y := (_vp.y - 78.0) * 0.585
+		var party_center_y := (_vp.y - 78.0) * 0.60
 		m.home_position = Vector2(
-			_vp.x * 0.64 + party_col * 34.0,
-			party_center_y + (party_row - 0.5) * 52.0 + party_col * 12.0
+			_vp.x * 0.60 + party_col * 64.0,
+			party_center_y + (party_row - 0.5) * 62.0 + party_col * 6.0
 		)
 		m.position = m.home_position
 		_stage.add_child(m)
 
 		var tint: Color = d.tint
 		var party_frames: SpriteFrames
-		if d.idle_sheet != null and d.walk_sheet != null:
+		if d.nome in ["Kai", "Astra", "Zapan"]:
+			party_frames = _build_companion_battle_frames(d.nome)
+		elif d.idle_sheet != null and d.walk_sheet != null:
 			party_frames = _build_townsperson_battle_frames(d.idle_sheet, d.walk_sheet)
 		else:
 			var sheet: Texture2D = d.sheet
@@ -868,7 +870,10 @@ func _spawn_party() -> void:
 				tint = PARTY_TEST_TINTS[i]
 			party_frames = SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS)
 		# Os novos sprites têm quadros de 48x48; flip horizontal faz a party olhar para os inimigos.
-		m.setup_sprite(party_frames, -19.0, true, tint)
+		if d.nome in ["Kai", "Astra", "Zapan"]:
+			m.setup_sprite(party_frames, -23.0, true, tint, 0.96 * 1.15)
+		else:
+			m.setup_sprite(party_frames, -19.0, true, tint, 1.2 * 1.15)
 		
 		m.create_hp_bar(28.0, 3.0) # barrinha de vida embaixo dos pés
 		# ALTERADO: renderiza a fonte maior e aplica escala inversa para não pixelar com o zoom
@@ -880,6 +885,18 @@ func _spawn_party() -> void:
 		m.hp_changed.connect(_refresh_hud)
 		party.append(m)
 	player = party[0]
+
+
+func _build_companion_battle_frames(character_name: String) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	frames.remove_animation("default")
+	var path := "res://assets/companions/battle/%s/" % character_name
+	_add_townsperson_animation(frames, "idle", load(path + "idle.png"), true, 6.0)
+	_add_townsperson_animation(frames, "move", load(path + "run.png"), true, 12.0)
+	_add_townsperson_animation(frames, "attack", load(path + "attack1.png"), false, 12.0)
+	_add_townsperson_animation(frames, "hurt", load(path + "hurt.png"), false, 8.0)
+	_add_townsperson_animation(frames, "death", load(path + "death.png"), false, 8.0)
+	return frames
 
 
 func _build_townsperson_battle_frames(idle_texture: Texture2D, walk_texture: Texture2D) -> SpriteFrames:
@@ -922,7 +939,10 @@ func _spawn_enemies() -> void:
 	var slime_frames := _make_frames(SLIME_TEXTURE, 32, SLIME_ANIMS)
 	var count := encounter.enemy_ids.size()
 	for i in count:
-		var data: EnemyData = EnemyDatabase.get_enemy(encounter.enemy_ids[i])
+		var enemy_id: String = encounter.enemy_ids[i]
+		if encounter.enemy_ids == ["monstro_02", "monstro_03"]:
+			enemy_id = "ogro_final_grande" if i == 0 else "ogro_final_pequeno"
+		var data: EnemyData = EnemyDatabase.get_enemy(enemy_id)
 		var e := Battler.new()
 		e.data = data
 		e.display_name = data.display_name
@@ -932,7 +952,7 @@ func _spawn_enemies() -> void:
 		e.hp = e.max_hp
 		e.attack = data.attack
 		e.defense = data.defense + def_bonus
-		e.head_height = data.head_height * data.sprite_scale
+		e.head_height = data.head_height * data.sprite_scale * 1.15
 		# Formação inimiga também escalonada, com posições alternadas em profundidade.
 		var enemy_row: int = floori(float(i) / 2.0)
 		var enemy_col: int = i % 2
@@ -947,6 +967,6 @@ func _spawn_enemies() -> void:
 		var frames: SpriteFrames = slime_frames
 		if data.sheet_path != "":
 			frames = _get_monster_frames(data)
-		e.setup_sprite(frames, data.sprite_offset_y, data.face_left, data.tint, data.sprite_scale)
+		e.setup_sprite(frames, data.sprite_offset_y, data.face_left, data.tint, data.sprite_scale * 1.15)
 		e.create_hp_bar(34.0, -(e.head_height + 9.0))
 		enemies.append(e)
