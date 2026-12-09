@@ -846,21 +846,29 @@ func _spawn_party() -> void:
 		m.fp = clampi(PlayerData.party_fp[i], 0, d.fp_max)
 		m.defense = PlayerData.defense
 		m.head_height = 21.0	
-		# ALTERADO: equipe em coluna vertical no lado DIREITO (78% da largura)
-		# ALTERADO: mais próximos do centro (0.64) e mais espaçados verticalmente (62.0)
-		# ALTERADO: espaçamento 46.0 mantém os 4 personagens dentro dos 2/3 de chão
-		m.home_position = Vector2(_vp.x * 0.64, _col_y(i, count, 46.0))
+		# Formação em bloco escalonado 2x2 no lado direito, evitando uma fileira.
+		var party_row: int = floori(float(i) / 2.0)
+		var party_col: int = i % 2
+		var party_center_y := (_vp.y - 78.0) * 0.585
+		m.home_position = Vector2(
+			_vp.x * 0.64 + party_col * 34.0,
+			party_center_y + (party_row - 0.5) * 52.0 + party_col * 12.0
+		)
 		m.position = m.home_position
 		_stage.add_child(m)
 
-		var sheet: Texture2D = d.sheet
-		if sheet == null:
-			sheet = load(PLAYER_TEXTURE)
 		var tint: Color = d.tint
-		if d.sheet == null:
-			tint = PARTY_TEST_TINTS[i]
-		# ALTERADO: usa PLAYER_ANIMS (lateral) com flip_h = true para olhar à esquerda
-		m.setup_sprite(SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS), -19.0, true, tint)
+		var party_frames: SpriteFrames
+		if d.idle_sheet != null and d.walk_sheet != null:
+			party_frames = _build_townsperson_battle_frames(d.idle_sheet, d.walk_sheet)
+		else:
+			var sheet: Texture2D = d.sheet
+			if sheet == null:
+				sheet = load(PLAYER_TEXTURE)
+				tint = PARTY_TEST_TINTS[i]
+			party_frames = SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS)
+		# Os novos sprites têm quadros de 48x48; flip horizontal faz a party olhar para os inimigos.
+		m.setup_sprite(party_frames, -19.0, true, tint)
 		
 		m.create_hp_bar(28.0, 3.0) # barrinha de vida embaixo dos pés
 		# ALTERADO: renderiza a fonte maior e aplica escala inversa para não pixelar com o zoom
@@ -872,6 +880,32 @@ func _spawn_party() -> void:
 		m.hp_changed.connect(_refresh_hud)
 		party.append(m)
 	player = party[0]
+
+
+func _build_townsperson_battle_frames(idle_texture: Texture2D, walk_texture: Texture2D) -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	if frames.has_animation("default"):
+		frames.remove_animation("default")
+	_add_townsperson_animation(frames, "idle", idle_texture, true, 6.0)
+	_add_townsperson_animation(frames, "move", walk_texture, true, 10.0)
+	_add_townsperson_animation(frames, "attack", idle_texture, false, 8.0)
+	_add_townsperson_animation(frames, "death", idle_texture, false, 5.0, 1)
+	return frames
+
+
+func _add_townsperson_animation(frames: SpriteFrames, animation_name: String,
+		texture: Texture2D, looping: bool, fps: float, max_frames: int = -1) -> void:
+	frames.add_animation(animation_name)
+	frames.set_animation_loop(animation_name, looping)
+	frames.set_animation_speed(animation_name, fps)
+	var count := int(texture.get_width() / 48)
+	if max_frames > 0:
+		count = mini(count, max_frames)
+	for i in count:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = texture
+		atlas.region = Rect2(i * 48, 0, 48, 48)
+		frames.add_frame(animation_name, atlas)
 
 
 var _monster_frames: Dictionary = {} # sheet_path -> SpriteFrames (evita remontar para cada cópia)
@@ -899,10 +933,14 @@ func _spawn_enemies() -> void:
 		e.attack = data.attack
 		e.defense = data.defense + def_bonus
 		e.head_height = data.head_height * data.sprite_scale
-		# ALTERADO: inimigos em coluna vertical no lado ESQUERDO (24% da largura)
-		# ALTERADO: mais próximos do centro (0.36) e mais espaçados verticalmente (72.0)
-		# ALTERADO: espaçamento 54.0 mantém os inimigos e barras de HP dentro do chão
-		e.home_position = Vector2(_vp.x * 0.36 - (i % 2) * 24.0, _col_y(i, count, 54.0))
+		# Formação inimiga também escalonada, com posições alternadas em profundidade.
+		var enemy_row: int = floori(float(i) / 2.0)
+		var enemy_col: int = i % 2
+		var enemy_center_y := (_vp.y - 78.0) * 0.585
+		e.home_position = Vector2(
+			_vp.x * 0.36 + enemy_col * 34.0,
+			enemy_center_y + (enemy_row - (ceil(float(count) / 2.0) - 1.0) / 2.0) * 58.0 + enemy_col * 14.0
+		)
 		e.position = e.home_position
 		_stage.add_child(e)
 		
@@ -910,5 +948,5 @@ func _spawn_enemies() -> void:
 		if data.sheet_path != "":
 			frames = _get_monster_frames(data)
 		e.setup_sprite(frames, data.sprite_offset_y, data.face_left, data.tint, data.sprite_scale)
-		e.create_hp_bar(28.0, -(e.head_height + 8.0))
+		e.create_hp_bar(34.0, -(e.head_height + 9.0))
 		enemies.append(e)

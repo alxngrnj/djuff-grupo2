@@ -136,14 +136,14 @@ atlas = ExtResource("2_t6rqj")
 region = Rect2(352.7032, 95.579765, 23.463562, 30.465813)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gvguv"]
-size = Vector2(239, 49)
+size = Vector2(192, 31)
 
 [node name="Lab" type="Node2D" unique_id=1676310357]
 process_mode = 3
 script = ExtResource("1_8au1k")
 
-[node name="Environment" type="CanvasLayer" parent="." unique_id=643788285]
-layer = -1
+[node name="Environment" type="Node2D" parent="." unique_id=643788285]
+z_index = -10
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Environment" unique_id=1622866632]
 material = SubResource("ShaderMaterial_suw2g")
@@ -247,19 +247,18 @@ position = Vector2(576.00006, 199.99998)
 scale = Vector2(5.782051, 5.62)
 texture = SubResource("AtlasTexture_jo7ap")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Environment" unique_id=584802043]
-layer = 0
+[node name="ForegroundDecorations" type="Node2D" parent="Environment" unique_id=584802043]
 
-[node name="Sprite2D" type="Sprite2D" parent="Environment/CanvasLayer" unique_id=1900284867]
+[node name="Sprite2D" type="Sprite2D" parent="Environment/ForegroundDecorations" unique_id=1900284867]
 position = Vector2(495, 298)
 texture = SubResource("AtlasTexture_12lpf")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Environment/CanvasLayer" unique_id=968731444]
+[node name="Sprite2D2" type="Sprite2D" parent="Environment/ForegroundDecorations" unique_id=968731444]
 position = Vector2(722, 313.00003)
-scale = Vector2(2.6666672, 2.1363642)
+scale = Vector2(1.7, 1.7)
 texture = SubResource("AtlasTexture_6h2s8")
 
-[node name="Sprite2D3" type="Sprite2D" parent="Environment/CanvasLayer" unique_id=271123233]
+[node name="Sprite2D3" type="Sprite2D" parent="Environment/ForegroundDecorations" unique_id=271123233]
 texture = SubResource("AtlasTexture_vmjls")
 
 [node name="Interactables" type="Node2D" parent="." unique_id=248607910]
@@ -273,7 +272,7 @@ shape = SubResource("RectangleShape2D_8oqth")
 
 [node name="Computer" type="Sprite2D" parent="Interactables" unique_id=1708356408]
 position = Vector2(352.00003, 380)
-scale = Vector2(2.782609, 2.4827583)
+scale = Vector2(2, 2)
 texture = ExtResource("2_t6rqj")
 region_enabled = true
 region_rect = Rect2(386.6046, 161.68971, 59.843933, 29.921951)
@@ -281,7 +280,7 @@ metadata/interaction_label = "Computador"
 
 [node name="ComputerScreen" type="Sprite2D" parent="Interactables/Computer" unique_id=1869271476]
 position = Vector2(-7.1525574e-06, -22.555557)
-scale = Vector2(1.1289061, 1.3055556)
+scale = Vector2(1.2, 1.2)
 texture = SubResource("AtlasTexture_7wqc7")
 
 [node name="Sprite2D" type="Sprite2D" parent="Interactables/Computer/ComputerScreen" unique_id=947716540]
@@ -292,7 +291,7 @@ texture = SubResource("AtlasTexture_wbm6s")
 [node name="StaticBody2D" type="StaticBody2D" parent="Interactables/Computer/ComputerScreen/Sprite2D" unique_id=2140063086]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Interactables/Computer/ComputerScreen/Sprite2D/StaticBody2D" unique_id=1451576057]
-scale = Vector2(0.9999998, 0.9999998)
+scale = Vector2(1.7, 1.7)
 polygon = PackedVector2Array(-10.5, -15, -11.5, -13.2, -11.5, 14.799999, 11.5, 15, 11.5, -9.8, 2.3999996, -10, -1.5, -14.7)
 
 [node name="ComputerLabel" type="Label" parent="Interactables" unique_id=27981414]
@@ -306,9 +305,9 @@ horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Ingredients" type="Sprite2D" parent="Interactables" unique_id=1475598403]
-position = Vector2(800, 384)
+position = Vector2(785, 383)
 rotation = -6.2831855
-scale = Vector2(2.4584408, 2.4990404)
+scale = Vector2(2, 2)
 texture = ExtResource("2_t6rqj")
 region_enabled = true
 region_rect = Rect2(384, 64, 96, 31.995422)
@@ -366,16 +365,17 @@ metadata/_edit_use_anchors_ = true
 [node name="MesaBody" type="StaticBody2D" parent="Interactables" unique_id=1349046800]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/MesaBody" unique_id=256013254]
-position = Vector2(800.5, 400.5)
+position = Vector2(787, 396)
 shape = SubResource("RectangleShape2D_gvguv")
 
 [node name="PlayerLena" parent="." unique_id=42786179 instance=ExtResource("2_jb4g5")]
 z_index = 1
 position = Vector2(576, 456)
-scale = Vector2(3, 3)
-speed = 300.0
+escala_sprite = Vector2(3, 3)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1629786265]
-position = Vector2(576, 324)
+[node name="Camera2D" type="Camera2D" parent="PlayerLena" unique_id=1629786265]
+position = Vector2(0, -132)
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
 
 [node name="DialogueManager" parent="." unique_id=213419693 instance=ExtResource("4_dialogue")]

@@ -19,7 +19,10 @@ var _distancia_percorrida: float = 0.0
 var _ultima_pos_player: Vector2 = Vector2.ZERO
 
 var camera: Camera2D
-@onready var player: Node2D = $player
+var friends: Array[CharacterBody2D] = []
+var friend_names: Array[String] = ["Kai", "Astra", "Zapan"]
+var friend_sprite_folders: Array[String] = ["1", "3", "11"]
+@onready var player: CharacterBody2D = $player
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -52,6 +55,7 @@ func _ready() -> void:
 		_set_enemy_active(_enemy_queue[i], false)
 
 	camera = $player/Camera2D
+	_create_following_friends()
 
 	var camada: TileMapLayer = $ground
 	var used: Rect2i = camada.get_used_rect()
@@ -72,6 +76,91 @@ func _ready() -> void:
 	camera.limit_right = map_rect.end.x
 	camera.limit_bottom = map_rect.end.y
 	_create_world_boundaries(map_rect)
+
+
+## Cria companheiros com os sprites individuais do pacote townspeople.
+func _create_following_friends() -> void:
+	var packed := load("res://scenes/player.tscn") as PackedScene
+	if packed == null:
+		push_warning("Não foi possível carregar scenes/player.tscn para os companheiros.")
+		return
+	for i in friend_names.size():
+		var friend := packed.instantiate() as CharacterBody2D
+		friend.name = friend_names[i]
+		friend.set("sprite_folder", friend_sprite_folders[i])
+		add_child(friend)
+		move_child(friend, player.get_index() + i + 1)
+		friend.remove_from_group("player")
+		friend.set_physics_process(false)
+		friend.set_process(false)
+		friend.set_process_input(false)
+		friend.set_process_unhandled_input(false)
+		friend.collision_layer = 0
+		friend.collision_mask = 0
+		var collision := friend.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if collision != null:
+			collision.set_deferred("disabled", true)
+		var direction := _player_facing_vector()
+		var side := Vector2(-direction.y, direction.x)
+		friend.global_position = player.global_position - direction * (28.0 * (i + 1)) + side * (12.0 if i % 2 == 0 else -12.0)
+		friends.append(friend)
+
+
+func _player_facing_vector() -> Vector2:
+	match str(player.get("current_dir")):
+		"up":
+			return Vector2.UP
+		"down":
+			return Vector2.DOWN
+		"left":
+			return Vector2.LEFT
+		"right":
+			return Vector2.RIGHT
+	return Vector2.DOWN
+
+
+func _update_friend_animation(friend: CharacterBody2D, movement: Vector2) -> void:
+	var sprite := friend.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	if sprite == null:
+		return
+	var moving := movement.length() > 1.0
+	var dir: String = str(friend.get("current_dir"))
+	if moving:
+		if absf(movement.x) > absf(movement.y):
+			dir = "right" if movement.x > 0.0 else "left"
+		else:
+			dir = "down" if movement.y > 0.0 else "up"
+		friend.set("current_dir", dir)
+	match dir:
+		"right":
+			sprite.flip_h = false
+			sprite.play("side_walk" if moving else "side_idle")
+		"left":
+			sprite.flip_h = true
+			sprite.play("side_walk" if moving else "side_idle")
+		"up":
+			sprite.flip_h = true
+			sprite.play("back_walk" if moving else "back_idle")
+		_:
+			sprite.flip_h = true
+			sprite.play("front_walk" if moving else "front_idle")
+
+
+func _update_following_friends(delta: float) -> void:
+	if not is_instance_valid(player) or friends.is_empty():
+		return
+	var direction := _player_facing_vector()
+	var side := Vector2(-direction.y, direction.x)
+	var speed: float = float(player.get("speed")) * 1.0
+	for i in friends.size():
+		var friend := friends[i]
+		if not is_instance_valid(friend):
+			continue
+		var side_offset := 12.0 if i % 2 == 0 else -12.0
+		var target := player.global_position - direction * (28.0 * (i + 1)) + side * side_offset
+		var previous_position := friend.global_position
+		friend.global_position = friend.global_position.move_toward(target, speed * delta)
+		_update_friend_animation(friend, friend.global_position - previous_position)
 
 
 func _create_world_boundaries(map_rect: Rect2) -> void:
@@ -127,17 +216,16 @@ func _check_remaining_enemies() -> void:
 			_ultima_pos_player = player.global_position
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_update_following_friends(delta)
 	if not _todos_inimigos_derrotados or _transitioning_to_campfire or _menu_open or BattleLauncher.in_battle:
 		return
 	if not is_instance_valid(player):
 		return
-
 	var deslocamento := player.global_position.distance_to(_ultima_pos_player)
 	if deslocamento > 0.1:
 		_distancia_percorrida += deslocamento
 		_ultima_pos_player = player.global_position
-
 	if _distancia_percorrida >= distancia_para_cutscene:
 		_iniciar_cutscene_fogueira()
 

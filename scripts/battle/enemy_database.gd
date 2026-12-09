@@ -44,7 +44,7 @@ static func _add_monster(index: int, display_name: String, hp: int, attack: int,
 	e.defense = defense
 	e.windup = windup
 	e.tint = Color.WHITE
-	e.sprite_scale = 0.68
+	e.sprite_scale = 0.84
 	e.sheet_path = MONSTER_DIR + "%02d.png" % index
 	e.frame_size = 80
 	e.sprite_offset_y = -28.0
@@ -53,8 +53,8 @@ static func _add_monster(index: int, display_name: String, hp: int, attack: int,
 
 
 static func _build() -> void:
-	_add("slime", "Slime", 5, 2, 0, 0.7, Color.WHITE, 1.0)
-	_add("slime_red", "Slime Vermelho", 8, 3, 0, 0.55, Color(1.0, 0.55, 0.55), 1.25)
+	_add("slime", "Slime", 5, 2, 0, 0.7, Color.WHITE, 1.18)
+	_add("slime_red", "Slime Vermelho", 8, 3, 0, 0.55, Color(1.0, 0.55, 0.55), 1.42)
 	# Monstros (ajuste vida / ataque / defesa / tempo de preparo à vontade)
 	_add_monster(0, "Fera Cinzenta", 7, 3, 0, 0.6)
 	_add_monster(1, "Demônio Marrom", 10, 4, 1, 0.55)

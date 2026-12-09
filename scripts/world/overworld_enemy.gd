@@ -16,6 +16,10 @@ signal defeated
 @export var chase_speed: float = 45.0
 ## Tempo de "susto" (aparece um "!") antes de começar a perseguir: é o seu tempo de reação.
 @export var alert_time: float = 0.7
+## Quando ativado, o último monstro salta até a Lena antes de iniciar a batalha.
+@export var jump_attack: bool = false
+@export var jump_height: float = 105.0
+@export var jump_duration: float = 0.72
 
 var _triggered: bool = false
 var _player: Node2D = null
@@ -88,6 +92,14 @@ func _physics_process(delta: float) -> void:
 		_alert_label.visible = false
 		_play("idle")
 		return
+
+	# O último monstro não persegue normalmente: salta até a Lena e só
+	# inicia a batalha quando aterrissa sobre o grupo.
+	if jump_attack:
+		_triggered = true
+		_jump_onto_player.call_deferred()
+		return
+
 	if _sprite != null:
 		_sprite.flip_h = (to_player.x < 0.0) != _art_faces_left
 	# Jogador perto: primeiro o inimigo se assusta ("!"), depois ataca.
@@ -128,6 +140,47 @@ func _on_body_entered(body: Node2D) -> void:
 @export var drop_item_id: String = "gosma_slime"
 ## Quantidade do item.
 @export var drop_amount: int = 1
+
+
+func _jump_onto_player() -> void:
+	if not is_instance_valid(_player):
+		_triggered = false
+		return
+
+	_alert_label.visible = false
+	_play("idle")
+	var collision := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if collision != null:
+		collision.set_deferred("disabled", true)
+
+	# Congela a Lena durante o impacto para a aterrissagem e a transição
+	# acontecerem sem o grupo se separar.
+	if _player.has_method("set_physics_process"):
+		_player.set_physics_process(false)
+	if "velocity" in _player:
+		_player.set("velocity", Vector2.ZERO)
+
+	var destino := _player.global_position
+	var sprite_inicio := _sprite.position if _sprite != null else Vector2.ZERO
+	var sprite_escala := _sprite.scale if _sprite != null else Vector2.ONE
+	var movimento := create_tween()
+	movimento.set_parallel(true)
+	movimento.tween_property(self, "global_position", destino, jump_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	if _sprite != null:
+		var arco := create_tween()
+		arco.tween_property(_sprite, "position:y", sprite_inicio.y - jump_height, jump_duration * 0.48).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		arco.tween_property(_sprite, "position:y", sprite_inicio.y, jump_duration * 0.52).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		var impacto := create_tween()
+		impacto.tween_property(_sprite, "scale", sprite_escala * Vector2(1.18, 0.82), 0.10)
+		impacto.tween_property(_sprite, "scale", sprite_escala, 0.12)
+	await movimento.finished
+	await get_tree().create_timer(0.12).timeout
+	await _start_battle()
+	if is_instance_valid(_player):
+		_player.set_physics_process(true)
+	if collision != null and is_instance_valid(collision):
+		collision.set_deferred("disabled", false)
+
 
 func _start_battle() -> void:
 	var encounter := BattleEncounter.new()
