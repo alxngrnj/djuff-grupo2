@@ -88,6 +88,7 @@ func _ready() -> void:
 	camera.limit_right = map_rect.end.x
 	camera.limit_bottom = map_rect.end.y
 	_create_world_boundaries(map_rect)
+	_setup_world_polish(map_rect)
 
 
 ## Cria companheiros com os sprites individuais do novo pacote cyberpunk.
@@ -366,6 +367,7 @@ func _iniciar_cutscene_fogueira() -> void:
 	fala_label.text = "Lena: Conseguimos limpar a área... Vamos acender uma fogueira e descansar."
 	fala_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	fala_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	fala_label.add_theme_font_override("font", preload("res://assets/fonts/VT323-Regular.ttf"))
 	fala_label.add_theme_font_size_override("font_size", 20)
 	fala_label.add_theme_color_override("font_color", Color.WHITE)
 	fala_label.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -384,3 +386,128 @@ func _iniciar_cutscene_fogueira() -> void:
 	await tween.finished
 
 	await SceneTransition.change_to_file(CAMPFIRE_SCENE_PATH, false)
+
+
+# Polimento exclusivamente visual do World.
+var _fx_bounds: Rect2
+var _fx_layer: CanvasLayer
+var _fx_hud: Control
+var _fx_cells: Array[Vector2] = []
+var _fx_objective: Label
+var _fx_time := 0.0
+var _fx_dust: Array[Vector3] = []
+var _fx_last: Dictionary = {}
+var _fx_step := 0.0
+
+func _setup_world_polish(bounds: Rect2) -> void:
+	_fx_bounds = bounds
+	var ground: TileMapLayer = $ground
+	var cells := ground.get_used_cells()
+	for i in range(0, cells.size(), 4):
+		_fx_cells.append(ground.to_global(ground.map_to_local(cells[i])))
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 8.0
+	camera.reset_smoothing()
+	_fx_layer = CanvasLayer.new()
+	_fx_layer.layer = 3
+	add_child(_fx_layer)
+	_fx_hud = Control.new()
+	_fx_layer.add_child(_fx_hud)
+	_fx_hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fx_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fx_hud.draw.connect(_draw_world_hud)
+	_fx_objective = Label.new()
+	_fx_objective.position = Vector2(22, 54)
+	_fx_objective.add_theme_font_size_override("font_size", 14)
+	_fx_objective.add_theme_color_override("font_color", Color("d9f5f4"))
+	_fx_objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fx_hud.add_child(_fx_objective)
+	for actor in [player] + friends:
+		var shadow := Polygon2D.new()
+		var points := PackedVector2Array()
+		for i in 24:
+			var a := TAU * float(i) / 24.0
+			points.append(Vector2(cos(a)*9.0, sin(a)*3.0))
+		shadow.polygon = points
+		shadow.color = Color(0.03, 0.06, 0.08, 0.32)
+		shadow.position = Vector2(0, 3)
+		shadow.z_index = -1
+		actor.add_child(shadow)
+		_fx_last[actor] = actor.global_position
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(_fx_hud):
+		return
+	_fx_hud.visible = not (_menu_open or BattleLauncher.in_battle or _transitioning_to_campfire)
+	if not _fx_hud.visible:
+		return
+	_fx_time += delta
+	_fx_step += delta
+	for i in range(_fx_dust.size()-1, -1, -1):
+		var d := _fx_dust[i]
+		d.z -= delta
+		if d.z <= 0.0:
+			_fx_dust.remove_at(i)
+		else:
+			_fx_dust[i] = d
+	if _fx_step >= 0.12:
+		_fx_step = 0.0
+		for actor in [player] + friends:
+			if not is_instance_valid(actor):
+				continue
+			var pos: Vector2 = actor.global_position
+			var last: Vector2 = _fx_last.get(actor, pos)
+			if pos.distance_to(last) > 2.0 and pos.distance_to(last) < 40.0:
+				_fx_dust.append(Vector3(last.x, last.y+4.0, 0.38))
+			_fx_last[actor] = pos
+	var remaining := 0
+	for enemy in _enemy_queue:
+		if is_instance_valid(enemy) and not enemy.is_queued_for_deletion():
+			remaining += 1
+	_fx_objective.text = "Objetivo: derrotar inimigos (%d/3)" % (3-remaining) if remaining > 0 else "Objetivo: continue pela floresta"
+	_fx_hud.queue_redraw()
+
+func _draw_world_hud() -> void:
+	var ui := _fx_hud
+	var size := ui.size
+	var cyan := Color("35d9df")
+	var font := ThemeDB.fallback_font
+	var transform := get_viewport().get_canvas_transform()
+	# Luz difusa e partículas ambientais, sem alterar a iluminação dos sprites.
+	for i in 24:
+		var x := fposmod(float(i)*137.7 + sin(_fx_time*0.35+i)*18.0, maxf(size.x,1.0))
+		var y := fposmod(float(i)*83.3 - _fx_time*4.0, maxf(size.y,1.0))
+		var a := 0.18 + 0.18*sin(_fx_time*1.5+i)
+		ui.draw_circle(Vector2(x,y), 4.0, Color(0.65,0.94,0.62,a*0.15))
+		ui.draw_rect(Rect2(x,y,2,2), Color(0.8,1.0,0.65,a))
+	for d in _fx_dust:
+		var pos := transform * Vector2(d.x,d.y)
+		ui.draw_rect(Rect2(pos+Vector2(-3,0),Vector2(4,3)), Color(0.78,0.7,0.48,d.z*0.7))
+	# Painel e minimapa com coordenadas reais do mapa.
+	ui.draw_rect(Rect2(12,12,300,68), Color(0.035,0.07,0.12,0.88))
+	ui.draw_line(Vector2(12,12),Vector2(312,12),cyan,2.0)
+	ui.draw_string(font,Vector2(22,32),"CRAFTING ANARCHY",HORIZONTAL_ALIGNMENT_LEFT,-1,16,cyan)
+	ui.draw_string(font,Vector2(22,49),"SETOR // FLORESTA",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color.WHITE)
+	var map := Rect2(size.x-152,12,140,92)
+	ui.draw_rect(map,Color(0.035,0.07,0.12,0.9))
+	ui.draw_rect(map,cyan,false,1.0)
+	var inner := map.grow(-9.0)
+	for i in range(1,5):
+		var x := inner.position.x + inner.size.x*i/5.0
+		ui.draw_line(Vector2(x,inner.position.y),Vector2(x,inner.end.y),Color(0.2,0.5,0.5,0.2))
+	for wp in _fx_cells:
+		ui.draw_rect(Rect2(_fx_map_point(wp,inner),Vector2(2,2)),Color(0.22,0.48,0.40,0.55))
+	for enemy in _enemy_queue:
+		if is_instance_valid(enemy) and enemy.visible and not enemy.is_queued_for_deletion():
+			ui.draw_circle(_fx_map_point(enemy.global_position,inner),3.0,Color("ff536e"))
+	ui.draw_circle(_fx_map_point(player.global_position,inner),3.5,cyan)
+	ui.draw_string(font,Vector2(18,size.y-18),"TAB // GRUPO",HORIZONTAL_ALIGNMENT_LEFT,-1,13,cyan)
+	for corner in [Vector2(5,5),Vector2(size.x-5,5),Vector2(5,size.y-5),size-Vector2(5,5)]:
+		var sx := 1.0 if corner.x < size.x/2.0 else -1.0
+		var sy := 1.0 if corner.y < size.y/2.0 else -1.0
+		ui.draw_line(corner,corner+Vector2(16*sx,0),cyan,1.0)
+		ui.draw_line(corner,corner+Vector2(0,16*sy),cyan,1.0)
+
+func _fx_map_point(pos: Vector2, rect: Rect2) -> Vector2:
+	var uv := (pos-_fx_bounds.position)/_fx_bounds.size
+	return rect.position + uv.clamp(Vector2.ZERO,Vector2.ONE)*rect.size

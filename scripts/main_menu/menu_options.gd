@@ -1,4 +1,4 @@
-extends VFlowContainer
+extends VBoxContainer
 
 @export var gameplay_scene:PackedScene
 @export var settings_scene:PackedScene

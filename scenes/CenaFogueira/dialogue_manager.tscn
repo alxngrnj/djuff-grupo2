@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://bmh7rnju5ttam" path="res://scenes/CenaFogueira/scripts/dialogue_manager.gd" id="1_s0r3w"]
 [ext_resource type="Texture2D" uid="uid://bnp0qs10le3j1" path="res://assets/UI/dialog.png" id="2_dialog"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="3_vt323"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_3sytw"]
+font = ExtResource("3_vt323")
 font_size = 28
 
 [sub_resource type="LabelSettings" id="LabelSettings_nibba"]
+font = ExtResource("3_vt323")
 font_size = 39
 font_color = Color(1, 1, 0.38039216, 1)
 

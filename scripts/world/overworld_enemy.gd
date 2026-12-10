@@ -64,6 +64,8 @@ func _build_sprite() -> void:
 	_alert_label.text = "!"
 	_alert_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
 	_alert_label.add_theme_font_size_override("font_size", 18)
+	_alert_label.add_theme_color_override("font_outline_color", Color("182332"))
+	_alert_label.add_theme_constant_override("outline_size", 4)
 	_alert_label.position = Vector2(-4.0, -(head_top + 30.0))
 	_alert_label.visible = false
 	add_child(_alert_label)
@@ -214,7 +216,9 @@ func _show_pickup(text: String) -> void:
 	label.offset_top = 28.0
 	layer.add_child(label)
 	get_tree().root.add_child(layer)
+	label.modulate.a = 0.0
 	var tween := label.create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 0.18)
 	tween.tween_interval(1.8)
 	tween.tween_property(label, "modulate:a", 0.0, 0.6)
 	tween.tween_callback(layer.queue_free)

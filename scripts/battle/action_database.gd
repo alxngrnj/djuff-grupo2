@@ -39,13 +39,13 @@ static func _add(id: String, display_name: String, description: String, fp_cost:
 static func _build() -> void:
 	_add("jump", "Pulo",
 		"Pule na cabeca do inimigo. Aperte o botao ao pousar.",
-		0, 2, BattleAction.Command.SYNC, BattleAction.Target.ENEMY_SINGLE, BattleAction.Style.JUMP)
+		2, 3, BattleAction.Command.SYNC, BattleAction.Target.ENEMY_SINGLE, BattleAction.Style.JUMP)
 	_add("sword", "Soco",
 		"Dê um soco no inimigo. Aperte quando o cursor estiver na zona dourada.",
-		0, 3, BattleAction.Command.BAR, BattleAction.Target.ENEMY_SINGLE, BattleAction.Style.MELEE)
+		2, 4, BattleAction.Command.BAR, BattleAction.Target.ENEMY_SINGLE, BattleAction.Style.MELEE)
 	_add("burst", "Rajada",
 		"Atinge TODOS os inimigos. Aperte o botao varias vezes!",
-		3, 2, BattleAction.Command.MASH, BattleAction.Target.ENEMY_ALL, BattleAction.Style.RANGED)
+		3, 3, BattleAction.Command.MASH, BattleAction.Target.ENEMY_ALL, BattleAction.Style.RANGED)
 	_add("heal", "Curar",
 		"Recupera HP. Aperte quando o cursor estiver na zona dourada.",
-		2, 5, BattleAction.Command.BAR, BattleAction.Target.SELF, BattleAction.Style.SUPPORT)
+		2, 6, BattleAction.Command.BAR, BattleAction.Target.SELF, BattleAction.Style.SUPPORT)

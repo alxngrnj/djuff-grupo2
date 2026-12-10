@@ -33,6 +33,21 @@ var _base_scale: Vector2 = Vector2.ONE
 var _bar_width: float = 28.0
 var _bar_bg: ColorRect = null
 var _bar_fill: ColorRect = null
+var _bar_edges: Array[ColorRect] = []
+var _hp_visual_tween: Tween
+
+const HP_BLUE := Color(0.06, 0.43, 0.85)
+const HP_RED := Color(1.0, 0.18, 0.25)
+
+static func player_hp_color(ratio: float) -> Color:
+	return HP_RED.lerp(HP_BLUE, clampf(ratio, 0.0, 1.0))
+
+func _hp_color(ratio: float) -> Color:
+	if is_player:
+		return player_hp_color(ratio)
+	if data != null and data.id in ["ogro_final_grande", "ogro_final_pequeno"]:
+		return HP_RED
+	return HP_BLUE
 
 
 # ---------------------------------------------------------------------------
@@ -56,14 +71,32 @@ func setup_sprite(frames: SpriteFrames, offset_y: float, face_left: bool,
 func create_hp_bar(width: float, y: float) -> void:
 	_bar_width = width
 	_bar_bg = ColorRect.new()
-	_bar_bg.color = Color(0.0, 0.0, 0.0, 0.75)
+	_bar_bg.color = Color(0.07, 0.09, 0.16, 0.98)
 	_bar_bg.position = Vector2(-width / 2.0 - 1.0, y - 1.0)
 	_bar_bg.size = Vector2(width + 2.0, 6.0)
 	add_child(_bar_bg)
+	_bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bar_fill = ColorRect.new()
 	_bar_fill.position = Vector2(1.0, 1.0)
 	_bar_fill.size = Vector2(width, 4.0)
 	_bar_bg.add_child(_bar_fill)
+	_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var neon := _hp_color(1.0)
+	for edge_y in [0.0, 5.0]:
+		var edge := ColorRect.new()
+		edge.color = neon
+		edge.position = Vector2(0.0, edge_y)
+		edge.size = Vector2(width + 2.0, 1.0)
+		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_bar_bg.add_child(edge)
+		_bar_edges.append(edge)
+	for i in range(1, 7):
+		var tick := ColorRect.new()
+		tick.color = Color(0.07, 0.09, 0.16, 0.85)
+		tick.position = Vector2(1.0 + width * i / 7.0, 1.0)
+		tick.size = Vector2(0.6, 4.0)
+		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_bar_bg.add_child(tick)
 	_update_bar()
 
 
@@ -71,13 +104,13 @@ func _update_bar() -> void:
 	if _bar_fill == null:
 		return
 	var ratio := clampf(float(hp) / float(maxi(max_hp, 1)), 0.0, 1.0)
-	_bar_fill.size.x = _bar_width * ratio
-	if ratio > 0.5:
-		_bar_fill.color = Color(0.3, 0.85, 0.3)
-	elif ratio > 0.25:
-		_bar_fill.color = Color(0.95, 0.8, 0.2)
-	else:
-		_bar_fill.color = Color(0.9, 0.25, 0.25)
+	if _hp_visual_tween != null and _hp_visual_tween.is_valid():
+		_hp_visual_tween.kill()
+	_hp_visual_tween = create_tween()
+	_hp_visual_tween.tween_property(_bar_fill, "size:x", _bar_width * ratio, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_bar_fill.color = _hp_color(ratio)
+	for edge in _bar_edges:
+		edge.color = _bar_fill.color
 
 
 # ---------------------------------------------------------------------------

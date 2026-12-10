@@ -1,0 +1,1 @@
+Copie scripts e scenes para a raiz do projeto principal. Durante a escolha de ação, use Confirmar (ui_accept) para alternar entre básico e especial; depois pressione o botão do personagem. Básico recupera 1 MP. Teste na Godot antes de commitar.

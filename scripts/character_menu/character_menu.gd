@@ -77,7 +77,7 @@ func _build() -> void:
 
 
 func _refresh() -> void:
-	_status.text = "HP %d/%d    FP %d/%d" % [PlayerData.hp, PlayerData.max_hp, PlayerData.fp, PlayerData.max_fp]
+	_status.text = "HP %d/%d    Fôlego %d/%d" % [PlayerData.hp, PlayerData.max_hp, PlayerData.fp, PlayerData.max_fp]
 	for btn: String in PlayerData.BUTTONS:
 		var row: Button = _rows[btn]
 		var action: BattleAction = PlayerData.get_action_for(btn)
@@ -85,7 +85,7 @@ func _refresh() -> void:
 		if action != null:
 			name_text = action.display_name
 			if action.fp_cost > 0:
-				name_text += "  (%d FP)" % action.fp_cost
+				name_text += "  (%d fôlego)" % action.fp_cost
 		row.text = "Botao %s  [%s]    %s" % [PlayerData.button_label(btn), PlayerData.button_hint(btn), name_text]
 	var focus := get_viewport().gui_get_focus_owner()
 	for btn: String in PlayerData.BUTTONS:
