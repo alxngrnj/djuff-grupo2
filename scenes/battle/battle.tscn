@@ -1,6 +1,32 @@
 [gd_scene format=3 uid="uid://bs8llcanltsbc"]
 
 [ext_resource type="Script" uid="uid://bwwhb6hdcr8aa" path="res://scripts/battle/battle.gd" id="1_battle"]
+[ext_resource type="AudioStream" uid="uid://3nl0cfvugdsm" path="res://assets/sfx/bitcade_hit_punch.wav" id="2_fh7rg"]
+[ext_resource type="AudioStream" uid="uid://niv5q4jqmii0" path="res://assets/sfx/bitcade_hit_hurt.wav" id="3_pll4o"]
+[ext_resource type="AudioStream" uid="uid://25jckjpf85jo" path="res://assets/sfx/bitcade_magic_spell.wav" id="4_py4tk"]
+[ext_resource type="AudioStream" uid="uid://bcikh8umtfuks" path="res://assets/sfx/bitcade_jump_classic.wav" id="5_agsc7"]
+[ext_resource type="AudioStream" uid="uid://bvw467a77iiko" path="res://assets/sfx/bitcade_laser_charged.wav" id="5_pll4o"]
+[ext_resource type="AudioStream" uid="uid://c8donqq8mmc0m" path="res://assets/sfx/bitcade_hit_defeated.wav" id="6_oiw7q"]
+[ext_resource type="AudioStream" uid="uid://bxvrbr22152bn" path="res://assets/sfx/bitcade_jingle_victory.wav" id="8_agsc7"]
+[ext_resource type="AudioStream" uid="uid://c37f1qdik15m7" path="res://assets/sfx/bitcade_jingle_game_over.wav" id="9_oiw7q"]
 
 [node name="Battle" type="Node" unique_id=2132584848]
 script = ExtResource("1_battle")
+som_dano_inimigo = ExtResource("2_fh7rg")
+som_dano_aliado = ExtResource("3_pll4o")
+som_cura = ExtResource("4_py4tk")
+som_magia = ExtResource("5_pll4o")
+som_pulo = ExtResource("5_agsc7")
+som_morte_inimigo = ExtResource("6_oiw7q")
+som_morte_aliado = ExtResource("6_oiw7q")
+som_vitoria = ExtResource("8_agsc7")
+som_derrota = ExtResource("9_oiw7q")
+vol_dano_inimigo = -20.0
+vol_dano_aliado = -20.0
+vol_cura = -20.0
+vol_magia = -20.0
+vol_pulo = -20.0
+vol_morte_inimigo = -20.0
+vol_morte_aliado = -20.0
+vol_vitoria = -10.0
+vol_derrota = -10.0

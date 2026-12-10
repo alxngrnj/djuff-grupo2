@@ -6,6 +6,7 @@ signal dialogue_finished
 @onready var dialogue_box: Control = $DialogueBox
 @onready var dialogue_text: Label = $DialogueBox/DialogueText
 @onready var name_text: Label = $DialogueBox/NameText
+@onready var audio_avancar: AudioStreamPlayer = get_node_or_null("AudioAvancar")
 
 var dialogue_lines: Array = []
 var current_line_index: int = 0 #indica o dialogo atual
@@ -17,7 +18,8 @@ func _ready() -> void:
 	#caixa de texto invisível de inicio.
 	if dialogue_box:
 		dialogue_box.visible = false 
-
+	if audio_avancar:
+		audio_avancar.process_mode = Node.PROCESS_MODE_ALWAYS
 
 func start_dialogue(lines: Array) -> void: #recebe as falas
 	#caso a lista de falas estiver vazia, sai
@@ -86,6 +88,9 @@ func advance_dialogue():
 
 	if limite_por_pagina <= 0:
 		return
+		
+	if audio_avancar:
+		audio_avancar.play()
 	
 	# Verifica se o texto atual ainda tem linhas para serem mostradas
 	if dialogue_text.lines_skipped + limite_por_pagina < total_linhas:

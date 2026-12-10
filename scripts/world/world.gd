@@ -98,6 +98,11 @@ func _create_following_friends() -> void:
 		return
 	for i in friend_names.size():
 		var friend := packed.instantiate() as CharacterBody2D
+		
+		var audio_passos := friend.get_node_or_null("AudioPassos")
+		if audio_passos != null:
+			audio_passos.queue_free()
+			
 		friend.name = friend_names[i]
 		friend.set("sprite_folder", friend_sprite_folders[i])
 		friend.set("companion_sprite_path", "res://assets/companions/world/%s/" % friend_names[i])

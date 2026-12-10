@@ -9,11 +9,24 @@ extends CharacterBody2D
 
 var current_dir := "down"
 
+@onready var audio_passos: AudioStreamPlayer2D = $AudioPassos
+@onready var anim_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+var sons_terreno: Dictionary = {
+	"grama": preload("res://assets/sfx/passo_grama.wav"),
+	"terra": preload("res://assets/sfx/passo_terra.wav"),
+	"pedra": preload("res://assets/sfx/passo_pedra.wav")
+}
+
+const FRAMES_PISADA: Array[int] = [2, 5]
+
 func _ready() -> void:
 	_setup_townsperson_frames()
 	$AnimatedSprite2D.scale = escala_sprite
 	$AnimatedSprite2D.play("front_idle")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	# Conecta o sinal de troca de frame do AnimatedSprite2D
+	anim_sprite.frame_changed.connect(_on_animated_sprite_frame_changed)
 
 
 func _setup_townsperson_frames() -> void:
@@ -89,3 +102,44 @@ func play_anim(movement: int) -> void:
 		anim.play("front_walk" if movement == 1 else "front_idle")
 	else:
 		anim.play("back_walk" if movement == 1 else "back_idle")
+
+func _on_animated_sprite_frame_changed() -> void:
+	# Toca o som apenas nas animações "side_walk", "front_walk" ou "back_walk"
+	if anim_sprite.animation.ends_with("_walk") and anim_sprite.frame in FRAMES_PISADA:
+		tocar_som_passo()
+
+
+## Função principal: chame esta função nos frames de pisada da animação
+func tocar_som_passo() -> void:
+	if not audio_passos:
+		return
+		
+	if not is_in_group("player"):
+		return
+		
+	var terreno: String = _detectar_terreno_atual()
+	if terreno != "" and sons_terreno.has(terreno):
+		audio_passos.stream = sons_terreno[terreno]
+		audio_passos.pitch_scale = randf_range(0.9, 1.1)
+		audio_passos.play()
+
+
+## Função auxiliar: verifica os TileMapLayers de cima para baixo e retorna o terreno
+func _detectar_terreno_atual() -> String:
+	var layers := get_tree().get_nodes_in_group("chao_andavel")
+	layers.reverse() # Garante que o layer desenhado mais por cima seja checado primeiro
+	
+	# Dica: se tiver um Marker2D nos pés do player, troque global_position por $MarkerPes.global_position
+	var pos_pe: Vector2 = global_position
+	
+	for node in layers:
+		if node is TileMapLayer:
+			var coord: Vector2i = node.local_to_map(node.to_local(pos_pe))
+			var tile_data: TileData = node.get_cell_tile_data(coord)
+			
+			if tile_data:
+				var terreno: String = tile_data.get_custom_data("terreno")
+				if terreno != "":
+					return terreno
+					
+	return ""
