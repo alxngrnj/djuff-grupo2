@@ -34,6 +34,8 @@ var friend_following: Array[bool] = [false, false, false]
 @export var follow_stop_distance: float = 18.0
 @onready var player: CharacterBody2D = $player
 
+@export var teleport_rescue_distance: float = 170.0
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _menu_open or BattleLauncher.in_battle or _transitioning_to_campfire:
@@ -108,10 +110,11 @@ func _create_following_friends() -> void:
 		friend.set_process_input(false)
 		friend.set_process_unhandled_input(false)
 		friend.collision_layer = 0
-		friend.collision_mask = 0
+		friend.collision_mask = player.collision_mask
 		var collision := friend.get_node_or_null("CollisionShape2D") as CollisionShape2D
 		if collision != null:
-			collision.set_deferred("disabled", true)
+			collision.set_deferred("disabled", false)
+			collision.scale = Vector2(0.7, 0.7)
 		friend.global_position = player.global_position + friend_offsets[i]
 		friends.append(friend)
 
@@ -133,14 +136,38 @@ func _update_friend_animation(friend: CharacterBody2D, movement: Vector2) -> voi
 	var sprite := friend.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	if sprite == null:
 		return
+		
 	var moving := movement.length() > 0.01
 	var dir: String = str(friend.get("current_dir"))
+	
+	# Detecta a intenção horizontal real da Lena (funciona mesmo se velocity.x estiver 0)
+	var input_x := Input.get_axis("ui_left", "ui_right")
+	if is_zero_approx(input_x) and is_instance_valid(player):
+		input_x = signf(player.velocity.x)
+
 	if moving:
-		if absf(movement.x) > absf(movement.y):
+		# Na diagonal (input_x != 0), prioriza "left"/"right" em vez de "up"/"down"
+		# para usar side_walk e espelhar corretamente com flip_h
+		if not is_zero_approx(input_x):
+			dir = "right" if input_x > 0.0 else "left"
+		elif absf(movement.x) > absf(movement.y):
 			dir = "right" if movement.x > 0.0 else "left"
 		else:
 			dir = "down" if movement.y > 0.0 else "up"
 		friend.set("current_dir", dir)
+	elif is_instance_valid(player):
+		if not is_zero_approx(input_x):
+			dir = "right" if input_x > 0.0 else "left"
+		else:
+			dir = str(player.get("current_dir"))
+		friend.set("current_dir", dir)
+
+	# Aplica o espelhamento horizontal
+	if input_x < -0.01:
+		sprite.flip_h = true
+	elif input_x > 0.01:
+		sprite.flip_h = false
+	
 	match dir:
 		"right":
 			sprite.flip_h = false
@@ -159,40 +186,79 @@ func _update_friend_animation(friend: CharacterBody2D, movement: Vector2) -> voi
 func _update_following_friends(delta: float) -> void:
 	if not is_instance_valid(player) or friends.is_empty():
 		return
-
+	
+	var move_speed := float(player.get("speed"))
+	
 	for i in friends.size():
 		var friend := friends[i]
-
 		if not is_instance_valid(friend):
 			continue
 
-		var target = player.global_position + friend_offsets[i]
-		var distance = friend.global_position.distance_to(target)
+		var target := player.global_position + friend_offsets[i]
+		var distance := friend.global_position.distance_to(target)
 
-		# Começa a seguir somente quando Lena se afasta.
+		# Resgate anti-travamento: se ficou preso em uma árvore/pedra e a Lena foi longe
+		if distance > teleport_rescue_distance:
+			friend.global_position = player.global_position
+			friend.velocity = Vector2.ZERO
+			friend_following[i] = false
+			_update_friend_animation(friend, Vector2.ZERO)
+			continue
+
 		if not friend_following[i]:
 			if distance > follow_start_distance:
 				friend_following[i] = true
-
-		# Para quando chega perto da posição desejada.
 		else:
 			if distance <= follow_stop_distance:
 				friend_following[i] = false
 
 		if friend_following[i]:
-			var previous_position = friend.global_position
-
-			friend.global_position = friend.global_position.move_toward(
-				target,
-				float(player.get("speed")) * delta
-			)
+			var previous_position := friend.global_position
+			var dir_to_target := (target - friend.global_position).normalized()
+			friend.velocity = dir_to_target * move_speed
+			friend.move_and_slide()
 
 			_update_friend_animation(
 				friend,
 				friend.global_position - previous_position
 			)
 		else:
+			friend.velocity = Vector2.ZERO
 			_update_friend_animation(friend, Vector2.ZERO)
+	
+	#for i in friends.size():
+		#var friend := friends[i]
+#
+		#if not is_instance_valid(friend):
+			#continue
+#
+		#var target = player.global_position + friend_offsets[i]
+		#var distance = friend.global_position.distance_to(target)
+#
+		## Começa a seguir somente quando Lena se afasta.
+		#if not friend_following[i]:
+			#if distance > follow_start_distance:
+				#friend_following[i] = true
+#
+		## Para quando chega perto da posição desejada.
+		#else:
+			#if distance <= follow_stop_distance:
+				#friend_following[i] = false
+#
+		#if friend_following[i]:
+			#var previous_position = friend.global_position
+#
+			#friend.global_position = friend.global_position.move_toward(
+				#target,
+				#float(player.get("speed")) * delta
+			#)
+#
+			#_update_friend_animation(
+				#friend,
+				#friend.global_position - previous_position
+			#)
+		#else:
+			#_update_friend_animation(friend, Vector2.ZERO)
 
 func _create_world_boundaries(map_rect: Rect2) -> void:
 	var bounds: StaticBody2D = $WorldBounds

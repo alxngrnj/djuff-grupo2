@@ -78,15 +78,14 @@ func play_anim(movement: int) -> void:
 	var dir := current_dir
 	var anim: AnimatedSprite2D = $AnimatedSprite2D
 
-	if dir == "right":
+	if velocity.x < 0.0:
+			anim.flip_h = true
+	elif velocity.x > 0.0:
 		anim.flip_h = false
-		anim.play("side_walk" if movement == 1 else "side_idle")
-	elif dir == "left":
-		anim.flip_h = true
+
+	if dir == "right" or dir == "left":
 		anim.play("side_walk" if movement == 1 else "side_idle")
 	elif dir == "down":
-		anim.flip_h = false
 		anim.play("front_walk" if movement == 1 else "front_idle")
 	else:
-		anim.flip_h = false
 		anim.play("back_walk" if movement == 1 else "back_idle")

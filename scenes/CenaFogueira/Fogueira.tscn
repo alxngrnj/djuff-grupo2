@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://b7nmdjrx0qevk" path="res://scenes/CenaFogueira/background/Tiles/everything grass.png" id="15_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b10lf2723ldkf" path="res://scenes/CenaFogueira/background/Tiles/Campfire sheet.png" id="16_6o8vk"]
 [ext_resource type="AudioStream" uid="uid://gq6uy4ivcjkj" path="res://scenes/CenaFogueira/Audio/bbc_moorland--_nhu0510424.mp3" id="24_6o8vk"]
-[ext_resource type="PackedScene" uid="uid://caw430wj0omdp" path="res://scenes/gameplay/lab_options_panel.tscn" id="25_options_panel"]
+[ext_resource type="Texture2D" uid="uid://bufbxsf4oss8l" path="res://assets/townspeople/12/Idle.png" id="25_clu60"]
 [ext_resource type="Texture2D" uid="uid://bbl7jyqxvssfc" path="res://assets/companions/world/Astra/Idle.png" id="idle_Astra"]
 [ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
 [ext_resource type="Texture2D" uid="uid://dl75i5wkh6xg6" path="res://assets/companions/world/Bram/Idle.png" id="idle_Bram"]
@@ -1525,7 +1525,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 6.0
+"speed": 4.0
 }]
 
 [sub_resource type="Gradient" id="Gradient_p1eju"]
@@ -1569,7 +1569,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 6.0
+"speed": 4.0
 }]
 
 [sub_resource type="AtlasTexture" id="Atlas_Astra_0"]
@@ -1605,7 +1605,43 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 6.0
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eblis"]
+atlas = ExtResource("25_clu60")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cv1td"]
+atlas = ExtResource("25_clu60")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mncx8"]
+atlas = ExtResource("25_clu60")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rn0y"]
+atlas = ExtResource("25_clu60")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nibba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eblis")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cv1td")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mncx8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rn0y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
 }]
 
 [node name="Fogueira" type="Node2D" unique_id=1613490273]
@@ -1767,21 +1803,21 @@ texture = SubResource("CompressedTexture2D_b8aap")
 [node name="P1" type="Node2D" parent="Botoes" unique_id=1496817901]
 
 [node name="SpriteInputP1" type="Sprite2D" parent="Botoes/P1" unique_id=1623446425]
-position = Vector2(622, 475)
+position = Vector2(557, 441)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_r6xa7")
 
 [node name="P2" type="Node2D" parent="Botoes" unique_id=1058945730]
 
 [node name="SpriteInputP2" type="Sprite2D" parent="Botoes/P2" unique_id=256860269]
-position = Vector2(491, 475)
+position = Vector2(418, 470)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_sbdmr")
 
 [node name="P3" type="Node2D" parent="Botoes" unique_id=1196046544]
 
 [node name="SpriteInputP3" type="Sprite2D" parent="Botoes/P3" unique_id=1178320582]
-position = Vector2(767, 475)
+position = Vector2(715, 442)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_dw1ew")
 
@@ -1838,46 +1874,49 @@ texture = SubResource("GradientTexture2D_3sytw")
 [node name="Characters" type="Node2D" parent="." unique_id=1809471546]
 
 [node name="SpriteTemp1" type="AnimatedSprite2D" parent="Characters" unique_id=1678876891]
+process_mode = 3
 light_mask = 3
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
-position = Vector2(624, 534)
+position = Vector2(554, 519)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("Frames_Kai")
 autoplay = "default"
 offset = Vector2(0, -8)
 
 [node name="LuzNoPersonagem" type="PointLight2D" parent="Characters/SpriteTemp1" unique_id=1956897014]
-position = Vector2(-0.46291828, 0.92585206)
-scale = Vector2(0.20976488, 0.5207956)
+position = Vector2(1.0789638, 0.92585206)
+scale = Vector2(0.2579487, 0.5207956)
 color = Color(1, 0.9, 0.65, 1)
 energy = 2.0
 range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_twkuq")
 
 [node name="SpriteTemp2" type="AnimatedSprite2D" parent="Characters" unique_id=1128673531]
+process_mode = 3
 light_mask = 3
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
-position = Vector2(493.00006, 534)
+position = Vector2(420, 547)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("Frames_Bram")
 autoplay = "default"
 offset = Vector2(0, -8)
 
 [node name="LuzNoPersonagem2" type="PointLight2D" parent="Characters/SpriteTemp2" unique_id=504986383]
-position = Vector2(-0.46291828, 0.92585206)
-scale = Vector2(0.20976488, 0.5207956)
+position = Vector2(-0.33332968, -0.99999034)
+scale = Vector2(0.26634067, 0.5207956)
 color = Color(1, 0.9, 0.65, 1)
 energy = 2.0
 range_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_twkuq")
 
 [node name="SpriteTemp3" type="AnimatedSprite2D" parent="Characters" unique_id=371794807]
+process_mode = 3
 light_mask = 3
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
-position = Vector2(768, 536)
+position = Vector2(711, 520)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("Frames_Astra")
 autoplay = "default"
@@ -1885,9 +1924,29 @@ offset = Vector2(0, -8)
 flip_h = true
 
 [node name="LuzNoPersonagem3" type="PointLight2D" parent="Characters/SpriteTemp3" unique_id=1681353610]
-position = Vector2(-1.2165895, 1.3887813)
+position = Vector2(1.0000037, -0.4602962)
 rotation = -3.1415927
-scale = Vector2(0.28747848, 0.5207956)
+scale = Vector2(0.28747848, 0.5560134)
+color = Color(1, 0.9, 0.65, 1)
+energy = 2.0
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_twkuq")
+
+[node name="Lena" type="AnimatedSprite2D" parent="Characters" unique_id=1306887897]
+process_mode = 3
+light_mask = 3
+position = Vector2(815.00006, 504)
+scale = Vector2(3.535, 3.535)
+sprite_frames = SubResource("SpriteFrames_nibba")
+autoplay = "default"
+flip_h = true
+
+[node name="LuzNoPersonagem4" type="PointLight2D" parent="Characters/Lena" unique_id=1206049049]
+light_mask = 3
+texture_filter = 1
+position = Vector2(-0.28289628, 10.749642)
+rotation = 3.1415925
+scale = Vector2(0.24397042, 0.44197646)
 color = Color(1, 0.9, 0.65, 1)
 energy = 2.0
 range_item_cull_mask = 2
