@@ -98,7 +98,20 @@ func _ready() -> void:
 	if not ENDINGS.has(ending_id):
 		push_error("Unsupported ending id: %d" % ending_id)
 		return
+	
+	var ending_music: AudioStream
 
+	match ending_id:
+		1, 2:
+			ending_music = preload("res://assets/audio/bad_ending.wav")
+		3:
+			ending_music = preload("res://assets/audio/good_ending.wav")
+			
+	if ending_id != 4:
+		MusicPlayer.stop()
+		MusicPlayer.stream = ending_music
+		MusicPlayer.start_music()
+	
 	if back_button != null:
 		back_button.hide()
 	for line in ENDINGS[ending_id]:
