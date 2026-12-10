@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://crqvie1spn8na" path="res://scripts/player.gd" id="1_onrkg"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3vyb7"]
-load_path = "res://.godot/imported/Idle_2.png-0e60920e4ccfc9df25a1a2302c4ec3ef.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
 atlas = SubResource("CompressedTexture2D_3vyb7")
@@ -22,7 +21,6 @@ atlas = SubResource("CompressedTexture2D_3vyb7")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g2els"]
-load_path = "res://.godot/imported/Walk_2.png-64f1a482f3588b364a36cde8244f7b8c.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
 atlas = SubResource("CompressedTexture2D_g2els")
@@ -111,4 +109,5 @@ position = Vector2(1, -2)
 shape = SubResource("CircleShape2D_g2els")
 
 [node name="AudioPassos" type="AudioStreamPlayer2D" parent="." unique_id=957409005]
+volume_db = 15.0
 bus = &"SFX"

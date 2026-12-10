@@ -180,6 +180,7 @@ theme_override_font_sizes/font_size = 20
 text = "quit"
 
 [node name="SelectSfx" parent="MenuOptions" unique_id=820039607 instance=ExtResource("4_82nwe")]
+volume_db = 0.0
 
 [connection signal="pressed" from="MenuOptions/Start" to="MenuOptions" method="_on_start_pressed"]
 [connection signal="pressed" from="MenuOptions/Settings" to="MenuOptions" method="_on_settings_pressed"]
