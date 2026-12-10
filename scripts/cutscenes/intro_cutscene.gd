@@ -57,7 +57,7 @@ func _ready() -> void:
 			return
 
 	_transition_started = true
-	await SceneTransition.change_to_file(MENU_SCENE)
+	await _enter_menu()
 
 
 func _show_future(lines: Dictionary) -> void:
@@ -117,4 +117,8 @@ func _is_skip_input(event: InputEvent) -> bool:
 
 
 func _return_to_menu() -> void:
+	await _enter_menu()
+
+
+func _enter_menu() -> void:
 	await SceneTransition.change_to_file(MENU_SCENE)

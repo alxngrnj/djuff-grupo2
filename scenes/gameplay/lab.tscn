@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cv830nvsg2o4q" path="res://scenes/player.tscn" id="2_jb4g5"]
 [ext_resource type="Texture2D" uid="uid://ctqgmini0pugq" path="res://assets/pixel_cyberpunk_interior_free_1.0.1/pixel-cyberpunk-interior.png" id="2_t6rqj"]
 [ext_resource type="PackedScene" uid="uid://p5wa6sh0aq3p" path="res://scenes/CenaFogueira/dialogue_manager.tscn" id="4_dialogue"]
+[ext_resource type="PackedScene" uid="uid://caw430wj0omdp" path="res://scenes/gameplay/lab_options_panel.tscn" id="5_options_panel"]
 [ext_resource type="Texture2D" uid="uid://c1oe1v0wuk5vv" path="res://assets/cutscene/City Landscape/Sky.png" id="4_dyyc7"]
 [ext_resource type="Texture2D" uid="uid://beewd55ruoph1" path="res://assets/cutscene/City Landscape/Buildings 1.png" id="5_g3cec"]
 [ext_resource type="Texture2D" uid="uid://dc781v5abj4kr" path="res://assets/cutscene/City Landscape/Shade 2.png" id="6_bd0ae"]
@@ -414,3 +415,4 @@ bus = &"SFX"
 stream = ExtResource("13_p6i63")
 volume_db = -30.0
 bus = &"SFX"
+[node name="LabOptionsPanel" parent="." instance=ExtResource("5_options_panel")]

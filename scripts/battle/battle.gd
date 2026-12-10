@@ -910,7 +910,7 @@ func _spawn_party() -> void:
 
 		var tint: Color = d.tint
 		var party_frames: SpriteFrames
-		if d.nome in ["Kai", "Astra", "Zapan"]:
+		if d.nome in ["Kai", "Astra", "Bram"]:
 			party_frames = _build_companion_battle_frames(d.nome)
 		elif d.idle_sheet != null and d.walk_sheet != null:
 			party_frames = _build_townsperson_battle_frames(d.idle_sheet, d.walk_sheet)
@@ -921,7 +921,7 @@ func _spawn_party() -> void:
 				tint = PARTY_TEST_TINTS[i]
 			party_frames = SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS)
 		# Os novos sprites têm quadros de 48x48; flip horizontal faz a party olhar para os inimigos.
-		if d.nome in ["Kai", "Astra", "Zapan"]:
+		if d.nome in ["Kai", "Astra", "Bram"]:
 			m.setup_sprite(party_frames, -23.0, true, tint, 0.96 * 1.15)
 		else:
 			m.setup_sprite(party_frames, -19.0, true, tint, 1.2 * 1.15)

@@ -7,7 +7,7 @@ var supplies_collected := false
 var mission_read := false
 var active_interaction := ""
 var contacts_box: VBoxContainer
-var computer_navigation: HBoxContainer
+var computer_navigation: VBoxContainer
 var computer_back_button: Button
 var close_button: Button
 var prompt: Label
@@ -24,6 +24,7 @@ var interactables: Dictionary
 @onready var audio_pc_voltar: AudioStreamPlayer = $Audio/AudioVoltar
 
 
+@onready var options_panel: LabOptionsPanel = $LabOptionsPanel
 
 func _ready() -> void:
 	player = $PlayerLena
@@ -55,7 +56,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if active_interaction == "contact_dialogue" and not dialogue_manager.is_dialogue_active:
 		active_interaction = "computer"
-		dialogue_manager.show_interaction("Contatos", "Escolha um contato para convida-lo para a missao:")
+		options_panel.open_options("Contatos", "convide um contato para a missao")
 		_show_contacts()
 
 	if active_interaction in ["portrait_dialogue", "quest_dialogue"] and not dialogue_manager.is_dialogue_active:
@@ -174,6 +175,14 @@ func _create_interface() -> void:
 			audio_pc_voltar.play()
 		_close_interaction())
 	dialogue_manager.dialogue_box.add_child(close_button)
+	contacts_box = options_panel.contacts_box
+	computer_navigation = options_panel.computer_navigation
+	computer_back_button = options_panel.computer_back_button
+	close_button = options_panel.close_button
+	options_panel.quest_button.pressed.connect(_show_quest)
+	options_panel.contacts_button.pressed.connect(_show_contacts)
+	computer_back_button.pressed.connect(_show_computer)
+	close_button.pressed.connect(_close_interaction)
 
 func _interact(target: String) -> void:
 	match target:
@@ -211,7 +220,7 @@ func _show_portrait_dialogue() -> void:
 
 func _show_computer() -> void:
 	active_interaction = "computer"
-	dialogue_manager.show_interaction("Computador", "Selecione uma opcao para continuar.")
+	options_panel.open_options("Computador", "Selecione uma opcao para continuar")
 	contacts_box.hide()
 	computer_navigation.show()
 	computer_back_button.hide()
@@ -221,7 +230,7 @@ func _show_computer() -> void:
 func _show_quest() -> void:
 	mission_read = true
 	active_interaction = "quest_email"
-	dialogue_manager.close_interaction()
+	options_panel.close_options()
 	contacts_box.hide()
 	computer_navigation.hide()
 	computer_back_button.hide()
@@ -327,9 +336,8 @@ func _start_quest_dialogue() -> void:
 	])
 
 func _show_contacts() -> void:
-	dialogue_manager.update_interaction("Contatos", "Escolha um contato para convida-lo para a missao:")
+	options_panel.update_options("Contatos", "convide um contato para a missao")
 	computer_navigation.hide()
-	computer_back_button.position = Vector2(25, 325)
 	computer_back_button.show()
 	close_button.show()
 	contacts_box.show()
@@ -337,7 +345,8 @@ func _show_contacts() -> void:
 		child.queue_free()
 	for contact in ["Kai", "Bram", "Astra"]:
 		var button := Button.new()
-		button.text = contact + (" (convidado)" if contact in friends_called else " - convidar para a quest")
+		button.text = contact
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.disabled = contact in friends_called
 		button.pressed.connect(_invite_friend.bind(contact))
 		contacts_box.add_child(button)
@@ -372,7 +381,7 @@ func _invite_friend(contact: String) -> void:
 	contacts_box.hide()
 	computer_back_button.hide()
 	close_button.hide()
-	dialogue_manager.close_interaction()
+	options_panel.close_options()
 	dialogue_manager.start_dialogue(lines)
 
 func _collect_supplies() -> void:
@@ -401,7 +410,7 @@ func _use_door() -> void:
 
 func _show_message(title: String, message: String) -> void:
 	active_interaction = "message"
-	dialogue_manager.show_interaction(title, message)
+	options_panel.open_options(title, message)
 	contacts_box.hide()
 	computer_navigation.hide()
 	computer_back_button.hide()
@@ -410,7 +419,8 @@ func _show_message(title: String, message: String) -> void:
 
 func _close_interaction() -> void:
 	active_interaction = ""
-	dialogue_manager.close_interaction()
+	if options_panel.dialogue_box.visible:
+		options_panel.close_options()
 
 func _input(event: InputEvent) -> void:
 	if active_interaction != "" and event.is_action_pressed("ui_cancel"):

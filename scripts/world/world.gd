@@ -20,7 +20,7 @@ var _ultima_pos_player: Vector2 = Vector2.ZERO
 
 var camera: Camera2D
 var friends: Array[CharacterBody2D] = []
-var friend_names: Array[String] = ["Kai", "Astra", "Zapan"]
+var friend_names: Array[String] = ["Kai", "Astra", "Bram"]
 var friend_sprite_folders: Array[String] = ["1", "3", "11"]
 var friend_offsets: Array[Vector2] = [
 	Vector2(-28, 18),

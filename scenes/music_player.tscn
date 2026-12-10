@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c474g0t5b6twy"]
+
+[ext_resource type="AudioStream" uid="uid://1afrpbufcmvc" path="res://assets/audio/intro.ogg" id="1_ql6qh"]
+[ext_resource type="Script" uid="uid://3ncnmkjcn8vo" path="res://scripts/music_player.gd" id="1_script"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=419701154]
+process_mode = 3
+stream = ExtResource("1_ql6qh")
+autoplay = true
+script = ExtResource("1_script")

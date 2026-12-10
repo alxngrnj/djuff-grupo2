@@ -21,11 +21,13 @@
 [ext_resource type="Texture2D" uid="uid://m37v7miflm36" path="res://scenes/CenaFogueira/background/Tiles/Tall Grass.png" id="14_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b7nmdjrx0qevk" path="res://scenes/CenaFogueira/background/Tiles/everything grass.png" id="15_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b10lf2723ldkf" path="res://scenes/CenaFogueira/background/Tiles/Campfire sheet.png" id="16_6o8vk"]
+[ext_resource type="AudioStream" uid="uid://gq6uy4ivcjkj" path="res://scenes/CenaFogueira/Audio/bbc_moorland--_nhu0510424.mp3" id="24_6o8vk"]
+[ext_resource type="PackedScene" uid="uid://caw430wj0omdp" path="res://scenes/gameplay/lab_options_panel.tscn" id="25_options_panel"]
 [ext_resource type="Texture2D" uid="uid://bufbxsf4oss8l" path="res://assets/townspeople/12/Idle.png" id="25_clu60"]
 [ext_resource type="AudioStream" uid="uid://c3t4vi655fy7j" path="res://assets/sfx/soundsforyou-campfire-crackling-fireplace-sound-119594.mp3" id="26_clu60"]
 [ext_resource type="Texture2D" uid="uid://bbl7jyqxvssfc" path="res://assets/companions/world/Astra/Idle.png" id="idle_Astra"]
 [ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
-[ext_resource type="Texture2D" uid="uid://dl75i5wkh6xg6" path="res://assets/companions/world/Zapan/Idle.png" id="idle_Zapan"]
+[ext_resource type="Texture2D" uid="uid://dl75i5wkh6xg6" path="res://assets/companions/world/Bram/Idle.png" id="idle_Bram"]
 
 [sub_resource type="Environment" id="Environment_3sytw"]
 glow_enabled = true
@@ -1536,36 +1538,36 @@ gradient = SubResource("Gradient_p1eju")
 fill_from = Vector2(0.039130434, 0.4695652)
 fill_to = Vector2(1, 0.5173913)
 
-[sub_resource type="AtlasTexture" id="Atlas_Zapan_0"]
-atlas = ExtResource("idle_Zapan")
+[sub_resource type="AtlasTexture" id="Atlas_Bram_0"]
+atlas = ExtResource("idle_Bram")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_Zapan_1"]
-atlas = ExtResource("idle_Zapan")
+[sub_resource type="AtlasTexture" id="Atlas_Bram_1"]
+atlas = ExtResource("idle_Bram")
 region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_Zapan_2"]
-atlas = ExtResource("idle_Zapan")
+[sub_resource type="AtlasTexture" id="Atlas_Bram_2"]
+atlas = ExtResource("idle_Bram")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="Atlas_Zapan_3"]
-atlas = ExtResource("idle_Zapan")
+[sub_resource type="AtlasTexture" id="Atlas_Bram_3"]
+atlas = ExtResource("idle_Bram")
 region = Rect2(144, 0, 48, 48)
 
-[sub_resource type="SpriteFrames" id="Frames_Zapan"]
+[sub_resource type="SpriteFrames" id="Frames_Bram"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Atlas_Zapan_0")
+"texture": SubResource("Atlas_Bram_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("Atlas_Zapan_1")
+"texture": SubResource("Atlas_Bram_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("Atlas_Zapan_2")
+"texture": SubResource("Atlas_Bram_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("Atlas_Zapan_3")
+"texture": SubResource("Atlas_Bram_3")
 }],
 "loop": 1,
 "name": &"default",
@@ -1849,6 +1851,8 @@ icon_alignment = 2
 
 [node name="DialogueManager" parent="." unique_id=427966373 instance=ExtResource("6_b8aap")]
 
+[node name="LabOptionsPanel" parent="." instance=ExtResource("25_options_panel")]
+
 [node name="SceneManager" type="Node" parent="." unique_id=467625782]
 
 [node name="LuzFogueira1" type="PointLight2D" parent="." unique_id=131721809]
@@ -1897,7 +1901,7 @@ texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
 position = Vector2(420, 547)
 scale = Vector2(3, 3)
-sprite_frames = SubResource("Frames_Zapan")
+sprite_frames = SubResource("Frames_Bram")
 autoplay = "default"
 offset = Vector2(0, -8)
 
