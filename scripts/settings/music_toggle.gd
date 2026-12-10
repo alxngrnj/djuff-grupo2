@@ -5,3 +5,4 @@ func _ready() -> void:
 
 func _on_toggled(bpressed: bool) -> void:
 	Global.set_setting("play_music", bpressed)
+	MusicPlayer.set_music_enabled(bpressed)
