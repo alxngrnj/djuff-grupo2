@@ -29,6 +29,7 @@ MusicPlayer="*res://scenes/music_player.tscn"
 PlayerData="*res://scripts/battle/player_data.gd"
 BattleLauncher="*res://scripts/battle/battle_launcher.gd"
 SceneFlow="*res://scripts/scene_flow.gd"
+CRTFilter="*res://scripts/crt_filter.gd"
 
 [display]
 

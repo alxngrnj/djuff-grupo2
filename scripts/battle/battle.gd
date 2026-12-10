@@ -1,15 +1,11 @@
 extends Node
 ## Cena de batalha por turnos com action commands (estilo Paper Mario).
 ##
-## Nao ha menu de acoes: cada acao esta ligada a um botao (A/B/X/Y), escolhido
-## antes no menu do personagem (PlayerData.slots). No turno do jogador, basta
-## apertar o botao da acao. Esquerda/direita trocam o alvo.
+## Nao ha menu de acoes: cada personagem conserva seu comando, e o botao que o
+## dispara pode ser trocado no menu do personagem. Esquerda/direita trocam o alvo.
 ##
-## PARTY: sao 4 personagens (PlayerData.party_data), um por botao. O botao A e do
-## personagem 1, o B do 2, o X do 3 e o Y do 4; o ataque de cada um e a acao que
-## esta naquele botao. Em cada rodada cada personagem age UMA vez, na ordem que
-## voce apertar. A cada ataque de um personagem, UM inimigo ataca um personagem
-## sorteado, e assim por diante (os inimigos se revezam).
+## PARTY: cada botao dispara o comando do personagem atualmente associado a ele.
+## Cada acao do jogador e seguida por um ataque inimigo a um personagem sorteado.
 ##
 ## Tudo e montado por codigo; a cena battle.tscn so tem este script.
 
@@ -196,9 +192,9 @@ func _run_battle() -> void:
 			# 1) um personagem ataca
 			var index: int = await _wait_for_action()
 			acted_any = true
-			_acted[index] = true
+			# _acted[index] = true
 			player = party[index]
-			var action: BattleAction = PlayerData.get_action_for(PlayerData.BUTTONS[index])
+			var action: BattleAction = PlayerData.get_action_for_member(index)
 			await _execute_action(action)
 			_refresh_hud()
 			if _alive_enemies().is_empty():
@@ -277,9 +273,9 @@ func _finish(result: String) -> void:
 # Turno do jogador
 # ===========================================================================
 func _start_round() -> void:
-	_acted.clear()
+	# _acted.clear()
 	for m in party:
-		_acted.append(not m.is_alive())
+		# _acted.append(not m.is_alive())
 		if m.is_alive():
 			m.fp = mini(m.fp + FP_REGEN_PER_TURN, m.max_fp)
 	_refresh_hud()
@@ -287,9 +283,10 @@ func _start_round() -> void:
 
 func _can_anyone_act() -> bool:
 	for i in party.size():
-		if _acted[i] or not party[i].is_alive():
+		# if _acted[i] or not party[i].is_alive():
+		if not party[i].is_alive():
 			continue
-		var action: BattleAction = PlayerData.get_action_for(PlayerData.BUTTONS[i])
+		var action: BattleAction = PlayerData.get_action_for_member(i)
 		if action != null and action.fp_cost <= party[i].fp:
 			return true
 	return false
@@ -322,12 +319,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _try_action(btn: String) -> void:
-	var index: int = PlayerData.BUTTONS.find(btn)
+	var index: int = PlayerData.get_member_index_for_button(btn)
 	if index < 0 or index >= party.size():
 		return
 	var member: Battler = party[index]
-	var action: BattleAction = PlayerData.get_action_for(btn)
-	if action == null or not member.is_alive() or _acted[index]:
+	var action: BattleAction = PlayerData.get_action_for_member(index)
+	# if action == null or not member.is_alive() or _acted[index]:
+	if action == null or not member.is_alive():
 		return
 	if action.fp_cost > member.fp:
 		_pulse_slot(btn, Color(0.9, 0.2, 0.2))
@@ -884,12 +882,13 @@ func _update_slots() -> void:
 		var hp_fill: ColorRect = entry["hp"]
 		var fp_fill: ColorRect = entry["fp"]
 		var head := ""
-		if i >= party.size():
+		var member_index := PlayerData.get_member_index_for_button(btn)
+		if member_index < 0 or member_index >= party.size():
 			label.text = head + "-\n" + PlayerData.button_hint(btn)
 			panel.modulate.a = 0.3
 			continue
-		var member: Battler = party[i]
-		var action: BattleAction = PlayerData.get_action_for(btn)
+		var member: Battler = party[member_index]
+		var action: BattleAction = PlayerData.get_action_for_member(member_index)
 		_set_bar(hp_fill, float(member.hp) / float(maxi(member.max_hp, 1)))
 		_set_bar(fp_fill, float(member.fp) / float(maxi(member.max_fp, 1)))
 		var line2 := "-"
@@ -905,8 +904,9 @@ func _update_slots() -> void:
 		hp_text.text = "VIDA %d/%d" % [member.hp, member.max_hp]
 		fp_text.text = "FÔLEGO %d/%d" % [member.fp, member.max_fp]
 		action_text.text = line2
-		var acted: bool = i < _acted.size() and _acted[i]
-		var usable := member.is_alive() and not acted and action != null and action.fp_cost <= member.fp
+		# var acted: bool = i < _acted.size() and _acted[i]
+		# var usable := member.is_alive() and not acted and action != null and action.fp_cost <= member.fp
+		var usable := member.is_alive() and action != null and action.fp_cost <= member.fp
 		if _state == State.WAIT_PLAYER and usable:
 			panel.modulate.a = 1.0
 		else:

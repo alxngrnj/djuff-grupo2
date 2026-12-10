@@ -195,6 +195,8 @@ func apertar_varias(duracao := 2.0, meta := 12) -> Resultado:
 			contagem += 1
 			_texto.text = "%d / %d" % [contagem, meta]
 			_progresso.size.x = LARGURA * clampf(float(contagem) / float(meta), 0.0, 1.0)
+			if contagem >= meta:
+				break
 
 	_barra.hide()
 	_progresso.hide()
