@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_at7ld")
-nome = "Zapan"
+nome = "Bram"
 idle_sheet = ExtResource("2_idle")
 walk_sheet = ExtResource("3_walk")
 hp_max = 9
