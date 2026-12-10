@@ -7,6 +7,9 @@ var elapsed := 0.0
 var overlay: Control
 
 func _ready() -> void:
+	MusicPlayer.stream = preload("res://assets/audio/menu.ogg")
+	MusicPlayer.start_music()
+	
 	# Keep the original animated city and car scene untouched.
 	$Title.text = "CRAFTING"
 	$Title2.text = "ANARCHY"
