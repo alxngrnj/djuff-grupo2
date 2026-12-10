@@ -21,12 +21,12 @@
 [ext_resource type="Texture2D" uid="uid://m37v7miflm36" path="res://scenes/CenaFogueira/background/Tiles/Tall Grass.png" id="14_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b7nmdjrx0qevk" path="res://scenes/CenaFogueira/background/Tiles/everything grass.png" id="15_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b10lf2723ldkf" path="res://scenes/CenaFogueira/background/Tiles/Campfire sheet.png" id="16_6o8vk"]
-[ext_resource type="AudioStream" uid="uid://gq6uy4ivcjkj" path="res://scenes/CenaFogueira/Audio/bbc_moorland--_nhu0510424.mp3" id="24_6o8vk"]
-[ext_resource type="PackedScene" uid="uid://caw430wj0omdp" path="res://scenes/gameplay/lab_options_panel.tscn" id="25_options_panel"]
 [ext_resource type="Texture2D" uid="uid://bufbxsf4oss8l" path="res://assets/townspeople/12/Idle.png" id="25_clu60"]
+[ext_resource type="PackedScene" uid="uid://caw430wj0omdp" path="res://scenes/gameplay/lab_options_panel.tscn" id="25_options_panel"]
+[ext_resource type="AudioStream" uid="uid://c3t4vi655fy7j" path="res://assets/sfx/soundsforyou-campfire-crackling-fireplace-sound-119594.mp3" id="26_clu60"]
 [ext_resource type="Texture2D" uid="uid://bbl7jyqxvssfc" path="res://assets/companions/world/Astra/Idle.png" id="idle_Astra"]
-[ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
 [ext_resource type="Texture2D" uid="uid://dl75i5wkh6xg6" path="res://assets/companions/world/Bram/Idle.png" id="idle_Bram"]
+[ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
 
 [sub_resource type="Environment" id="Environment_3sytw"]
 glow_enabled = true
@@ -1804,14 +1804,14 @@ texture = SubResource("CompressedTexture2D_b8aap")
 [node name="P1" type="Node2D" parent="Botoes" unique_id=1496817901]
 
 [node name="SpriteInputP1" type="Sprite2D" parent="Botoes/P1" unique_id=1623446425]
-position = Vector2(557, 441)
+position = Vector2(419, 473)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_r6xa7")
 
 [node name="P2" type="Node2D" parent="Botoes" unique_id=1058945730]
 
 [node name="SpriteInputP2" type="Sprite2D" parent="Botoes/P2" unique_id=256860269]
-position = Vector2(418, 470)
+position = Vector2(556, 444)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_sbdmr")
 
@@ -1850,7 +1850,7 @@ icon_alignment = 2
 
 [node name="DialogueManager" parent="." unique_id=427966373 instance=ExtResource("6_b8aap")]
 
-[node name="LabOptionsPanel" parent="." instance=ExtResource("25_options_panel")]
+[node name="LabOptionsPanel" parent="." unique_id=95373796 instance=ExtResource("25_options_panel")]
 
 [node name="SceneManager" type="Node" parent="." unique_id=467625782]
 
@@ -1936,7 +1936,7 @@ texture = SubResource("GradientTexture2D_twkuq")
 [node name="Lena" type="AnimatedSprite2D" parent="Characters" unique_id=1306887897]
 process_mode = 3
 light_mask = 3
-position = Vector2(815.00006, 504)
+position = Vector2(807.00006, 512)
 scale = Vector2(3.535, 3.535)
 sprite_frames = SubResource("SpriteFrames_nibba")
 autoplay = "default"
@@ -1969,5 +1969,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="SomAmbiente" type="AudioStreamPlayer" parent="." unique_id=1099991841]
 process_mode = 3
-stream = ExtResource("24_6o8vk")
-volume_db = -15.0
+stream = ExtResource("26_clu60")
+volume_db = -5.0
+autoplay = true
+bus = &"SFX"

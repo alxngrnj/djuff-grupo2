@@ -7,6 +7,9 @@ extends Area2D
 ## (ids em scripts/battle/enemy_database.gd).
 
 @export var enemy_ids: Array[String] = ["slime", "slime_red"]
+@export var som_encontro: AudioStream
+@export_range(-40.0, 6.0, 0.5) var vol_encontro: float = 0.0
+
 
 signal defeated
 
@@ -185,6 +188,7 @@ func _jump_onto_player() -> void:
 
 
 func _start_battle() -> void:
+	_tocar_som_encontro()
 	var encounter := BattleEncounter.new()
 	encounter.enemy_ids.assign(enemy_ids)
 	encounter.set_meta("hp_mult", hp_multiplier)
@@ -199,6 +203,17 @@ func _start_battle() -> void:
 	else:
 		_triggered = false
 
+func _tocar_som_encontro() -> void:
+	if som_encontro == null:
+		return
+	var sfx := AudioStreamPlayer.new()
+	sfx.stream = som_encontro
+	sfx.volume_db = vol_encontro
+	sfx.bus = "SFX"
+	sfx.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
 
 ## Aviso na tela ("Item coletado: ...") que some sozinho. Fica na raiz para
 ## continuar existindo depois que o inimigo for removido do mapa.

@@ -114,6 +114,48 @@ var _fx_actor: Battler
 var _trail_clock := 0.0
 var _trail_last := Vector2.ZERO
 
+@export_group("Sons de Batalha")
+@export var som_dano_inimigo: AudioStream
+@export var som_dano_aliado: AudioStream
+@export var som_cura: AudioStream
+@export var som_magia: AudioStream
+@export var som_pulo: AudioStream
+@export var som_morte_inimigo: AudioStream
+@export var som_morte_aliado: AudioStream
+@export var som_vitoria: AudioStream
+@export var som_derrota: AudioStream
+
+
+@export_group("Volumes SFX (dB)")
+@export_range(-40.0, 6.0, 0.5) var vol_dano_inimigo: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_dano_aliado: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_cura: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_magia: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_pulo: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_morte_inimigo: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_morte_aliado: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_vitoria: float = 0.0
+@export_range(-40.0, 6.0, 0.5) var vol_derrota: float = 0.0
+
+var _ultimo_sfx_msec: Dictionary = {}
+
+func _tocar_sfx(stream: AudioStream, volume_db: float = 0.0) -> void:
+	if stream == null:
+		return
+	# Evita estourar o volume quando a rajada acerta vários inimigos no mesmo frame
+	var agora := Time.get_ticks_msec()
+	var id := stream.get_instance_id()
+	if agora - int(_ultimo_sfx_msec.get(id, -1000)) < 40:
+		return
+	_ultimo_sfx_msec[id] = agora
+
+	var sfx := AudioStreamPlayer.new()
+	sfx.stream = stream
+	sfx.volume_db = volume_db
+	sfx.bus = "SFX"
+	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
 
 ## Chame ANTES de adicionar a cena à arvore.
 func setup(new_encounter: BattleEncounter) -> void:
@@ -203,12 +245,14 @@ func _outro(result: String) -> void:
 	_update_slots()
 	_update_target_label()
 	if result == "victory":
+		_tocar_sfx(som_vitoria, vol_vitoria) # NOVO
 		for m in _alive_party():
 			m.play_anim("idle")
 		_transition_scan(Color.GOLD)
 		_show_banner("VITÓRIA!", Color.GOLD)
 	else:
 		_show_banner("DERROTA...", Color(1.0, 0.4, 0.4))
+		_tocar_sfx(som_derrota, vol_derrota) # NOVO
 	await _wait(1.4)
 	await _fade(1.0, 0.4)
 
@@ -331,6 +375,7 @@ func _do_jump(action: BattleAction) -> void:
 	await player.move_to(target.position + Vector2(64.0, 0.0), 0.45)
 	player.hold_pose("attack", 0)
 	var land := target.position + Vector2(0.0, -target.head_height)
+	_tocar_sfx(som_pulo, vol_pulo) # NOVO
 	# Sem await: o pulo acontece enquanto o command espera o aperto.
 	player.hop_to(land, 0.55, 56.0, true)
 	var result: ActionCommand.Resultado = await _command.timing_sincronizado(player.impact)
@@ -371,6 +416,7 @@ func _do_ranged(action: BattleAction) -> void:
 	_stop_charge_effect()
 	player.play_anim("attack")
 	await _wait(SWORD_HIT_TIME)
+	_tocar_sfx(som_magia, vol_magia) # NOVO
 	for t in targets:
 		_fire_projectile(t)
 	await _wait(0.32)
@@ -398,6 +444,7 @@ func _do_support(action: BattleAction) -> void:
 		m.heal(amount)
 		m.flash(Color(0.5, 1.0, 0.6), 0.5)
 		m.float_text("+%d" % amount, Color(0.5, 1.0, 0.6))
+	_tocar_sfx(som_cura, vol_cura) # NOVO
 	await _wait(0.7)
 
 
@@ -479,6 +526,7 @@ func _hit_enemy(target: Battler, damage: int, result: ActionCommand.Resultado) -
 		target.float_text("PERFEITO!", Color.GOLD, -30.0)
 	target.take_damage(damage)
 	target.play_hit()
+	_tocar_sfx(som_dano_inimigo, vol_dano_inimigo) # NOVO
 	var color := Color.WHITE
 	if result == ActionCommand.Resultado.PERFEITO:
 		color = Color(1.0, 0.92, 0.35)
@@ -510,6 +558,7 @@ func _check_party_deaths() -> void:
 	for m in party:
 		if not m.is_alive() and not m.is_dying:
 			m.die(false)
+			_tocar_sfx(som_morte_aliado, vol_morte_aliado) # NOVO
 
 
 func _resolve_deaths() -> void:
@@ -519,6 +568,7 @@ func _resolve_deaths() -> void:
 			dying.append(e)
 	if dying.is_empty():
 		return
+	_tocar_sfx(som_morte_inimigo, vol_morte_inimigo) # NOVO
 	for e in dying:
 		enemies.erase(e)
 		_fx_burst(e, Color(0.65, 0.85, 1.0))

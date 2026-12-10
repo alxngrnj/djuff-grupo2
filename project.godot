@@ -35,6 +35,10 @@ SceneFlow="*res://scripts/scene_flow.gd"
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 
+[global_group]
+
+chao_andavel=""
+
 [gui]
 
 theme/custom_font="uid://bgmokmv2l4mq5"

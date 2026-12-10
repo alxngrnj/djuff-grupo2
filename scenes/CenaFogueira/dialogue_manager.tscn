@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://p5wa6sh0aq3p"]
 
 [ext_resource type="Script" uid="uid://bmh7rnju5ttam" path="res://scenes/CenaFogueira/scripts/dialogue_manager.gd" id="1_s0r3w"]
+[ext_resource type="AudioStream" uid="uid://bbw4fqcvencx8" path="res://assets/sfx/bitcade_ui_select.wav" id="2_8gfpv"]
 [ext_resource type="Texture2D" uid="uid://bnp0qs10le3j1" path="res://assets/UI/dialog.png" id="2_dialog"]
 
 [ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="3_vt323"]
@@ -63,3 +64,7 @@ offset_right = 408.0
 offset_bottom = 72.0
 text = "Personagem"
 label_settings = SubResource("LabelSettings_nibba")
+
+[node name="AudioAvancar" type="AudioStreamPlayer" parent="." unique_id=977835042]
+stream = ExtResource("2_8gfpv")
+volume_db = -20.0

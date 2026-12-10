@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b1uvy13de6svk" path="res://scenes/cutscenes/road/cutscene_transition.tscn" id="1_3ovsr"]
 [ext_resource type="Script" uid="uid://cv6osrygr751o" path="res://scripts/main_menu/version_label.gd" id="1_5huni"]
+[ext_resource type="Script" uid="uid://1f56aeg6p74j" path="res://scripts/main_menu/main_menu.gd" id="1_x2yjq"]
 [ext_resource type="FontFile" uid="uid://66ax5md5lblx" path="res://assets/fonts/Cyberphont/Cyberphont 2.0.ttf" id="2_4xg86"]
 [ext_resource type="PackedScene" uid="uid://bdnyglk1i1cxl" path="res://scenes/gameplay/gameplay.tscn" id="2_5nvqq"]
 [ext_resource type="Script" uid="uid://bcf4es74ellju" path="res://scripts/main_menu/menu_options.gd" id="2_gpv3d"]
@@ -17,7 +18,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("99_visual")
-
 [node name="CutsceneTransition" parent="." unique_id=1006589693 instance=ExtResource("1_3ovsr")]
 next_scene = ""
 
@@ -142,6 +142,7 @@ layout_mode = 2
 text = "SAIR"
 
 [node name="SelectSfx" parent="MenuOptions" unique_id=820039607 instance=ExtResource("4_82nwe")]
+volume_db = 0.0
 
 [connection signal="pressed" from="MenuOptions/Start" to="MenuOptions" method="_on_start_pressed"]
 [connection signal="pressed" from="MenuOptions/Settings" to="MenuOptions" method="_on_settings_pressed"]
