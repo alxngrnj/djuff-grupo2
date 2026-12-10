@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://p5wa6sh0aq3p"]
 
 [ext_resource type="Script" uid="uid://bmh7rnju5ttam" path="res://scenes/CenaFogueira/scripts/dialogue_manager.gd" id="1_s0r3w"]
+[ext_resource type="Texture2D" uid="uid://bnp0qs10le3j1" path="res://assets/UI/dialog.png" id="2_dialog"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3sytw"]
 font_size = 28
 
 [sub_resource type="LabelSettings" id="LabelSettings_nibba"]
-font_size = 32
+font_size = 39
 font_color = Color(1, 1, 0.38039216, 1)
 
 [node name="DialogueManager" type="CanvasLayer" unique_id=427966373]
@@ -24,24 +25,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="ColorRect" type="ColorRect" parent="DialogueBox" unique_id=218759991]
+[node name="DialogTextureRect" type="TextureRect" parent="DialogueBox" unique_id=1126974451]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.19607843)
+texture = ExtResource("2_dialog")
 
 [node name="DialogueText" type="Label" parent="DialogueBox" unique_id=313578052]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 13.0
-offset_top = 45.0
-offset_right = -12.0
-offset_bottom = -130.0
+offset_left = 58.0
+offset_top = 177.0
+offset_right = -35.0
+offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Dialogue Text"
@@ -52,8 +53,9 @@ max_lines_visible = 5
 
 [node name="NameText" type="Label" parent="DialogueBox" unique_id=232164393]
 layout_mode = 1
-offset_left = 13.0
-offset_right = 206.0
-offset_bottom = 45.0
+offset_left = 124.0
+offset_top = 28.0
+offset_right = 408.0
+offset_bottom = 72.0
 text = "Personagem"
 label_settings = SubResource("LabelSettings_nibba")

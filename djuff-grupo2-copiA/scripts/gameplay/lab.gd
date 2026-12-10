@@ -115,7 +115,7 @@ func _create_interface() -> void:
 	dialogue_manager.dialogue_box.add_child(computer_navigation)
 
 	var quest_button := Button.new()
-	quest_button.text = "Pedido da missão"
+	quest_button.text = "checar email"
 	quest_button.pressed.connect(_show_quest)
 	computer_navigation.add_child(quest_button)
 
@@ -166,7 +166,7 @@ func _show_computer() -> void:
 
 func _show_quest() -> void:
 	mission_read = true
-	dialogue_manager.update_interaction("Pedido da missão", "Reúna Kai, Astra e Zapan. Depois, pegue os suprimentos na mesa de ingredientes.")
+	dialogue_manager.update_interaction("checar email", "Reúna Kai, Astra e Bram. Depois, pegue os suprimentos na mesa de ingredientes")
 	contacts_box.hide()
 	computer_navigation.hide()
 	computer_back_button.position = Vector2(25, 210)
@@ -180,9 +180,9 @@ func _show_contacts() -> void:
 	contacts_box.show()
 	for child in contacts_box.get_children():
 		child.queue_free()
-	for contact in ["Kai", "Astra", "Zapan"]:
+	for contact in ["Kai", "Astra", "Bram"]:
 		var button := Button.new()
-		button.text = contact + (" (convidado)" if contact in friends_called else " - convidar para a quest")
+		button.text = contact
 		button.disabled = contact in friends_called
 		button.pressed.connect(_invite_friend.bind(contact))
 		contacts_box.add_child(button)
@@ -197,7 +197,7 @@ func _collect_supplies() -> void:
 		_show_message("Mesa de ingredientes", "Você já pegou todos os suprimentos.")
 		return
 	if not mission_read:
-		_show_message("Mesa de ingredientes", "Leia o pedido da missão no computador antes de pegar os suprimentos.")
+		_show_message("Mesa de ingredientes", "Leia o checar email no computador antes de pegar os suprimentos.")
 		return
 	if friends_called.size() < 3:
 		_show_message("Mesa de ingredientes", "Ainda falta chamar todos os amigos antes de preparar os suprimentos.")
