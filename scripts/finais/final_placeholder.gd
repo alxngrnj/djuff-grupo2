@@ -153,4 +153,5 @@ func _fade_label_to(label: Label, alpha: float) -> void:
 
 
 func _on_back_pressed() -> void:
+	MusicPlayer.stop_music()
 	SceneTransition.change_to_file("res://scenes/main_menu/main_menu.tscn")
