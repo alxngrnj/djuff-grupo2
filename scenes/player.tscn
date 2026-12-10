@@ -1,48 +1,52 @@
 [gd_scene format=3 uid="uid://cv830nvsg2o4q"]
 
 [ext_resource type="Script" uid="uid://crqvie1spn8na" path="res://scripts/player.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://bufbxsf4oss8l" path="res://assets/townspeople/12/Idle.png" id="2_qhqgy"]
-[ext_resource type="Texture2D" uid="uid://b13u0pu01u4oh" path="res://assets/townspeople/12/Walk.png" id="3_dqkch"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3vyb7"]
+load_path = "res://.godot/imported/Idle_2.png-0e60920e4ccfc9df25a1a2302c4ec3ef.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
-atlas = ExtResource("2_qhqgy")
-region = Rect2(0, 0, 46, 48)
+atlas = SubResource("CompressedTexture2D_3vyb7")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
-atlas = ExtResource("2_qhqgy")
-region = Rect2(46, 0, 46, 48)
+atlas = SubResource("CompressedTexture2D_3vyb7")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
-atlas = ExtResource("2_qhqgy")
-region = Rect2(92, 0, 46, 48)
+atlas = SubResource("CompressedTexture2D_3vyb7")
+region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
-atlas = ExtResource("2_qhqgy")
-region = Rect2(138, 0, 46, 48)
+atlas = SubResource("CompressedTexture2D_3vyb7")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g2els"]
+load_path = "res://.godot/imported/Walk_2.png-64f1a482f3588b364a36cde8244f7b8c.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
-atlas = ExtResource("3_dqkch")
-region = Rect2(0, 0, 47, 48)
+atlas = SubResource("CompressedTexture2D_g2els")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
-atlas = ExtResource("3_dqkch")
-region = Rect2(47, 0, 47, 48)
+atlas = SubResource("CompressedTexture2D_g2els")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
-atlas = ExtResource("3_dqkch")
-region = Rect2(94, 0, 47, 48)
+atlas = SubResource("CompressedTexture2D_g2els")
+region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
-atlas = ExtResource("3_dqkch")
-region = Rect2(141, 0, 47, 48)
+atlas = SubResource("CompressedTexture2D_g2els")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
-atlas = ExtResource("3_dqkch")
-region = Rect2(188, 0, 47, 48)
+atlas = SubResource("CompressedTexture2D_g2els")
+region = Rect2(192, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
-atlas = ExtResource("3_dqkch")
-region = Rect2(235, 0, 47, 48)
+atlas = SubResource("CompressedTexture2D_g2els")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8oqth"]
 animations = [{
@@ -96,11 +100,11 @@ motion_mode = 1
 script = ExtResource("1_onrkg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1769259514]
-position = Vector2(0, -1)
 scale = Vector2(2.8, 2.685)
 sprite_frames = SubResource("SpriteFrames_8oqth")
-animation = &"front_idle"
-offset = Vector2(0, -16.755)
+animation = &"front_walk"
+frame_progress = 0.5545385
+offset = Vector2(0, -24)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=421630437]
 position = Vector2(1, -2)
