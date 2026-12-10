@@ -16,7 +16,12 @@ var email_overlay: Control
 var player: CharacterBody2D
 var camera: Camera2D
 var interactables: Dictionary
+
 @onready var dialogue_manager: DialogueManager = $DialogueManager
+@onready var audio_pc: AudioStreamPlayer = $Audio/AudioPC
+@onready var audio_porta: AudioStreamPlayer = $Audio/AudioPorta
+@onready var audio_pc_confirmar: AudioStreamPlayer = $Audio/AudioConfirmar
+@onready var audio_pc_voltar: AudioStreamPlayer = $Audio/AudioVoltar
 @onready var options_panel: LabOptionsPanel = $LabOptionsPanel
 
 func _ready() -> void:
@@ -33,6 +38,11 @@ func _ready() -> void:
 	camera.limit_bottom = 648
 	_register_interactables()
 	_create_interface()
+
+	if audio_pc_confirmar:
+		audio_pc_confirmar.process_mode = Node.PROCESS_MODE_ALWAYS
+	if audio_pc_voltar:
+		audio_pc_voltar.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 # A Camera2D agora é filha da Lena na própria cena. Assim, acompanha apenas
@@ -118,14 +128,29 @@ func _create_interface() -> void:
 	computer_navigation = options_panel.computer_navigation
 	computer_back_button = options_panel.computer_back_button
 	close_button = options_panel.close_button
-	options_panel.quest_button.pressed.connect(_show_quest)
-	options_panel.contacts_button.pressed.connect(_show_contacts)
-	computer_back_button.pressed.connect(_show_computer)
-	close_button.pressed.connect(_close_interaction)
+
+	options_panel.quest_button.pressed.connect(func() -> void:
+		if audio_pc_confirmar:
+			audio_pc_confirmar.play()
+		_show_quest())
+	options_panel.contacts_button.pressed.connect(func() -> void:
+		if audio_pc_confirmar:
+			audio_pc_confirmar.play()
+		_show_contacts())
+	computer_back_button.pressed.connect(func() -> void:
+		if audio_pc_voltar:
+			audio_pc_voltar.play()
+		_show_computer())
+	close_button.pressed.connect(func() -> void:
+		if audio_pc_voltar:
+			audio_pc_voltar.play()
+		_close_interaction())
 
 func _interact(target: String) -> void:
 	match target:
 		"computer":
+			if audio_pc:
+				audio_pc.play()
 			_show_computer()
 		"ingredients":
 			_collect_supplies()
@@ -244,7 +269,10 @@ func _show_quest_email() -> void:
 	continue_button.text = "Continuar"
 	continue_button.custom_minimum_size = Vector2(180, 48)
 	continue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	continue_button.pressed.connect(_continue_quest_email)
+	continue_button.pressed.connect(func() -> void:
+		if audio_pc_voltar:
+			audio_pc_voltar.play()
+		_continue_quest_email())
 	content.add_child(continue_button)
 
 func _email_label(text: String, font_size: int, color: Color = Color.WHITE) -> Label:
@@ -289,6 +317,9 @@ func _invite_friend(contact: String) -> void:
 	if contact in friends_called:
 		return
 
+	if audio_pc_confirmar:
+		audio_pc_confirmar.play()
+
 	friends_called.append(contact)
 	var lines: Array = []
 	match contact:
@@ -332,6 +363,9 @@ func _use_door() -> void:
 	if friends_called.size() < 3 or not supplies_collected:
 		_show_message("Porta", "A porta esta fechada. Chame os tres amigos e pegue os suprimentos.")
 		return
+	if audio_porta:
+		audio_porta.pitch_scale = 1.9
+		audio_porta.play()
 	$Interactables/Door.region_rect = Rect2(243.0, 242.0, 42.0, 46.0)
 	await get_tree().create_timer(1.0).timeout
 	await SceneTransition.change_to_file(NEXT_SCENE)

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dylkw414nuu44" path="res://scenes/battle/img/Tree-Assets.png" id="8_e3hyu"]
 [ext_resource type="Script" uid="uid://b5u3isik3pe84" path="res://scripts/world/world.gd" id="9_worldscript"]
 [ext_resource type="PackedScene" path="res://scenes/world/overworld_enemy.tscn" id="10_enemyscene"]
+[ext_resource type="AudioStream" uid="uid://b04x1rktwg8sg" path="res://assets/sfx/freesound_community-pixel-sound-effect-4-82881.mp3" id="13_jhx03"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qfnet"]
 texture = ExtResource("1_4wyf3")
@@ -1162,32 +1163,59 @@ texture = ExtResource("6_7r4gi")
 margins = Vector2i(1, 1)
 separation = Vector2i(1, 1)
 0:0/0 = 0
+0:0/0/custom_data_0 = "grama"
 1:0/0 = 0
+1:0/0/custom_data_0 = "grama"
 2:0/0 = 0
+2:0/0/custom_data_0 = "grama"
 3:0/0 = 0
+3:0/0/custom_data_0 = "grama"
 4:0/0 = 0
+4:0/0/custom_data_0 = "grama"
 5:0/0 = 0
+5:0/0/custom_data_0 = "grama"
 6:0/0 = 0
+6:0/0/custom_data_0 = "terra"
 7:0/0 = 0
+7:0/0/custom_data_0 = "terra"
 0:1/0 = 0
+0:1/0/custom_data_0 = "grama"
 1:1/0 = 0
+1:1/0/custom_data_0 = "grama"
 2:1/0 = 0
+2:1/0/custom_data_0 = "grama"
 3:1/0 = 0
+3:1/0/custom_data_0 = "grama"
 4:1/0 = 0
+4:1/0/custom_data_0 = "grama"
 5:1/0 = 0
+5:1/0/custom_data_0 = "grama"
 6:1/0 = 0
+6:1/0/custom_data_0 = "terra"
 7:1/0 = 0
+7:1/0/custom_data_0 = "terra"
 0:2/0 = 0
+0:2/0/custom_data_0 = "grama"
 1:2/0 = 0
+1:2/0/custom_data_0 = "grama"
 2:2/0 = 0
+2:2/0/custom_data_0 = "grama"
 3:2/0 = 0
+3:2/0/custom_data_0 = "grama"
 4:2/0 = 0
+4:2/0/custom_data_0 = "grama"
 5:2/0 = 0
+5:2/0/custom_data_0 = "grama"
 6:2/0 = 0
+6:2/0/custom_data_0 = "terra"
 7:2/0 = 0
+7:2/0/custom_data_0 = "terra"
 0:3/0 = 0
+0:3/0/custom_data_0 = "grama"
 1:3/0 = 0
+1:3/0/custom_data_0 = "grama"
 2:3/0 = 0
+2:3/0/custom_data_0 = "grama"
 3:3/0 = 0
 3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(4.412756, 5.329692, 8, 4.985841, 8, 8, 2.9800425, 8)
 4:3/0 = 0
@@ -1199,8 +1227,11 @@ separation = Vector2i(1, 1)
 7:3/0 = 0
 7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 0.35971832, -8, 8, 3.057598, 8, 8, -8, 8)
 0:4/0 = 0
+0:4/0/custom_data_0 = "grama"
 1:4/0 = 0
+1:4/0/custom_data_0 = "grama"
 2:4/0 = 0
+2:4/0/custom_data_0 = "grama"
 3:4/0 = 0
 3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.17985916, -4.3166084, 2.1583042, -8, 8, -8, 8, 8, 0.35971832, 8)
 4:4/0 = 0
@@ -1211,8 +1242,11 @@ separation = Vector2i(1, 1)
 7:4/0 = 0
 7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:5/0 = 0
+0:5/0/custom_data_0 = "grama"
 1:5/0 = 0
+1:5/0/custom_data_0 = "grama"
 2:5/0 = 0
+2:5/0/custom_data_0 = "grama"
 3:5/0 = 0
 3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.17985916, -8, 8, -8, 8, 4.136751, 1.2590103, -0.8992939)
 4:5/0 = 0
@@ -1240,8 +1274,11 @@ separation = Vector2i(1, 1)
 6:8/0 = 0
 7:8/0 = 0
 0:9/0 = 0
+0:9/0/custom_data_0 = "grama"
 1:9/0 = 0
+1:9/0/custom_data_0 = "grama"
 2:9/0 = 0
+2:9/0/custom_data_0 = "grama"
 3:9/0 = 0
 4:9/0 = 0
 5:9/0 = 0
@@ -1661,6 +1698,8 @@ texture = ExtResource("8_e3hyu")
 
 [sub_resource type="TileSet" id="TileSet_jg4xt"]
 physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "terreno"
+custom_data_layer_0/type = 4
 sources/0 = SubResource("TileSetAtlasSource_qfnet")
 sources/1 = SubResource("TileSetAtlasSource_i7141")
 sources/2 = SubResource("TileSetAtlasSource_4mrxx")
@@ -1821,6 +1860,8 @@ zoom = Vector2(2.2, 2.2)
 [node name="OverworldEnemy" parent="." unique_id=1122334455 instance=ExtResource("10_enemyscene")]
 position = Vector2(-280, 31)
 enemy_ids = Array[String](["monstro_03"])
+som_encontro = ExtResource("13_jhx03")
+vol_encontro = -10.0
 drop_item_id = "unha_de_troll"
 
 [node name="OverworldEnemy2" parent="." unique_id=812010668 instance=ExtResource("10_enemyscene")]
@@ -1858,7 +1899,7 @@ tile_set = SubResource("TileSet_jg4xt")
 position = Vector2(-40.875, -387)
 shape = SubResource("RectangleShape2D_nibba")
 
-[node name="chão" type="TileMapLayer" parent="." unique_id=508312356]
+[node name="chão" type="TileMapLayer" parent="." unique_id=508312356 groups=["chao_andavel"]]
 z_index = -1
 texture_filter = 1
 use_parent_material = true
@@ -1886,3 +1927,8 @@ tile_map_data = PackedByteArray("AAAHAPz/BgADAAUAAAAIAPz/BgAEAAUAAAAJAPz/BgAGAAQ
 tile_set = SubResource("TileSet_jg4xt")
 
 [node name="WorldBounds" type="StaticBody2D" parent="." unique_id=1781344733]
+
+[node name="SFX" type="Node2D" parent="." unique_id=1114515091]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=147145693]
+bus = &"SFX"
