@@ -4,10 +4,14 @@
 [ext_resource type="AudioStream" uid="uid://bbw4fqcvencx8" path="res://assets/sfx/bitcade_ui_select.wav" id="2_8gfpv"]
 [ext_resource type="Texture2D" uid="uid://bnp0qs10le3j1" path="res://assets/UI/dialog.png" id="2_dialog"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="3_vt323"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_3sytw"]
+font = ExtResource("3_vt323")
 font_size = 28
 
 [sub_resource type="LabelSettings" id="LabelSettings_nibba"]
+font = ExtResource("3_vt323")
 font_size = 39
 font_color = Color(1, 1, 0.38039216, 1)
 

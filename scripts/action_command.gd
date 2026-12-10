@@ -195,6 +195,8 @@ func apertar_varias(duracao := 2.0, meta := 12) -> Resultado:
 			contagem += 1
 			_texto.text = "%d / %d" % [contagem, meta]
 			_progresso.size.x = LARGURA * clampf(float(contagem) / float(meta), 0.0, 1.0)
+			if contagem >= meta:
+				break
 
 	_barra.hide()
 	_progresso.hide()
@@ -287,28 +289,37 @@ func _construir_ui() -> void:
 	add_child(_raiz)
 
 	_barra = ColorRect.new()
-	_barra.color = Color(0.08, 0.08, 0.1, 0.9)
+	_barra.color = Color(0.32, 0.09, 0.23, 0.98)
 	_barra.size = Vector2(LARGURA, ALTURA)
 	_raiz.add_child(_barra)
 
 	_zona_boa = ColorRect.new()
-	_zona_boa.color = Color(0.2, 0.7, 0.3)
+	_zona_boa.color = Color(0.05, 0.62, 0.68)
 	_barra.add_child(_zona_boa)
 
 	_zona_perfeita = ColorRect.new()
-	_zona_perfeita.color = Color.GOLD
+	_zona_perfeita.color = Color(1.0, 0.87, 0.30)
 	_barra.add_child(_zona_perfeita)
 
 	_progresso = ColorRect.new()
-	_progresso.color = Color(1.0, 0.6, 0.15)
+	_progresso.color = Color(0.10, 0.92, 0.86)
 	_progresso.size = Vector2(0.0, ALTURA)
 	_barra.add_child(_progresso)
 
+	# Moldura e marcas decorativas: nao alteram as zonas de acerto.
+	for i in range(1, 30):
+		_decor_rect(_barra, Vector2(i * LARGURA / 30.0, 0), Vector2(1, ALTURA), Color(0.04, 0.07, 0.13, 0.30))
+	_decor_rect(_barra, Vector2(-5, -5), Vector2(LARGURA + 10, 2), Color(0.12, 0.95, 0.88))
+	_decor_rect(_barra, Vector2(-5, ALTURA + 3), Vector2(LARGURA + 10, 2), Color(0.12, 0.95, 0.88))
+	for x in [-5.0, LARGURA + 3.0]:
+		_decor_rect(_barra, Vector2(x, -5), Vector2(2, ALTURA + 10), Color(0.12, 0.95, 0.88))
 	_cursor = ColorRect.new()
 	_cursor.color = Color.WHITE
 	_cursor.size = Vector2(4.0, ALTURA + 10.0)
 	_cursor.position.y = -5.0
 	_barra.add_child(_cursor)
+	_decor_rect(_cursor, Vector2(-2, 0), Vector2(8, 3), Color(0.85, 1.0, 1.0))
+	_decor_rect(_cursor, Vector2(-2, ALTURA + 7), Vector2(8, 3), Color(0.85, 1.0, 1.0))
 
 	_alerta = Label.new()
 	_alerta.text = "!"
@@ -327,3 +338,12 @@ func _construir_ui() -> void:
 	_texto.add_theme_color_override("font_outline_color", Color.BLACK)
 	_texto.add_theme_constant_override("outline_size", 6)
 	_raiz.add_child(_texto)
+
+
+func _decor_rect(parent: Control, pos: Vector2, dimensions: Vector2, tint: Color) -> void:
+	var rect := ColorRect.new()
+	rect.position = pos
+	rect.size = dimensions
+	rect.color = tint
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(rect)

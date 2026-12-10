@@ -3,11 +3,15 @@
 [ext_resource type="Script" uid="uid://cp3xgfxgp6sye" path="res://scripts/gameplay/lab_options_panel.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bipt8uq8xpm8i" path="res://assets/UI/options.png" id="2_options"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="3_vt323"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("3_vt323")
 font_size = 39
 font_color = Color(1, 1, 0.38039216, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_message"]
+font = ExtResource("3_vt323")
 font_size = 28
 
 [node name="LabOptionsPanel" type="CanvasLayer" unique_id=469210160]

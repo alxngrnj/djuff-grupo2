@@ -1,9 +1,8 @@
 extends Node
-## Autoload "PlayerData": status de batalha do jogador + configuracao dos botoes.
+## Autoload "PlayerData": status de batalha, comandos por personagem e seus botoes.
 ##
-## Os 4 botoes de batalha (A, B, X, Y) sao registrados no InputMap por codigo
-## (se voce ja criou as acoes battle_btn_* em Projeto > Mapa de Entrada, as suas
-## tem prioridade). Cada botao recebe UMA acao, escolhida no menu do personagem.
+## Os 4 botoes de batalha (A, B, X, Y) sao registrados no InputMap por codigo.
+## Cada personagem mantem seu comando; o menu troca qual botao o dispara.
 
 signal loadout_changed
 signal items_changed
@@ -20,7 +19,8 @@ const ITEM_NAMES := {
 }
 
 const LOADOUT_FILE := "user://loadout.cfg"
-const LOADOUT_SECTION := "loadout"
+const LOADOUT_SECTION := "character_loadout"
+const LEGACY_LOADOUT_SECTION := "loadout"
 
 ## Ordem em que os botoes aparecem na tela.
 const BUTTONS: Array[String] = ["battle_btn_a", "battle_btn_b", "battle_btn_x", "battle_btn_y"]
@@ -40,7 +40,7 @@ var fp: int = 8
 var attack_bonus: int = 0
 var defense: int = 0
 
-## Os 4 personagens da party (um por botao A/B/X/Y). Se mover os .tres de pasta, ajuste os caminhos.
+## Os personagens da party. Se mover os .tres de pasta, ajuste os caminhos.
 const PARTY_PATHS: Array[String] = [
 	"res://player_1.tres",
 	"res://player_2.tres",
@@ -55,8 +55,9 @@ var party_fp: Array[int] = []
 ## Acoes que o jogador ja desbloqueou (adicione ids aqui ao dar novas habilidades).
 var unlocked_actions: Array[String] = ["jump", "sword", "burst", "heal"]
 
-## botao -> id da acao ("" = botao vazio)
-var slots: Dictionary = {}
+## Cada personagem conserva seu comando mesmo quando o botao de ativacao muda.
+var member_actions: Array[String] = []
+var member_buttons: Array[String] = []
 
 ## Inventário de ingredientes: id do item -> quantidade.
 var items: Dictionary = {}
@@ -65,7 +66,7 @@ var items: Dictionary = {}
 func _ready() -> void:
 	_load_party()
 	_register_inputs()
-	_set_default_slots()
+	_set_default_loadout()
 	load_loadout()
 
 
@@ -106,51 +107,72 @@ func button_hint(btn: String) -> String:
 
 
 # ---------------------------------------------------------------------------
-# Loadout (qual acao esta em qual botao)
+# Loadout (comando fixo por personagem e botao de ativacao configuravel)
 # ---------------------------------------------------------------------------
-func _set_default_slots() -> void:
-	slots.clear()
-	for i in BUTTONS.size():
-		slots[BUTTONS[i]] = unlocked_actions[i] if i < unlocked_actions.size() else ""
+func _set_default_loadout() -> void:
+	member_actions.clear()
+	member_buttons.clear()
+	for i in party_data.size():
+		var action_id := unlocked_actions[i] if i < unlocked_actions.size() else ""
+		if action_id.is_empty() and not unlocked_actions.is_empty():
+			action_id = unlocked_actions[0]
+		member_actions.append(action_id)
+		member_buttons.append(BUTTONS[i] if i < BUTTONS.size() else "")
 
 
-func get_action_id(btn: String) -> String:
-	return str(slots.get(btn, ""))
+func get_action_id_for_member(member_index: int) -> String:
+	if member_index < 0 or member_index >= member_actions.size():
+		return ""
+	return member_actions[member_index]
 
 
-func get_action_for(btn: String) -> BattleAction:
-	var id := get_action_id(btn)
+func get_action_for_member(member_index: int) -> BattleAction:
+	var id := get_action_id_for_member(member_index)
 	if id == "":
 		return null
 	return ActionDatabase.get_action(id)
 
 
-## Coloca a acao no botao. Se ela ja estava em outro botao, os dois trocam de lugar.
-func assign(btn: String, action_id: String) -> void:
-	var previous: String = get_action_id(btn)
-	for other: String in BUTTONS:
-		if other != btn and get_action_id(other) == action_id and action_id != "":
-			slots[other] = previous
-	slots[btn] = action_id
+func get_button_for_member(member_index: int) -> String:
+	if member_index < 0 or member_index >= member_buttons.size():
+		return ""
+	return member_buttons[member_index]
+
+
+func get_member_index_for_button(btn: String) -> int:
+	return member_buttons.find(btn)
+
+
+## Troca os botoes de dois personagens sem mover seus comandos.
+func assign_button(member_index: int, btn: String) -> void:
+	if member_index < 0 or member_index >= member_buttons.size() or not BUTTONS.has(btn):
+		return
+
+	var previous_button := member_buttons[member_index]
+	var other_index := member_buttons.find(btn)
+	member_buttons[member_index] = btn
+	if other_index >= 0 and other_index != member_index:
+		member_buttons[other_index] = previous_button
 	loadout_changed.emit()
 	save_loadout()
 
 
-## Passa para a proxima (dir = 1) ou anterior (dir = -1) acao disponível naquele botao.
-func cycle(btn: String, dir: int) -> void:
-	var options: Array[String] = [""]
-	options.append_array(unlocked_actions)
-	var index := options.find(get_action_id(btn))
-	if index == -1:
+## Passa para o proximo (dir = 1) ou anterior (dir = -1) botao disponivel.
+func cycle_button(member_index: int, dir: int) -> void:
+	if member_index < 0 or member_index >= member_buttons.size() or BUTTONS.is_empty():
+		return
+	var index := BUTTONS.find(get_button_for_member(member_index))
+	if index < 0:
 		index = 0
-	index = posmod(index + dir, options.size())
-	assign(btn, options[index])
+	index = posmod(index + dir, BUTTONS.size())
+	assign_button(member_index, BUTTONS[index])
 
 
 func save_loadout() -> void:
 	var config := ConfigFile.new()
-	for btn in BUTTONS:
-		config.set_value(LOADOUT_SECTION, btn, get_action_id(btn))
+	for i in member_actions.size():
+		config.set_value(LOADOUT_SECTION, "member_%d_action" % i, member_actions[i])
+		config.set_value(LOADOUT_SECTION, "member_%d_button" % i, member_buttons[i])
 	config.save(LOADOUT_FILE)
 
 
@@ -158,10 +180,29 @@ func load_loadout() -> void:
 	var config := ConfigFile.new()
 	if config.load(LOADOUT_FILE) != OK:
 		return
-	for btn in BUTTONS:
-		var id: String = str(config.get_value(LOADOUT_SECTION, btn, get_action_id(btn)))
-		if id == "" or (unlocked_actions.has(id) and ActionDatabase.get_action(id) != null):
-			slots[btn] = id
+	if config.has_section(LOADOUT_SECTION):
+		var loaded_buttons: Array[String] = []
+		var valid_buttons := true
+		for i in member_actions.size():
+			var action_id := str(config.get_value(LOADOUT_SECTION, "member_%d_action" % i, member_actions[i]))
+			if not unlocked_actions.has(action_id) or ActionDatabase.get_action(action_id) == null:
+				action_id = member_actions[i]
+			member_actions[i] = action_id
+
+			var btn := str(config.get_value(LOADOUT_SECTION, "member_%d_button" % i, member_buttons[i]))
+			if not BUTTONS.has(btn) or loaded_buttons.has(btn):
+				valid_buttons = false
+			loaded_buttons.append(btn)
+		if valid_buttons and loaded_buttons.size() == member_buttons.size():
+			member_buttons = loaded_buttons
+		return
+
+	if config.has_section(LEGACY_LOADOUT_SECTION):
+		for i in member_actions.size():
+			var legacy_action := str(config.get_value(LEGACY_LOADOUT_SECTION, BUTTONS[i], member_actions[i]))
+			if unlocked_actions.has(legacy_action) and ActionDatabase.get_action(legacy_action) != null:
+				member_actions[i] = legacy_action
+		save_loadout()
 
 
 # ---------------------------------------------------------------------------

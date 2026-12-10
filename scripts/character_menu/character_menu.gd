@@ -1,12 +1,9 @@
 extends CanvasLayer
-## Menu do personagem (versao simples): escolhe qual acao fica em cada botao de batalha.
+## Menu do personagem: troca o botao de ativacao sem mover a acao entre personagens.
 ##
-##   Cima/Baixo ........ escolhe o botao
-##   Esquerda/Direita .. troca a acao (ou aperte confirmar para avancar)
+##   Cima/Baixo ........ escolhe o personagem
+##   Esquerda/Direita .. troca o botao que ativa a acao
 ##   Esc / Tab ......... fecha
-##
-## Troque este menu pelo seu: basta chamar PlayerData.assign(botao, id_da_acao)
-## ou PlayerData.cycle(botao, 1).
 
 signal closed
 
@@ -19,8 +16,9 @@ func _ready() -> void:
 	layer = 50
 	_build()
 	_refresh()
-	var first: Button = _rows[PlayerData.BUTTONS[0]]
-	first.grab_focus()
+	if not PlayerData.party_data.is_empty():
+		var first: Button = _rows[0]
+		first.grab_focus()
 
 
 func _build() -> void:
@@ -48,7 +46,7 @@ func _build() -> void:
 	margin.add_child(box)
 
 	var title := Label.new()
-	title.text = "Botoes de batalha"
+	title.text = "Comandos dos personagens"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 
@@ -56,14 +54,14 @@ func _build() -> void:
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_status)
 
-	for btn: String in PlayerData.BUTTONS:
+	for member_index in PlayerData.party_data.size():
 		var row := Button.new()
 		row.custom_minimum_size = Vector2(300.0, 0.0)
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		row.pressed.connect(_on_row_pressed.bind(btn))
-		row.focus_entered.connect(_update_desc.bind(btn))
+		row.pressed.connect(_on_row_pressed.bind(member_index))
+		row.focus_entered.connect(_update_desc.bind(member_index))
 		box.add_child(row)
-		_rows[btn] = row
+		_rows[member_index] = row
 
 	_desc = Label.new()
 	_desc.custom_minimum_size = Vector2(300.0, 40.0)
@@ -71,38 +69,45 @@ func _build() -> void:
 	box.add_child(_desc)
 
 	var hint := Label.new()
-	hint.text = "< > troca a acao   |   Esc / Tab fecha"
+	hint.text = "< > troca o botao   |   Esc / Tab fecha"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(hint)
 
 
 func _refresh() -> void:
-	_status.text = "HP %d/%d    FP %d/%d" % [PlayerData.hp, PlayerData.max_hp, PlayerData.fp, PlayerData.max_fp]
-	for btn: String in PlayerData.BUTTONS:
-		var row: Button = _rows[btn]
-		var action: BattleAction = PlayerData.get_action_for(btn)
-		var name_text := "(vazio)"
+	_status.text = "HP %d/%d    Fôlego %d/%d" % [PlayerData.hp, PlayerData.max_hp, PlayerData.fp, PlayerData.max_fp]
+	for member_index in PlayerData.party_data.size():
+		var row: Button = _rows[member_index]
+		var member: BattlerData = PlayerData.party_data[member_index]
+		var action: BattleAction = PlayerData.get_action_for_member(member_index)
+		var action_text := "(sem comando)"
 		if action != null:
-			name_text = action.display_name
+			action_text = action.display_name
 			if action.fp_cost > 0:
-				name_text += "  (%d FP)" % action.fp_cost
-		row.text = "Botao %s  [%s]    %s" % [PlayerData.button_label(btn), PlayerData.button_hint(btn), name_text]
+				action_text += "  (%d fôlego)" % action.fp_cost
+		var btn := PlayerData.get_button_for_member(member_index)
+		row.text = "%s  |  %s  |  Botao %s [%s]" % [
+			member.nome,
+			action_text,
+			PlayerData.button_label(btn),
+			PlayerData.button_hint(btn)
+		]
 	var focus := get_viewport().gui_get_focus_owner()
-	for btn: String in PlayerData.BUTTONS:
-		if _rows[btn] == focus:
-			_update_desc(btn)
+	for member_index in PlayerData.party_data.size():
+		if _rows[member_index] == focus:
+			_update_desc(member_index)
 
 
-func _update_desc(btn: String) -> void:
-	var action: BattleAction = PlayerData.get_action_for(btn)
+func _update_desc(member_index: int) -> void:
+	var action: BattleAction = PlayerData.get_action_for_member(member_index)
 	if action == null:
-		_desc.text = "Nenhuma acao neste botao."
+		_desc.text = "Este personagem nao tem comando configurado."
 	else:
 		_desc.text = action.description
 
 
-func _on_row_pressed(btn: String) -> void:
-	PlayerData.cycle(btn, 1)
+func _on_row_pressed(member_index: int) -> void:
+	PlayerData.cycle_button(member_index, 1)
 	_refresh()
 
 
@@ -120,9 +125,9 @@ func _input(event: InputEvent) -> void:
 	if dir == 0:
 		return
 	var focus := get_viewport().gui_get_focus_owner()
-	for btn: String in PlayerData.BUTTONS:
-		if _rows[btn] == focus:
-			PlayerData.cycle(btn, dir)
+	for member_index in PlayerData.party_data.size():
+		if _rows[member_index] == focus:
+			PlayerData.cycle_button(member_index, dir)
 			_refresh()
 			get_viewport().set_input_as_handled()
 			return

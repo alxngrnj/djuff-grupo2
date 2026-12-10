@@ -67,6 +67,8 @@ func _build_sprite() -> void:
 	_alert_label.text = "!"
 	_alert_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
 	_alert_label.add_theme_font_size_override("font_size", 18)
+	_alert_label.add_theme_color_override("font_outline_color", Color("182332"))
+	_alert_label.add_theme_constant_override("outline_size", 4)
 	_alert_label.position = Vector2(-4.0, -(head_top + 30.0))
 	_alert_label.visible = false
 	add_child(_alert_label)
@@ -195,7 +197,6 @@ func _start_battle() -> void:
 	if result == "victory":
 		if drop_item_id != "":
 			PlayerData.add_item(drop_item_id, drop_amount)
-			_show_pickup("Item coletado: %s x%d" % [PlayerData.item_name(drop_item_id), drop_amount])
 		defeated.emit()
 		queue_free()
 	else:
@@ -212,24 +213,3 @@ func _tocar_som_encontro() -> void:
 	get_tree().root.add_child(sfx)
 	sfx.finished.connect(sfx.queue_free)
 	sfx.play()
-
-## Aviso na tela ("Item coletado: ...") que some sozinho. Fica na raiz para
-## continuar existindo depois que o inimigo for removido do mapa.
-func _show_pickup(text: String) -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 50
-	var label := Label.new()
-	label.text = text
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 22)
-	label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.4))
-	label.add_theme_color_override("font_outline_color", Color.BLACK)
-	label.add_theme_constant_override("outline_size", 6)
-	label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	label.offset_top = 28.0
-	layer.add_child(label)
-	get_tree().root.add_child(layer)
-	var tween := label.create_tween()
-	tween.tween_interval(1.8)
-	tween.tween_property(label, "modulate:a", 0.0, 0.6)
-	tween.tween_callback(layer.queue_free)

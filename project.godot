@@ -29,10 +29,12 @@ MusicPlayer="*res://scenes/music_player.tscn"
 PlayerData="*res://scripts/battle/player_data.gd"
 BattleLauncher="*res://scripts/battle/battle_launcher.gd"
 SceneFlow="*res://scripts/scene_flow.gd"
+CRTFilter="*res://scripts/crt_filter.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
+window/stretch/scale_mode="integer"
 
 [global_group]
 
@@ -147,3 +149,4 @@ Confirmar={
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
+2d/snap/snap_2d_transforms_to_pixel=true

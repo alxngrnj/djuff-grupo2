@@ -1,15 +1,11 @@
 extends Node
 ## Cena de batalha por turnos com action commands (estilo Paper Mario).
 ##
-## Nao ha menu de acoes: cada acao esta ligada a um botao (A/B/X/Y), escolhido
-## antes no menu do personagem (PlayerData.slots). No turno do jogador, basta
-## apertar o botao da acao. Esquerda/direita trocam o alvo.
+## Nao ha menu de acoes: cada personagem conserva seu comando, e o botao que o
+## dispara pode ser trocado no menu do personagem. Esquerda/direita trocam o alvo.
 ##
-## PARTY: sao 4 personagens (PlayerData.party_data), um por botao. O botao A e do
-## personagem 1, o B do 2, o X do 3 e o Y do 4; o ataque de cada um e a acao que
-## esta naquele botao. Em cada rodada cada personagem age UMA vez, na ordem que
-## voce apertar. A cada ataque de um personagem, UM inimigo ataca um personagem
-## sorteado, e assim por diante (os inimigos se revezam).
+## PARTY: cada botao dispara o comando do personagem atualmente associado a ele.
+## Cada acao do jogador e seguida por um ataque inimigo a um personagem sorteado.
 ##
 ## Tudo e montado por codigo; a cena battle.tscn so tem este script.
 
@@ -75,7 +71,7 @@ const FP_REGEN_PER_TURN := 1
 const DEATH_TIME := 0.95
 const STAGE_ZOOM := 2 # NOVO: controle o zoom da batalha aqui (ex: 1.5 a 1.8)
 
-const SLOT_COLOR := Color(0.05, 0.07, 0.12, 0.85)
+const SLOT_COLOR := Color(0.035, 0.065, 0.12, 0.96)
 const BUTTON_COLORS := {
 	"battle_btn_a": Color(0.30, 0.69, 0.31),
 	"battle_btn_b": Color(0.90, 0.22, 0.21),
@@ -108,6 +104,11 @@ var _banner: Label
 var _target_label: Label
 var _slots: Dictionary = {}
 var _charge_tween: Tween = null
+var _active_ring: Line2D
+var _critical_edges: Node2D
+var _fx_actor: Battler
+var _trail_clock := 0.0
+var _trail_last := Vector2.ZERO
 
 @export_group("Sons de Batalha")
 @export var som_dano_inimigo: AudioStream
@@ -166,6 +167,7 @@ func _ready() -> void:
 	_ground_y = _vp.y * 0.66
 	_build_layers()
 	_build_hud()
+	_build_polish()
 	_spawn_party()
 	_spawn_enemies()
 	_refresh_hud()
@@ -196,9 +198,9 @@ func _run_battle() -> void:
 			# 1) um personagem ataca
 			var index: int = await _wait_for_action()
 			acted_any = true
-			_acted[index] = true
+			# _acted[index] = true
 			player = party[index]
-			var action: BattleAction = PlayerData.get_action_for(PlayerData.BUTTONS[index])
+			var action: BattleAction = PlayerData.get_action_for_member(index)
 			await _execute_action(action)
 			_refresh_hud()
 			if _alive_enemies().is_empty():
@@ -207,16 +209,16 @@ func _run_battle() -> void:
 				break
 			# 2) um inimigo ataca um personagem sorteado
 			await _enemy_turn()
-			if _alive_party().is_empty():
+			if _party_member_defeated():
 				result = "defeat"
 				finished = true
 				break
 		if finished:
 			break
 		if not acted_any:
-			# Ninguem conseguiu agir (sem mana): um inimigo ataca para o jogo andar.
+			# Ninguem conseguiu agir (sem fôlego): um inimigo ataca para o jogo andar.
 			await _enemy_turn()
-			if _alive_party().is_empty():
+			if _party_member_defeated():
 				result = "defeat"
 				break
 	await _outro(result)
@@ -234,6 +236,7 @@ func _intro() -> void:
 	await _wait(0.6)
 	for e in enemies:
 		e.play_anim("idle")
+	_transition_scan(Color(0.12, 0.92, 0.88))
 	_show_banner("BATALHA!", Color.WHITE)
 	await _wait(0.9)
 	_hide_banner()
@@ -247,7 +250,8 @@ func _outro(result: String) -> void:
 		_tocar_sfx(som_vitoria, vol_vitoria) # NOVO
 		for m in _alive_party():
 			m.play_anim("idle")
-		_show_banner("VIToRIA!", Color.GOLD)
+		_transition_scan(Color.GOLD)
+		_show_banner("VITÓRIA!", Color.GOLD)
 	else:
 		_show_banner("DERROTA...", Color(1.0, 0.4, 0.4))
 		_tocar_sfx(som_derrota, vol_derrota) # NOVO
@@ -275,9 +279,9 @@ func _finish(result: String) -> void:
 # Turno do jogador
 # ===========================================================================
 func _start_round() -> void:
-	_acted.clear()
+	# _acted.clear()
 	for m in party:
-		_acted.append(not m.is_alive())
+		# _acted.append(not m.is_alive())
 		if m.is_alive():
 			m.fp = mini(m.fp + FP_REGEN_PER_TURN, m.max_fp)
 	_refresh_hud()
@@ -285,9 +289,10 @@ func _start_round() -> void:
 
 func _can_anyone_act() -> bool:
 	for i in party.size():
-		if _acted[i] or not party[i].is_alive():
+		# if _acted[i] or not party[i].is_alive():
+		if not party[i].is_alive():
 			continue
-		var action: BattleAction = PlayerData.get_action_for(PlayerData.BUTTONS[i])
+		var action: BattleAction = PlayerData.get_action_for_member(i)
 		if action != null and action.fp_cost <= party[i].fp:
 			return true
 	return false
@@ -320,16 +325,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _try_action(btn: String) -> void:
-	var index: int = PlayerData.BUTTONS.find(btn)
+	var index: int = PlayerData.get_member_index_for_button(btn)
 	if index < 0 or index >= party.size():
 		return
 	var member: Battler = party[index]
-	var action: BattleAction = PlayerData.get_action_for(btn)
-	if action == null or not member.is_alive() or _acted[index]:
+	var action: BattleAction = PlayerData.get_action_for_member(index)
+	# if action == null or not member.is_alive() or _acted[index]:
+	if action == null or not member.is_alive():
 		return
 	if action.fp_cost > member.fp:
 		_pulse_slot(btn, Color(0.9, 0.2, 0.2))
-		member.float_text("Sem mana!", Color(1.0, 0.5, 0.5))
+		member.float_text("Sem fôlego!", Color(1.0, 0.5, 0.5))
 		return
 	_current_button = btn
 	_pulse_slot(btn, Color(1.0, 1.0, 0.6))
@@ -346,7 +352,9 @@ func _change_target(dir: int) -> void:
 
 
 func _execute_action(action: BattleAction) -> void:
-	player.fp -= action.fp_cost
+	_fx_actor = player
+	_trail_last = player.position
+	player.fp = maxi(0, player.fp - action.fp_cost)
 	_refresh_hud()
 	_command.set_buttons([_current_button])
 	match action.style:
@@ -359,6 +367,7 @@ func _execute_action(action: BattleAction) -> void:
 		BattleAction.Style.SUPPORT:
 			await _do_support(action)
 	player.play_anim("idle")
+	_fx_actor = null
 
 
 # --- Pulo: SYNC (aperta ao pousar) ------------------------------------------
@@ -435,6 +444,7 @@ func _do_support(action: BattleAction) -> void:
 	if other != null:
 		targets.append(other)
 	for m in targets:
+		_fx_burst(m, Color(0.45, 1.0, 0.35), true)
 		m.heal(amount)
 		m.flash(Color(0.5, 1.0, 0.6), 0.5)
 		m.float_text("+%d" % amount, Color(0.5, 1.0, 0.6))
@@ -478,7 +488,12 @@ func _enemy_attack(e: Battler) -> void:
 			damage = 0
 		ActionCommand.Resultado.BOM:
 			damage = maxi(0, damage - 1)
+	if guard == ActionCommand.Resultado.PERFEITO:
+		victim.fp = mini(victim.max_fp, victim.fp + 2)
+	elif guard == ActionCommand.Resultado.BOM:
+		victim.fp = mini(victim.max_fp, victim.fp + 1)
 	_hit_player(victim, damage, guard)
+	_refresh_hud()
 	await _hitstop(0.06)
 	_check_party_deaths()
 
@@ -500,10 +515,19 @@ func _bonus(result: ActionCommand.Resultado) -> int:
 
 
 func _player_damage(action: BattleAction, result: ActionCommand.Resultado, target: Battler) -> int:
-	return maxi(1, action.power + _bonus(result) + PlayerData.attack_bonus - target.defense)
+	return maxi(1, action.power + _bonus(result) + PlayerData.attack_bonus + player.attack - target.defense)
 
 
 func _hit_enemy(target: Battler, damage: int, result: ActionCommand.Resultado) -> void:
+	var impact_color := Color(0.15, 0.75, 1.0)
+	if player.display_name.to_lower() == "astra":
+		impact_color = Color(1.0, 0.2, 0.55)
+	elif player.display_name.to_lower() == "bram":
+		impact_color = Color(0.1, 1.0, 0.9)
+	_fx_burst(target, impact_color)
+	if result == ActionCommand.Resultado.PERFEITO:
+		_fx_burst(target, Color(1.0, 0.85, 0.25), true)
+		target.float_text("PERFEITO!", Color.GOLD, -30.0)
 	target.take_damage(damage)
 	target.play_hit()
 	_tocar_sfx(som_dano_inimigo, vol_dano_inimigo) # NOVO
@@ -511,18 +535,21 @@ func _hit_enemy(target: Battler, damage: int, result: ActionCommand.Resultado) -
 	if result == ActionCommand.Resultado.PERFEITO:
 		color = Color(1.0, 0.92, 0.35)
 	target.float_text(str(damage), color)
-	_shake(2.0 + damage * 0.6, 0.18)
+	if result == ActionCommand.Resultado.PERFEITO or damage >= 5:
+		_shake(2.0 + damage * 0.6, 0.18)
 
 
 func _hit_player(victim: Battler, damage: int, guard: ActionCommand.Resultado) -> void:
 	if guard == ActionCommand.Resultado.PERFEITO:
+		_fx_burst(victim, Color(0.2, 0.75, 1.0), true)
 		victim.flash(Color(1.0, 1.0, 0.7), 0.3)
 		victim.float_text("SUPER GUARDA!", Color(1.0, 0.92, 0.35))
 		_shake(1.5, 0.1)
 		return
 	victim.take_damage(damage)
 	victim.play_hit()
-	_tocar_sfx(som_dano_aliado, vol_dano_aliado) # NOVO
+	if damage > 0:
+		_fx_burst(victim, Color(1.0, 0.18, 0.25))
 	if guard == ActionCommand.Resultado.BOM:
 		victim.float_text("GUARDA -%d" % damage, Color(0.6, 1.0, 0.6))
 	else:
@@ -548,6 +575,7 @@ func _resolve_deaths() -> void:
 	_tocar_sfx(som_morte_inimigo, vol_morte_inimigo) # NOVO
 	for e in dying:
 		enemies.erase(e)
+		_fx_burst(e, Color(0.65, 0.85, 1.0))
 		e.die()
 	await _wait(DEATH_TIME)
 
@@ -590,7 +618,8 @@ func _fire_projectile(target: Battler) -> void:
 		var angle := TAU * i / 12.0
 		points.append(Vector2(cos(angle), sin(angle)) * 5.0)
 	shot.polygon = points
-	shot.color = Color(1.0, 0.65, 0.15)
+	shot.color = Color(0.15, 1.0, 0.95)
+	shot.scale = Vector2(2.0, 0.65)
 	shot.z_index = 70
 	# ALTERADO: projetil sai da frente do personagem (esquerda) na altura do torso
 	shot.position = player.position + Vector2(-16.0, -player.head_height * 0.6)
@@ -616,6 +645,13 @@ func _col_y(i: int, count: int, spacing: float) -> float:
 func _stage_base_pos() -> Vector2:
 	var focus := Vector2(_vp.x * 0.5, (_vp.y - 78.0) * 0.5)
 	return focus * (1.0 - STAGE_ZOOM)
+
+func _party_member_defeated() -> bool:
+	for member in party:
+		if not member.is_alive():
+			return true
+	return false
+
 
 func _alive_party() -> Array[Battler]:
 	var result: Array[Battler] = []
@@ -670,6 +706,7 @@ func _fade(to_alpha: float, duration: float) -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_polish(_delta)
 	if _cursor == null:
 		return
 	var target: Battler = null
@@ -746,10 +783,10 @@ func _build_layers() -> void:
 
 
 func _build_hud() -> void:
-	# Uma caixa por personagem (parte de baixo): botao, nome, vida, ataque e barras.
+	# HUD cyberpunk: reservas individuais, sem alterar a lógica de combate.
 	var count := PlayerData.BUTTONS.size()
 	var gap := 6.0
-	var slot_h := 50.0
+	var slot_h := 80.0
 	var width := (_vp.x - 12.0 - gap * (count - 1)) / count
 	for i in count:
 		var btn: String = PlayerData.BUTTONS[i]
@@ -757,17 +794,33 @@ func _build_hud() -> void:
 		slot.position = Vector2(6.0 + i * (width + gap), _vp.y - slot_h - 6.0)
 		slot.size = Vector2(width, slot_h)
 		slot.color = SLOT_COLOR
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_hud.add_child(slot)
+		var frame := Line2D.new()
+		frame.points = PackedVector2Array([Vector2(0, 9), Vector2(9, 0), Vector2(width - 1, 0), Vector2(width - 1, slot_h - 9), Vector2(width - 10, slot_h - 1), Vector2(0, slot_h - 1), Vector2(0, 9)])
+		frame.width = 1.0
+		frame.default_color = Color(0.12, 0.92, 0.88)
+		slot.add_child(frame)
 		var strip := ColorRect.new()
 		strip.color = BUTTON_COLORS[btn]
-		strip.size = Vector2(4.0, slot_h)
+		strip.position = Vector2(0, 10)
+		strip.size = Vector2(3.0, slot_h - 20.0)
+		strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(strip)
-		var label := _make_label(slot, "", 11, Color.WHITE, Vector2(9.0, 1.0))
+		var accent := ColorRect.new()
+		accent.color = Color(1.0, 0.18, 0.48)
+		accent.position = Vector2(width - 35.0, slot_h - 3.0)
+		accent.size = Vector2(25.0, 2.0)
+		accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.add_child(accent)
+		var label := _make_label(slot, "", 12, Color(0.48, 1.0, 0.96), Vector2(8, 2))
+		var hp_text := _make_label(slot, "", 10, Color(1.0, 0.66, 0.78), Vector2(8, 19))
+		var fp_text := _make_label(slot, "", 10, Color(0.48, 1.0, 0.96), Vector2(8, 38))
+		var action_text := _make_label(slot, "", 10, Color.WHITE, Vector2(8, 57))
 		var bar_w := width - 16.0
-		var hp_fill := _make_bar(slot, Vector2(9.0, 33.0), bar_w, Color(0.9, 0.25, 0.25))
-		hp_fill.get_parent().hide() # a vida aparece embaixo do personagem
-		var fp_fill := _make_bar(slot, Vector2(9.0, 35.0), bar_w, Color(0.3, 0.6, 1.0))
-		_slots[btn] = {"panel": slot, "label": label, "hp": hp_fill, "fp": fp_fill}
+		var hp_fill := _make_bar(slot, Vector2(8, 32), bar_w, Color(1.0, 0.20, 0.45))
+		var fp_fill := _make_bar(slot, Vector2(8, 51), bar_w, Color(0.12, 0.92, 0.88))
+		_slots[btn] = {"panel": slot, "label": label, "hp": hp_fill, "fp": fp_fill, "hp_text": hp_text, "fp_text": fp_text, "action_text": action_text}
 
 	_target_label = _make_label(_hud, "", 12, Color.WHITE, Vector2(0.0, _vp.y - slot_h - 28.0))
 	_target_label.custom_minimum_size = Vector2(_vp.x, 0.0)
@@ -794,7 +847,7 @@ func _make_label(parent: Node, text: String, font_size: int, color: Color, pos: 
 
 func _make_bar(parent: Node, pos: Vector2, width: float, color: Color) -> ColorRect:
 	var bg := ColorRect.new()
-	bg.color = Color(0.0, 0.0, 0.0, 0.7)
+	bg.color = Color(0.10, 0.13, 0.22, 0.95)
 	bg.position = pos
 	bg.size = Vector2(width, 5.0)
 	parent.add_child(bg)
@@ -803,6 +856,13 @@ func _make_bar(parent: Node, pos: Vector2, width: float, color: Color) -> ColorR
 	fill.size = Vector2(width, 5.0)
 	fill.set_meta("full_width", width)
 	bg.add_child(fill)
+	for i in range(1, 12):
+		var tick := ColorRect.new()
+		tick.color = Color(0.06, 0.09, 0.15, 0.85)
+		tick.position = Vector2(width * i / 12.0, 0)
+		tick.size = Vector2(1, 5)
+		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bg.add_child(tick)
 	return fill
 
 
@@ -828,12 +888,13 @@ func _update_slots() -> void:
 		var hp_fill: ColorRect = entry["hp"]
 		var fp_fill: ColorRect = entry["fp"]
 		var head := ""
-		if i >= party.size():
+		var member_index := PlayerData.get_member_index_for_button(btn)
+		if member_index < 0 or member_index >= party.size():
 			label.text = head + "-\n" + PlayerData.button_hint(btn)
 			panel.modulate.a = 0.3
 			continue
-		var member: Battler = party[i]
-		var action: BattleAction = PlayerData.get_action_for(btn)
+		var member: Battler = party[member_index]
+		var action: BattleAction = PlayerData.get_action_for_member(member_index)
 		_set_bar(hp_fill, float(member.hp) / float(maxi(member.max_hp, 1)))
 		_set_bar(fp_fill, float(member.fp) / float(maxi(member.max_fp, 1)))
 		var line2 := "-"
@@ -841,14 +902,21 @@ func _update_slots() -> void:
 			line2 = action.display_name
 		line2 += "  " + PlayerData.button_hint(btn).split(" / ")[0]
 		if action != null and action.fp_cost > 0:
-			line2 += "  %d mana" % action.fp_cost
-		label.text = "%s%s  %d/%d\n%s" % [head, member.display_name, member.hp, member.max_hp, line2]
-		var acted: bool = i < _acted.size() and _acted[i]
-		var usable := member.is_alive() and not acted and action != null and action.fp_cost <= member.fp
+			line2 += "  -%d" % action.fp_cost
+		label.text = member.display_name.to_upper()
+		var hp_text: Label = entry["hp_text"]
+		var fp_text: Label = entry["fp_text"]
+		var action_text: Label = entry["action_text"]
+		hp_text.text = "VIDA %d/%d" % [member.hp, member.max_hp]
+		fp_text.text = "FÔLEGO %d/%d" % [member.fp, member.max_fp]
+		action_text.text = line2
+		# var acted: bool = i < _acted.size() and _acted[i]
+		# var usable := member.is_alive() and not acted and action != null and action.fp_cost <= member.fp
+		var usable := member.is_alive() and action != null and action.fp_cost <= member.fp
 		if _state == State.WAIT_PLAYER and usable:
 			panel.modulate.a = 1.0
 		else:
-			panel.modulate.a = 0.45
+			panel.modulate.a = 0.72
 
 
 func _pulse_slot(btn: String, color: Color) -> void:
@@ -902,6 +970,7 @@ func _spawn_party() -> void:
 		m.max_fp = d.fp_max
 		m.fp = clampi(PlayerData.party_fp[i], 0, d.fp_max)
 		m.defense = PlayerData.defense
+		m.attack = 1 if d.nome == "Kai" else 0
 		m.head_height = 24.0 * 1.15	
 		# Formação em bloco escalonado 2x2 no lado direito, evitando uma fileira.
 		var party_row: int = floori(float(i) / 2.0)
@@ -1027,3 +1096,108 @@ func _spawn_enemies() -> void:
 		e.setup_sprite(frames, data.sprite_offset_y, data.face_left, data.tint, data.sprite_scale * 1.15)
 		e.create_hp_bar(34.0, -(e.head_height + 9.0))
 		enemies.append(e)
+
+
+# Efeitos apenas visuais: sem await, sem alterar dano ou action commands.
+func _fx_burst(target: Battler, tint: Color, ring: bool = false) -> void:
+	var center := target.position + Vector2(0.0, -target.head_height * 0.5)
+	var fx := Node2D.new()
+	fx.position = center
+	fx.z_index = 65
+	_stage.add_child(fx)
+	var tw := fx.create_tween().set_parallel(true)
+	for i in range(12):
+		var angle := TAU * float(i) / 12.0
+		var direction := Vector2(cos(angle), sin(angle))
+		var spark := Polygon2D.new()
+		spark.polygon = PackedVector2Array([Vector2(-2, -1), Vector2(3, -1), Vector2(3, 1), Vector2(-2, 1)])
+		spark.color = tint.lerp(Color.WHITE, 0.25 if i % 3 == 0 else 0.0)
+		spark.rotation = angle
+		spark.position = direction * 4.0
+		fx.add_child(spark)
+		tw.tween_property(spark, "position", direction * (18.0 + float(i % 3) * 5.0), 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if ring:
+		var outline := Line2D.new()
+		outline.width = 1.5
+		outline.default_color = tint
+		for i in range(25):
+			var angle := TAU * float(i) / 24.0
+			outline.add_point(Vector2(cos(angle), sin(angle)) * 10.0)
+		fx.add_child(outline)
+		tw.tween_property(outline, "scale", Vector2(2.2, 2.2), 0.32)
+	tw.tween_property(fx, "modulate:a", 0.0, 0.36)
+	tw.finished.connect(fx.queue_free)
+
+
+# Polimento visual: não altera entradas, dano ou tempo de acerto.
+func _build_polish() -> void:
+	_active_ring = Line2D.new()
+	_active_ring.width = 1.5
+	_active_ring.default_color = Color(0.15, 0.95, 1.0, 0.85)
+	_active_ring.z_index = -1
+	for i in range(33):
+		var angle := TAU * float(i) / 32.0
+		_active_ring.add_point(Vector2(cos(angle) * 18.0, sin(angle) * 5.0))
+	_stage.add_child(_active_ring)
+	_active_ring.hide()
+	_critical_edges = Node2D.new()
+	_hud.add_child(_critical_edges)
+	for i in range(4):
+		var edge := Line2D.new()
+		var corner := Vector2(3.0 if i % 2 == 0 else _vp.x - 3.0, 3.0 if i < 2 else _vp.y - 3.0)
+		var dx := 1.0 if i % 2 == 0 else -1.0
+		var dy := 1.0 if i < 2 else -1.0
+		edge.points = PackedVector2Array([corner + Vector2(dx * 28.0, 0), corner, corner + Vector2(0, dy * 20.0)])
+		edge.width = 2.0
+		edge.default_color = Color(0.12, 0.92, 0.88, 0.7)
+		_hud.add_child(edge)
+		var warning := edge.duplicate() as Line2D
+		warning.width = 4.0
+		warning.default_color = Color(1.0, 0.12, 0.22)
+		_critical_edges.add_child(warning)
+	_critical_edges.hide()
+
+func _update_polish(delta: float) -> void:
+	if not is_instance_valid(_active_ring):
+		return
+	var critical := false
+	for m in party:
+		if m.is_alive() and float(m.hp) / float(maxi(m.max_hp, 1)) < 0.25:
+			critical = true
+	_critical_edges.visible = critical
+	_critical_edges.modulate.a = 0.35 + 0.3 * sin(Time.get_ticks_msec() * 0.004)
+	_active_ring.visible = is_instance_valid(_fx_actor)
+	if not is_instance_valid(_fx_actor):
+		return
+	_active_ring.position = _fx_actor.position
+	_trail_clock += delta
+	if _trail_clock < 0.055 or _fx_actor.position.distance_to(_trail_last) < 5.0:
+		return
+	_trail_clock = 0.0
+	_trail_last = _fx_actor.position
+	var source := _fx_actor.sprite
+	if not is_instance_valid(source) or source.sprite_frames == null:
+		return
+	var ghost := Sprite2D.new()
+	ghost.texture = source.sprite_frames.get_frame_texture(source.animation, source.frame)
+	ghost.offset = source.offset
+	ghost.flip_h = source.flip_h
+	ghost.scale = source.scale
+	ghost.position = _fx_actor.position + source.position
+	ghost.modulate = Color(0.25, 0.85, 1.0, 0.28)
+	ghost.z_index = -1
+	_stage.add_child(ghost)
+	var tw := ghost.create_tween()
+	tw.tween_property(ghost, "modulate:a", 0.0, 0.18)
+	tw.finished.connect(ghost.queue_free)
+
+func _transition_scan(tint: Color) -> void:
+	var scan := ColorRect.new()
+	scan.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scan.color = Color(tint.r, tint.g, tint.b, 0.45)
+	scan.size = Vector2(_vp.x, 3.0)
+	_hud.add_child(scan)
+	var tw := scan.create_tween().set_parallel(true)
+	tw.tween_property(scan, "position:y", _vp.y, 0.45)
+	tw.tween_property(scan, "modulate:a", 0.0, 0.45)
+	tw.finished.connect(scan.queue_free)

@@ -37,7 +37,7 @@ func start_battle(encounter: BattleEncounter) -> String:
 
 	if result == "defeat":
 		PlayerData.reset_after_defeat()
-		SceneTransition.change_to_file(Global.SCENE_MAIN_MENU)
+		await SceneTransition.change_to_file("res://scenes/game_over/game_over.tscn")
 	elif world != null and is_instance_valid(world):
 		MusicPlayer.stop_music()
 		MusicPlayer.stream = preload("res://assets/audio/exploração.ogg")
