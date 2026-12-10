@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://b7nmdjrx0qevk" path="res://scenes/CenaFogueira/background/Tiles/everything grass.png" id="15_p1eju"]
 [ext_resource type="Texture2D" uid="uid://b10lf2723ldkf" path="res://scenes/CenaFogueira/background/Tiles/Campfire sheet.png" id="16_6o8vk"]
 [ext_resource type="AudioStream" uid="uid://gq6uy4ivcjkj" path="res://scenes/CenaFogueira/Audio/bbc_moorland--_nhu0510424.mp3" id="24_6o8vk"]
+[ext_resource type="PackedScene" uid="uid://caw430wj0omdp" path="res://scenes/gameplay/lab_options_panel.tscn" id="25_options_panel"]
 [ext_resource type="Texture2D" uid="uid://bufbxsf4oss8l" path="res://assets/townspeople/12/Idle.png" id="25_clu60"]
 [ext_resource type="Texture2D" uid="uid://bbl7jyqxvssfc" path="res://assets/companions/world/Astra/Idle.png" id="idle_Astra"]
 [ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
