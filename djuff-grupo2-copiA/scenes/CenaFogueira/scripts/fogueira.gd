@@ -107,10 +107,10 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			inicializar_conversas("Kai")
 			
-		# S chama o P2 (Zapan)
+		# S chama o P2 (Bram)
 		elif event.keycode == KEY_S or event.physical_keycode == KEY_S:
 			get_viewport().set_input_as_handled()
-			inicializar_conversas("Zapan")
+			inicializar_conversas("Bram")
 			
 		# D chama o P3 (Astra)
 		elif event.keycode == KEY_D or event.physical_keycode == KEY_D:
@@ -126,7 +126,7 @@ func _input(event: InputEvent) -> void:
 #colocar dialogos nessa função
 func inicializar_conversas(id_personagem: String) -> void:
 	# Evita contar o mesmo personagem mais de uma vez na lista de personagens conversados
-	if id_personagem in ["Kai", "Zapan", "Astra"] and not id_personagem in personagens_conversados:
+	if id_personagem in ["Kai", "Bram", "Astra"] and not id_personagem in personagens_conversados:
 		personagens_conversados.append(id_personagem)
 		
 	em_conversas = true
@@ -139,9 +139,9 @@ func inicializar_conversas(id_personagem: String) -> void:
 		falas = [
 			{"nome": "Kai", "texto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod vel magna ac imperdiet. Curabitur sit amet arcu at felis imperdiet egestas. In eget ultricies dui. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec tempor dignissim sapien, nec lobortis leo suscipit id. Donec lacinia, tellus et porttitor interdum, justo ipsum efficitur urna, at aliquet leo arcu vel mauris. Donec tristique commodo nibh luctus tempus. Aenean fermentum, magna nec vestibulum malesuada, augue leo elementum mauris, at cursus diam urna eget metus. Cras et elit ipsum. Proin maximus ipsum libero, molestie vulputate massa mollis vel. Nunc in est massa. Maecenas justo quam, consectetur non mollis ut, finibus quis est. Maecenas cursus sem ut dictum commodo. Nulla sed neque laoreet arcu auctor condimentum eu rutrum dui. Vestibulum maximus ut ex et feugiat. "}
 		]
-	elif id_personagem == "Zapan":
+	elif id_personagem == "Bram":
 		falas = [
-			{"nome": "Zapan", "texto": "Quisque ultricies accumsan arcu a scelerisque. Quisque eleifend dapibus pellentesque. Mauris ut purus vehicula, commodo mauris eget, mattis risus. Phasellus elit lectus, faucibus nec dignissim at, sodales non nisl. Nam feugiat neque a semper mattis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus facilisis elit vitae ex accumsan, vitae scelerisque tellus viverra. Suspendisse posuere orci a sodales imperdiet. Phasellus vel semper leo, quis pharetra nibh. Etiam bibendum justo ipsum, eu lacinia metus dictum et. Donec at nibh nisl. Ut euismod nulla vel libero cursus, quis posuere ligula maximus. "}
+			{"nome": "Bram", "texto": "Quisque ultricies accumsan arcu a scelerisque. Quisque eleifend dapibus pellentesque. Mauris ut purus vehicula, commodo mauris eget, mattis risus. Phasellus elit lectus, faucibus nec dignissim at, sodales non nisl. Nam feugiat neque a semper mattis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus facilisis elit vitae ex accumsan, vitae scelerisque tellus viverra. Suspendisse posuere orci a sodales imperdiet. Phasellus vel semper leo, quis pharetra nibh. Etiam bibendum justo ipsum, eu lacinia metus dictum et. Donec at nibh nisl. Ut euismod nulla vel libero cursus, quis posuere ligula maximus. "}
 		]
 	elif id_personagem == "Astra":
 		falas = [
