@@ -102,7 +102,11 @@ var _charge_tween: Tween = null
 
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 ## Chame ANTES de adicionar a cena à árvore.
+=======
+## Chame ANTES de adicionar a cena a arvore.
+>>>>>>> Stashed changes
 =======
 ## Chame ANTES de adicionar a cena a arvore.
 >>>>>>> Stashed changes

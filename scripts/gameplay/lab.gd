@@ -109,6 +109,7 @@ func _create_interface() -> void:
 	layer.add_child(prompt)
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	contacts_box = VBoxContainer.new()
 	contacts_box.position = Vector2(25, 210)
 	contacts_box.size = Vector2(730, 120)
@@ -146,6 +147,8 @@ func _create_interface() -> void:
 
 =======
 >>>>>>> Stashed changes
+=======
+>>>>>>> Stashed changes
 func _interact(target: String) -> void:
 	match target:
 		"computer":
@@ -165,7 +168,11 @@ func _interact(target: String) -> void:
 func _show_computer() -> void:
 	active_interaction = "computer"
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	dialogue_manager.show_interaction("Computador", "Selecione uma opção para continuar.")
+=======
+	options_panel.open_options("Computador", "Selecione uma opcao para continuar")
+>>>>>>> Stashed changes
 =======
 	options_panel.open_options("Computador", "Selecione uma opcao para continuar")
 >>>>>>> Stashed changes
@@ -292,6 +299,9 @@ func _start_quest_dialogue() -> void:
 
 func _show_contacts() -> void:
 	options_panel.update_options("Contatos", "convide um contato para a missao")
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 	computer_navigation.hide()
 	computer_back_button.show()
@@ -347,7 +357,11 @@ func _collect_supplies() -> void:
 		return
 	if not mission_read:
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 		_show_message("Mesa de ingredientes", "Leia o pedido da missão no computador antes de pegar os suprimentos.")
+=======
+		_show_message("Mesa de ingredientes", "Leia o checar email no computador antes de pegar os suprimentos.")
+>>>>>>> Stashed changes
 =======
 		_show_message("Mesa de ingredientes", "Leia o checar email no computador antes de pegar os suprimentos.")
 >>>>>>> Stashed changes

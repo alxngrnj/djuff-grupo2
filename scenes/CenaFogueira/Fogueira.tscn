@@ -29,6 +29,9 @@
 [ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
 [ext_resource type="Texture2D" uid="uid://dl75i5wkh6xg6" path="res://assets/companions/world/bram/Idle.png" id="idle_bram"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/lab_options_panel.tscn" id="25_options_panel"]
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 [sub_resource type="Environment" id="Environment_3sytw"]
@@ -1585,7 +1588,10 @@ fill_from = Vector2(0.039130434, 0.4695652)
 fill_to = Vector2(1, 0.5173913)
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 [sub_resource type="AtlasTexture" id="Atlas_bram_0"]
 atlas = ExtResource("idle_bram")
 region = Rect2(0, 0, 48, 48)
@@ -1918,6 +1924,9 @@ sprite_frames = SubResource("SpriteFrames_05jeh")
 =======
 scale = Vector2(3, 3)
 sprite_frames = SubResource("Frames_bram")
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 autoplay = "default"
 frame_progress = 0.62588423

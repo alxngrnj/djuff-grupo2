@@ -33,12 +33,18 @@ var time_passed: float = 0.0
 
 var final_id: int = 1
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 var final_choice_container: VBoxContainer
 var vertice_choice_button: Button
 var aurora_choice_button: Button
 var conversar_mais_button: Button
 var confirmando_entrega_vertice: bool = false
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
 
@@ -58,6 +64,10 @@ func _ready() -> void:
 	
 	show_buttons(true)
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+	_configure_final_choice_buttons()
+>>>>>>> Stashed changes
 =======
 	_configure_final_choice_buttons()
 >>>>>>> Stashed changes
@@ -115,6 +125,9 @@ func _unhandled_input(event: InputEvent) -> void:
 =======
 	# Bloqueia inputs durante a transicao inicial, dialogos ou saída da cena
 	if not intro_concluida or aguardando_conversa_grupo or dialogue_manager.is_dialogue_active or dialogue_manager.is_interaction_active or options_panel.dialogue_box.visible or transicionando:
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 		return
 
@@ -256,7 +269,11 @@ func show_buttons(estado: bool = true, com_fade: bool = false) -> void:
 func encerrar_fogueira() -> void:
 	if personagens_conversados.is_empty():
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 		Global.final_id = 1
+=======
+		_show_vertice_confirmation()
+>>>>>>> Stashed changes
 =======
 		_show_vertice_confirmation()
 >>>>>>> Stashed changes
