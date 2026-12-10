@@ -101,7 +101,11 @@ var _slots: Dictionary = {}
 var _charge_tween: Tween = null
 
 
+<<<<<<< Updated upstream
 ## Chame ANTES de adicionar a cena à árvore.
+=======
+## Chame ANTES de adicionar a cena a arvore.
+>>>>>>> Stashed changes
 func setup(new_encounter: BattleEncounter) -> void:
 	encounter = new_encounter
 
@@ -307,7 +311,7 @@ func _do_jump(action: BattleAction) -> void:
 	var target := _selected_enemy()
 	if target == null:
 		return
-	# ALTERADO: para 64px à DIREITA do inimigo (eixo X) antes de saltar sobre ele
+	# ALTERADO: para 64px a DIREITA do inimigo (eixo X) antes de saltar sobre ele
 	await player.move_to(target.position + Vector2(64.0, 0.0), 0.45)
 	player.hold_pose("attack", 0)
 	var land := target.position + Vector2(0.0, -target.head_height)
@@ -326,7 +330,7 @@ func _do_melee(action: BattleAction) -> void:
 	var target := _selected_enemy()
 	if target == null:
 		return
-	# ALTERADO: aproxima no eixo X, parando 32px à DIREITA do inimigo
+	# ALTERADO: aproxima no eixo X, parando 32px a DIREITA do inimigo
 	await player.move_to(target.position + Vector2(32.0, 0.0), 0.4)
 	player.play_anim("idle")
 	var result: ActionCommand.Resultado = await _command.timing_barra(1.1, 0.72, 0.045, 0.11)
@@ -399,7 +403,7 @@ func _enemy_attack(e: Battler) -> void:
 	var victim: Battler = _pick_victim()
 	if victim == null:
 		return
-	# ALTERADO: inimigo para 26px à ESQUERDA do aliado ao atacar
+	# ALTERADO: inimigo para 26px a ESQUERDA do aliado ao atacar
 	var contact := victim.position + Vector2(-26.0, 0.0)
 	_command.set_buttons(PlayerData.BUTTONS) # qualquer botão de batalha defende
 	# ALTERADO: usa to_global() para o alerta acompanhar o zoom do palco
@@ -848,10 +852,29 @@ func _spawn_party() -> void:
 		if sheet == null:
 			sheet = load(PLAYER_TEXTURE)
 		var tint: Color = d.tint
+<<<<<<< Updated upstream
 		if d.sheet == null:
 			tint = PARTY_TEST_TINTS[i]
 		# ALTERADO: usa PLAYER_ANIMS (lateral) com flip_h = true para olhar à esquerda
 		m.setup_sprite(SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS), -19.0, true, tint)
+=======
+		var party_frames: SpriteFrames
+		if d.nome in ["Kai", "Astra", "bram"]:
+			party_frames = _build_companion_battle_frames(d.nome)
+		elif d.idle_sheet != null and d.walk_sheet != null:
+			party_frames = _build_townsperson_battle_frames(d.idle_sheet, d.walk_sheet)
+		else:
+			var sheet: Texture2D = d.sheet
+			if sheet == null:
+				sheet = load(PLAYER_TEXTURE)
+				tint = PARTY_TEST_TINTS[i]
+			party_frames = SpriteSheet.build_frames(sheet, PLAYER_FRAME_SIZE, PLAYER_ANIMS)
+		# Os novos sprites têm quadros de 48x48; flip horizontal faz a party olhar para os inimigos.
+		if d.nome in ["Kai", "Astra", "bram"]:
+			m.setup_sprite(party_frames, -23.0, true, tint, 0.96 * 1.15)
+		else:
+			m.setup_sprite(party_frames, -19.0, true, tint, 1.2 * 1.15)
+>>>>>>> Stashed changes
 		
 		m.create_hp_bar(28.0, 3.0) # barrinha de vida embaixo dos pés
 		# ALTERADO: renderiza a fonte maior e aplica escala inversa para não pixelar com o zoom

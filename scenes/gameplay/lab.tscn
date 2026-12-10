@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://beewd55ruoph1" path="res://assets/cutscene/City Landscape/Buildings 1.png" id="5_g3cec"]
 [ext_resource type="Texture2D" uid="uid://dc781v5abj4kr" path="res://assets/cutscene/City Landscape/Shade 2.png" id="6_bd0ae"]
 [ext_resource type="Texture2D" uid="uid://bmwgmlb2omr7a" path="res://assets/cutscene/City Landscape/Buildings 2.png" id="7_pyuby"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/lab_options_panel.tscn" id="8_options_panel"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_suw2g"]
 shader = ExtResource("2_03bqk")
@@ -378,3 +379,5 @@ speed = 300.0
 position = Vector2(576, 324)
 
 [node name="DialogueManager" parent="." unique_id=213419693 instance=ExtResource("4_dialogue")]
+
+[node name="LabOptionsPanel" parent="." instance=ExtResource("8_options_panel")]

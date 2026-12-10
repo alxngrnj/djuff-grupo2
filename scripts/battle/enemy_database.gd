@@ -29,5 +29,34 @@ static func _add(id: String, display_name: String, hp: int, attack: int, defense
 
 
 static func _build() -> void:
+<<<<<<< Updated upstream
 	_add("slime", "Slime", 5, 2, 0, 0.7, Color.WHITE, 1.0)
 	_add("slime_red", "Slime Vermelho", 8, 3, 0, 0.55, Color(1.0, 0.55, 0.55), 1.25)
+=======
+	_add("slime", "Slime", 5, 2, 0, 0.7, Color.WHITE, 1.18)
+	_add("slime_red", "Slime Vermelho", 8, 3, 0, 0.55, Color(1.0, 0.55, 0.55), 1.42)
+	# Monstros (ajuste vida / ataque / defesa / tempo de preparo a vontade)
+	_add_monster(0, "Fera Cinzenta", 7, 3, 0, 0.6)
+	_add_monster(1, "Demônio Marrom", 10, 4, 1, 0.55)
+	_add_monster(2, "Ogro Verde", 12, 3, 1, 0.8)
+	_add_monster(3, "Goblin Zumbi", 5, 2, 0, 0.7)
+	_add_monster(4, "Demônio Rosa", 9, 3, 0, 0.55)
+	_add_monster(5, "Ave Laranja", 6, 2, 0, 0.65)
+	_add_monster(6, "Aventureiro Ruivo", 6, 2, 0, 0.65)
+	_add_monster(7, "Lagarto Azul", 8, 3, 0, 0.6)
+	_add_monster(8, "Homem-Pássaro", 6, 3, 0, 0.6)
+	_add_monster(9, "Demônio Vermelho", 11, 4, 1, 0.5)
+	_add_monster(10, "Guerreiro Pálido", 9, 3, 1, 0.6)
+
+	# Variantes exclusivas do encontro final; preservam os atributos originais.
+	var large: EnemyData = _enemies["monstro_02"].duplicate()
+	large.id = "ogro_final_grande"
+	large.sprite_scale = 1.12
+	_enemies[large.id] = large
+	var small: EnemyData = _enemies["monstro_03"].duplicate()
+	small.id = "ogro_final_pequeno"
+	small.display_name = "Ogro Verde Pequeno"
+	small.sheet_path = MONSTER_DIR + "02.png"
+	small.sprite_scale = 0.78
+	_enemies[small.id] = small
+>>>>>>> Stashed changes

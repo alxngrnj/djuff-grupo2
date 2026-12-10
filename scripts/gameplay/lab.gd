@@ -7,13 +7,14 @@ var supplies_collected := false
 var mission_read := false
 var active_interaction := ""
 var contacts_box: VBoxContainer
-var computer_navigation: HBoxContainer
+var computer_navigation: VBoxContainer
 var computer_back_button: Button
 var close_button: Button
 var prompt: Label
 var player: CharacterBody2D
 var interactables: Dictionary
 @onready var dialogue_manager: DialogueManager = $DialogueManager
+@onready var options_panel: LabOptionsPanel = $LabOptionsPanel
 
 func _ready() -> void:
 	player = $PlayerLena
@@ -21,6 +22,17 @@ func _ready() -> void:
 	_create_interface()
 
 func _process(_delta: float) -> void:
+<<<<<<< Updated upstream
+=======
+	if active_interaction == "contact_dialogue" and not dialogue_manager.is_dialogue_active:
+		active_interaction = "computer"
+		options_panel.open_options("Contatos", "convide um contato para a missao")
+		_show_contacts()
+
+	if active_interaction in ["portrait_dialogue", "quest_dialogue"] and not dialogue_manager.is_dialogue_active:
+		active_interaction = ""
+
+>>>>>>> Stashed changes
 	if active_interaction != "":
 		return
 
@@ -75,6 +87,15 @@ func _register_interactables() -> void:
 			}
 
 func _create_interface() -> void:
+	contacts_box = options_panel.contacts_box
+	computer_navigation = options_panel.computer_navigation
+	computer_back_button = options_panel.computer_back_button
+	close_button = options_panel.close_button
+	options_panel.quest_button.pressed.connect(_show_quest)
+	options_panel.contacts_button.pressed.connect(_show_contacts)
+	computer_back_button.pressed.connect(_show_computer)
+	close_button.pressed.connect(_close_interaction)
+
 	var layer := CanvasLayer.new()
 	layer.layer = 10
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -87,6 +108,7 @@ func _create_interface() -> void:
 	prompt.visible = false
 	layer.add_child(prompt)
 
+<<<<<<< Updated upstream
 	contacts_box = VBoxContainer.new()
 	contacts_box.position = Vector2(25, 210)
 	contacts_box.size = Vector2(730, 120)
@@ -122,6 +144,8 @@ func _create_interface() -> void:
 	close_button.pressed.connect(_close_interaction)
 	dialogue_manager.dialogue_box.add_child(close_button)
 
+=======
+>>>>>>> Stashed changes
 func _interact(target: String) -> void:
 	match target:
 		"computer":
@@ -140,7 +164,11 @@ func _interact(target: String) -> void:
 
 func _show_computer() -> void:
 	active_interaction = "computer"
+<<<<<<< Updated upstream
 	dialogue_manager.show_interaction("Computador", "Selecione uma opção para continuar.")
+=======
+	options_panel.open_options("Computador", "Selecione uma opcao para continuar")
+>>>>>>> Stashed changes
 	contacts_box.hide()
 	computer_navigation.show()
 	computer_back_button.hide()
@@ -149,6 +177,7 @@ func _show_computer() -> void:
 
 func _show_quest() -> void:
 	mission_read = true
+<<<<<<< Updated upstream
 	dialogue_manager.update_interaction("Pedido da missão", "Reúna Kai, Sebastião e Sera. Depois, pegue os suprimentos na mesa de ingredientes.")
 	contacts_box.hide()
 	computer_navigation.hide()
@@ -157,30 +186,171 @@ func _show_quest() -> void:
 
 func _show_contacts() -> void:
 	dialogue_manager.update_interaction("Contatos", "Escolha um contato para convidá-lo para a missão:")
+=======
+	active_interaction = "quest_email"
+	options_panel.close_options()
+	contacts_box.hide()
 	computer_navigation.hide()
-	computer_back_button.position = Vector2(25, 325)
+	computer_back_button.hide()
+	close_button.hide()
+	prompt.visible = false
+	_show_quest_email()
+	get_tree().paused = true
+
+func _show_quest_email() -> void:
+	email_overlay = Control.new()
+	email_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	email_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	interface_layer.add_child(email_overlay)
+
+	var background := ColorRect.new()
+	background.color = Color(0.015, 0.02, 0.035, 0.94)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_STOP
+	email_overlay.add_child(background)
+
+	var scroll_container := ScrollContainer.new()
+	scroll_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll_container.offset_left = 24
+	scroll_container.offset_top = 24
+	scroll_container.offset_right = -24
+	scroll_container.offset_bottom = -24
+	scroll_container.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	email_overlay.add_child(scroll_container)
+
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(
+		maxf(0.0, minf(1000.0, get_viewport_rect().size.x - 64.0)),
+		0
+	)
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.055, 0.075, 0.12, 1.0)
+	panel_style.border_color = Color(0.25, 0.72, 0.86, 1.0)
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(8)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	scroll_container.add_child(panel)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 28)
+	margin.add_theme_constant_override("margin_top", 22)
+	margin.add_theme_constant_override("margin_right", 28)
+	margin.add_theme_constant_override("margin_bottom", 22)
+	panel.add_child(margin)
+
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 12)
+	margin.add_child(content)
+
+	content.add_child(_email_label("PRISMA MAIL  /  MENSAGEM RECEBIDA", 24, Color(0.42, 0.88, 0.93)))
+	content.add_child(_email_label("De: contato@vertice.corp", 18))
+	content.add_child(_email_label("Para: lena@lojaharmony.prisma", 18))
+	content.add_child(_email_label("Assunto: Recuperacao — Nucleo de Ancoragem", 20, Color(1.0, 0.83, 0.38)))
+
+	var separator := HSeparator.new()
+	content.add_child(separator)
+
+	var email_body := _email_label(
+		"Prezada Lena,\n\nEsperamos que esteja bem. Falamos em nome do Grupo Vertice, que financiou anos de pesquisa no laboratorio Harmony — parceria que gostaríamos de continuar com voce.\n\nPrecisamos que o ingrediente-chave para a confeccao do Nucleo de Ancoragem seja recuperado alem dos muros de Prisma e trazido intacto as nossas instalacoes. O item e confeccionado a partir do chifre de uma criatura, cuja descricao segue em anexo. A formula para identifica-lo e manusea-lo deve constar nos registros do laboratorio, como continuacao da pesquisa que financiamos.\n\nSabemos que o laboratorio possui os conhecimentos necessarios. A compensacao sera compatível com a importancia do item.\n\nAguardamos sua confirmacao.\n\nAtenciosamente,\nDepartamento de Aquisicoes\nGrupo Vertice",
+		18
+	)
+	email_body.custom_minimum_size = Vector2(0, 300)
+	email_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(email_body)
+	content.add_child(_email_label("Anexo: descricao_do_alvo.pdf", 16, Color(0.42, 0.88, 0.93)))
+
+	var continue_button := Button.new()
+	continue_button.text = "Continuar"
+	continue_button.custom_minimum_size = Vector2(180, 48)
+	continue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	continue_button.pressed.connect(_continue_quest_email)
+	content.add_child(continue_button)
+
+func _email_label(text: String, font_size: int, color: Color = Color.WHITE) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+func _continue_quest_email() -> void:
+	email_overlay.hide()
+	email_overlay.queue_free()
+	email_overlay = null
+	call_deferred("_start_quest_dialogue")
+
+func _start_quest_dialogue() -> void:
+	active_interaction = "quest_dialogue"
+	dialogue_manager.start_dialogue([
+		{"nome": "LENA", "texto": "Eles financiaram a pesquisa… A Tia Harmony nunca falou disso."},
+		{"nome": "LENA", "texto": "Fora dos muros… Eu nao sei nem por onde comecar a me virar la fora..."},
+		{"nome": "LENA", "texto": "Kai, Bram, Astra... Vou precisar da ajuda deles… Ai, tomara que eles nao digam nao."}
+	])
+
+func _show_contacts() -> void:
+	options_panel.update_options("Contatos", "convide um contato para a missao")
+>>>>>>> Stashed changes
+	computer_navigation.hide()
 	computer_back_button.show()
 	contacts_box.show()
 	for child in contacts_box.get_children():
 		child.queue_free()
 	for contact in ["Kai", "Sebastião", "Sera"]:
 		var button := Button.new()
-		button.text = contact + (" (convidado)" if contact in friends_called else " - convidar para a quest")
+		button.text = contact
 		button.disabled = contact in friends_called
 		button.pressed.connect(_invite_friend.bind(contact))
 		contacts_box.add_child(button)
 
 func _invite_friend(contact: String) -> void:
+<<<<<<< Updated upstream
 	if contact not in friends_called:
 		friends_called.append(contact)
 	_show_contacts()
+=======
+	if contact in friends_called:
+		return
+
+	friends_called.append(contact)
+	var lines: Array = []
+	match contact:
+		"Kai":
+			lines = [
+				{"nome": "KAI", "texto": "Fora dos muros? Demorou, ja to separando o equipamento... Mas se tiver algum bicho com mais do que 4 patas no caminho, voce fica me devendo."}
+			]
+		"Bram":
+			lines = [
+				{"nome": "BRAM", "texto": "Certeza disso? Pode ser perigoso... Encontro voce e os outros na garagem perto dos portoes. Nao saiam sem mim, se eu demorar e porque vou pegar comida extra pra gente."}
+			]
+		"Astra":
+			lines = [
+				{"nome": "ASTRA", "texto": "FINALMENTE! O projeto aqui ta parado faz dias, e querida... O tedio que eu tava sentindo, difícil expressar, viu. Me da um tempo pra avisar meu chefe que eu nao devo aparecer amanha, ja ja te encontro."}
+			]
+
+	if friends_called.size() == 3:
+		lines.append({"nome": "LENA", "texto": "Pronto. Agora e so esperar."})
+
+	active_interaction = "contact_dialogue"
+	contacts_box.hide()
+	computer_back_button.hide()
+	close_button.hide()
+	options_panel.close_options()
+	dialogue_manager.start_dialogue(lines)
+>>>>>>> Stashed changes
 
 func _collect_supplies() -> void:
 	if supplies_collected:
 		_show_message("Mesa de ingredientes", "Você já pegou todos os suprimentos.")
 		return
 	if not mission_read:
+<<<<<<< Updated upstream
 		_show_message("Mesa de ingredientes", "Leia o pedido da missão no computador antes de pegar os suprimentos.")
+=======
+		_show_message("Mesa de ingredientes", "Leia o checar email no computador antes de pegar os suprimentos.")
+>>>>>>> Stashed changes
 		return
 	if friends_called.size() < 3:
 		_show_message("Mesa de ingredientes", "Ainda falta chamar todos os amigos antes de preparar os suprimentos.")
@@ -198,7 +368,7 @@ func _use_door() -> void:
 
 func _show_message(title: String, message: String) -> void:
 	active_interaction = "message"
-	dialogue_manager.show_interaction(title, message)
+	options_panel.open_options(title, message)
 	contacts_box.hide()
 	computer_navigation.hide()
 	computer_back_button.hide()
@@ -207,7 +377,7 @@ func _show_message(title: String, message: String) -> void:
 
 func _close_interaction() -> void:
 	active_interaction = ""
-	dialogue_manager.close_interaction()
+	options_panel.close_options()
 
 func _input(event: InputEvent) -> void:
 	if active_interaction != "" and event.is_action_pressed("ui_cancel"):

@@ -1,0 +1,199 @@
+extends Node
+
+@onready var anim_bonfire = $Background/Objects/Fogueira
+@onready var anim_characters = $Characters/SpriteTemp1
+
+@onready var dialogue_manager = $DialogueManager
+@onready var encerrar_cena: Label = $Botoes/EncerrarCena
+
+@onready var botoes = $Botoes
+@onready var input_p1: Sprite2D = $Botoes/P1/SpriteInputP1
+@onready var input_p2: Sprite2D = $Botoes/P2/SpriteInputP2
+@onready var input_p3: Sprite2D = $Botoes/P3/SpriteInputP3
+
+@onready var camera = $Camera2D
+@onready var fade_rect = $Camera2D/FadeLayer/TelaPretaInicioDaCena
+@onready var luz = $LuzFogueira1
+
+#@onready var som_ambiente: AudioStreamPlayer = $SomAmbiente
+
+var escala_original: float = 1.0
+
+# Trava os comandos do jogador até a transição inicial terminar
+var intro_concluida: bool = false
+
+var personagens_conversados: Array[String] = []
+var transicionando: bool = false
+var em_conversas: bool = false
+
+var base_energy: float = 1.0 # Ajuste para a força base da sua luz
+var noise = FastNoiseLite.new()
+var time_passed: float = 0.0
+
+var final_id: int = 1
+
+
+func _ready() -> void:
+	# Escala 1.0 nessa cena
+	escala_original = get_window().content_scale_factor
+	get_window().content_scale_factor = 1.0
+
+	anim_bonfire.play("bonfire")
+	anim_characters.play("default")
+	noise.frequency = 0.1 # Velocidade da tremulação da fogueira
+	
+	# Garante que o antigo menu de escolhas fique oculto caso ainda exista na cena
+	var opcoes_final = get_node_or_null("Botoes/OpcoesFinal")
+	if opcoes_final:
+		opcoes_final.visible = false
+	
+	show_buttons(true)
+	
+	fade_rect.color.a = 1.0 # Tela preta
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE # Impede o fade de bloquear cliques
+	
+	# Guarda o volume definido no Inspector e inicia o som bem baixo
+	#var volume_alvo: float = 0.0
+	#if som_ambiente:
+		#volume_alvo = som_ambiente.volume_db
+		#som_ambiente.volume_db = -40.0
+	
+	camera.position = Vector2(0, -300) # Câmera do jogo começa mostrando o céu aqui
+	camera.zoom = Vector2(1, 1) # Câmera mais "aberta" no inicio
+	
+	botoes.modulate.a = 0.0
+	
+	var tween = create_tween()
+	
+	tween.tween_property(fade_rect, "color:a", 0.0, 3.0) #tela preta começa a sumir
+	
+	#if som_ambiente:
+		#tween.parallel().tween_property(som_ambiente, "volume_db", volume_alvo, 3.0)
+		
+	# Inicia o movimento para baixo da câmera
+	tween.tween_property(camera, "position", Vector2(0, 100), 3.5)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+		
+	# Muda o zoom de 1 para 1.5 (câmera mais fechada nos personagens)
+	tween.parallel().tween_property(camera, "zoom", Vector2(1.5, 1.5), 3.5)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN_OUT)
+		
+	#botões aparecem
+	tween.finished.connect(show_buttons.bind(true, true))
+
+
+func _process(_delta: float) -> void:
+	# Verifica se está acontecendo um dialogo; se não, volta a mostrar os botões na tela.
+	if em_conversas and not dialogue_manager.is_dialogue_active:
+		em_conversas = false
+		show_buttons(true)
+		
+	time_passed += _delta * 60.0
+	# Variação na luz da fogueira
+	luz.energy = base_energy + (noise.get_noise_1d(time_passed) * 0.2)
+
+
+func _input(event: InputEvent) -> void:
+	# Bloqueia inputs durante a transição inicial, diálogos ou saída da cena
+	if not intro_concluida or dialogue_manager.is_dialogue_active or transicionando:
+		return
+
+	# Verifica se o evento é uma tecla do teclado sendo pressionada (sem repetição ao segurar)
+	if event is InputEventKey and event.pressed and not event.echo:
+		# A chama o P1 (Kai)
+		if event.keycode == KEY_A or event.physical_keycode == KEY_A:
+			get_viewport().set_input_as_handled()
+			inicializar_conversas("Kai")
+			
+		# S chama o P2 (bram)
+		elif event.keycode == KEY_S or event.physical_keycode == KEY_S:
+			get_viewport().set_input_as_handled()
+			inicializar_conversas("bram")
+			
+		# D chama o P3 (Astra)
+		elif event.keycode == KEY_D or event.physical_keycode == KEY_D:
+			get_viewport().set_input_as_handled()
+			inicializar_conversas("Astra")
+			
+		# encerra a cena se clicar ENTER
+		elif event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
+			get_viewport().set_input_as_handled()
+			encerrar_fogueira()
+
+
+#colocar dialogos nessa função
+func inicializar_conversas(id_personagem: String) -> void:
+	# Evita contar o mesmo personagem mais de uma vez na lista de personagens conversados
+	if id_personagem in ["Kai", "bram", "Astra"] and not id_personagem in personagens_conversados:
+		personagens_conversados.append(id_personagem)
+		
+	em_conversas = true
+	# Esconde os botoes enquanto um dialogo acontece
+	show_buttons(false)
+	
+	var falas: Array = []
+	
+	if id_personagem == "Kai":
+		falas = [
+			{"nome": "Kai", "texto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin euismod vel magna ac imperdiet. Curabitur sit amet arcu at felis imperdiet egestas. In eget ultricies dui. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec tempor dignissim sapien, nec lobortis leo suscipit id. Donec lacinia, tellus et porttitor interdum, justo ipsum efficitur urna, at aliquet leo arcu vel mauris. Donec tristique commodo nibh luctus tempus. Aenean fermentum, magna nec vestibulum malesuada, augue leo elementum mauris, at cursus diam urna eget metus. Cras et elit ipsum. Proin maximus ipsum libero, molestie vulputate massa mollis vel. Nunc in est massa. Maecenas justo quam, consectetur non mollis ut, finibus quis est. Maecenas cursus sem ut dictum commodo. Nulla sed neque laoreet arcu auctor condimentum eu rutrum dui. Vestibulum maximus ut ex et feugiat. "}
+		]
+	elif id_personagem == "bram":
+		falas = [
+			{"nome": "bram", "texto": "Quisque ultricies accumsan arcu a scelerisque. Quisque eleifend dapibus pellentesque. Mauris ut purus vehicula, commodo mauris eget, mattis risus. Phasellus elit lectus, faucibus nec dignissim at, sodales non nisl. Nam feugiat neque a semper mattis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus facilisis elit vitae ex accumsan, vitae scelerisque tellus viverra. Suspendisse posuere orci a sodales imperdiet. Phasellus vel semper leo, quis pharetra nibh. Etiam bibendum justo ipsum, eu lacinia metus dictum et. Donec at nibh nisl. Ut euismod nulla vel libero cursus, quis posuere ligula maximus. "}
+		]
+	elif id_personagem == "Astra":
+		falas = [
+			{"nome": "Astra", "texto": "Suspendisse efficitur risus vel ex mollis, quis dapibus metus cursus. Fusce vitae mauris congue, mattis ante sed, pretium turpis. Donec molestie ultrices tortor aliquet mollis. Aliquam convallis sapien eget auctor condimentum. Duis tempor pellentesque mi quis posuere. Donec ultricies lacus ultrices convallis iaculis. Donec arcu nunc, vestibulum quis suscipit non, commodo vitae erat. "}
+		]
+
+	#chama a função de iniciar o dialogo em dialogue_manager.gd
+	dialogue_manager.start_dialogue(falas)
+
+
+#quando o dialogo está acontecendo, os botoes desaparecem. A função abaixo os torna visíveis novamente.
+func show_buttons(estado: bool = true, com_fade: bool = false) -> void:
+	if com_fade:
+		# Libera os botões assim que a transição inicial termina
+		intro_concluida = true
+		# Cria um novo tween apenas para os botões
+		var tween_botoes = create_tween()
+		
+		# Faz os botões surgirem suavemente (fade in) em 1 segundo
+		tween_botoes.tween_property(botoes, "modulate:a", 1.0, 1.0)
+
+	if input_p1: 
+		input_p1.visible = estado
+	if input_p2: 
+		input_p2.visible = estado
+	if input_p3: 
+		input_p3.visible = estado
+	if encerrar_cena:
+		encerrar_cena.visible = estado
+
+
+func encerrar_fogueira() -> void:
+	if personagens_conversados.is_empty():
+		Global.final_id = 1
+	elif personagens_conversados.size() < 3:
+		Global.final_id = 2
+	else:
+		Global.final_id = 3
+		
+	Global.fogueira_concluida = true
+	transicionar_para_cena("res://scenes/finais/final_%d.tscn" % Global.final_id)
+
+
+func transicionar_para_cena(caminho_cena: String) -> void:
+	if caminho_cena == "":
+		return
+		
+	transicionando = true
+	show_buttons(false)
+	await SceneTransition.change_to_file(caminho_cena)
+
+
+func _exit_tree() -> void:
+	# Restaura a escala original do projeto ao sair para as cenas de final
+	get_window().content_scale_factor = escala_original

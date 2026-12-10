@@ -23,6 +23,13 @@
 [ext_resource type="Texture2D" uid="uid://b10lf2723ldkf" path="res://scenes/CenaFogueira/background/Tiles/Campfire sheet.png" id="16_6o8vk"]
 [ext_resource type="Texture2D" uid="uid://b7g0pqgcnbmnw" path="res://scenes/CenaFogueira/characters/male_hero_template-idle.png" id="23_p1eju"]
 [ext_resource type="AudioStream" uid="uid://gq6uy4ivcjkj" path="res://scenes/CenaFogueira/Audio/bbc_moorland--_nhu0510424.mp3" id="24_6o8vk"]
+<<<<<<< Updated upstream
+=======
+[ext_resource type="Texture2D" uid="uid://bbl7jyqxvssfc" path="res://assets/companions/world/Astra/Idle.png" id="idle_Astra"]
+[ext_resource type="Texture2D" uid="uid://cwdrtxkdi1if7" path="res://assets/companions/world/Kai/Idle.png" id="idle_Kai"]
+[ext_resource type="Texture2D" uid="uid://dl75i5wkh6xg6" path="res://assets/companions/world/bram/Idle.png" id="idle_bram"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/lab_options_panel.tscn" id="25_options_panel"]
+>>>>>>> Stashed changes
 
 [sub_resource type="Environment" id="Environment_3sytw"]
 glow_enabled = true
@@ -1577,6 +1584,81 @@ gradient = SubResource("Gradient_p1eju")
 fill_from = Vector2(0.039130434, 0.4695652)
 fill_to = Vector2(1, 0.5173913)
 
+<<<<<<< Updated upstream
+=======
+[sub_resource type="AtlasTexture" id="Atlas_bram_0"]
+atlas = ExtResource("idle_bram")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_bram_1"]
+atlas = ExtResource("idle_bram")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_bram_2"]
+atlas = ExtResource("idle_bram")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_bram_3"]
+atlas = ExtResource("idle_bram")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="Frames_bram"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_bram_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bram_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bram_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_bram_3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_0"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_1"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_2"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Atlas_Astra_3"]
+atlas = ExtResource("idle_Astra")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="Frames_Astra"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_Astra_3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+>>>>>>> Stashed changes
 [node name="Fogueira" type="Node2D" unique_id=1613490273]
 script = ExtResource("1_b8aap")
 
@@ -1782,6 +1864,8 @@ icon_alignment = 2
 
 [node name="DialogueManager" parent="." unique_id=427966373 instance=ExtResource("6_b8aap")]
 
+[node name="LabOptionsPanel" parent="." instance=ExtResource("25_options_panel")]
+
 [node name="SceneManager" type="Node" parent="." unique_id=467625782]
 
 [node name="LuzFogueira1" type="PointLight2D" parent="." unique_id=131721809]
@@ -1828,8 +1912,13 @@ light_mask = 3
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_p1eju")
 position = Vector2(493.00006, 534)
+<<<<<<< Updated upstream
 scale = Vector2(2.1601563, 2.1601563)
 sprite_frames = SubResource("SpriteFrames_05jeh")
+=======
+scale = Vector2(3, 3)
+sprite_frames = SubResource("Frames_bram")
+>>>>>>> Stashed changes
 autoplay = "default"
 frame_progress = 0.62588423
 

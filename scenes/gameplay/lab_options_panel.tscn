@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://caw430wj0omdp"]
+
+[ext_resource type="Script" uid="uid://cp3xgfxgp6sye" path="res://scripts/gameplay/lab_options_panel.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bipt8uq8xpm8i" path="res://assets/UI/options.png" id="2_options"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 39
+font_color = Color(1, 1, 0.38039216, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_message"]
+font_size = 28
+
+[node name="LabOptionsPanel" type="CanvasLayer" unique_id=469210160]
+process_mode = 3
+layer = 10
+script = ExtResource("1_script")
+
+[node name="DialogueBox" type="Control" parent="." unique_id=1603216395]
+visible = false
+custom_minimum_size = Vector2(0, 380)
+custom_maximum_size = Vector2(800, -1)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="OptionsBackground" type="TextureRect" parent="DialogueBox" unique_id=673987033]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_options")
+
+[node name="NameText" type="Label" parent="DialogueBox" unique_id=1235282671]
+visible = false
+layout_mode = 0
+offset_left = 124.0
+offset_top = 28.0
+offset_right = 408.0
+offset_bottom = 72.0
+text = "Computador"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="MessageText" type="Label" parent="DialogueBox" unique_id=646745516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 57.0
+offset_top = 69.0
+offset_right = -43.0
+offset_bottom = -164.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Selecione uma opcao para continuar"
+label_settings = SubResource("LabelSettings_message")
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+max_lines_visible = 5
+
+[node name="ContactsBox" type="VBoxContainer" parent="DialogueBox" unique_id=2002679758]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 161.0
+offset_right = 744.0
+offset_bottom = 281.0
+
+[node name="ComputerNavigation" type="VBoxContainer" parent="DialogueBox" unique_id=2092764549]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 161.0
+offset_right = 744.0
+offset_bottom = 281.0
+
+[node name="QuestButton" type="Button" parent="DialogueBox/ComputerNavigation" unique_id=67808679]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "checar email"
+
+[node name="ContactsButton" type="Button" parent="DialogueBox/ComputerNavigation" unique_id=623539707]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Contatos"
+
+[node name="ComputerBackButton" type="Button" parent="DialogueBox" unique_id=1081356257]
+visible = false
+layout_mode = 0
+offset_left = 65.0
+offset_top = 258.0
+offset_right = 315.0
+offset_bottom = 303.0
+text = "Voltar ao computador"
+
+[node name="CloseButton" type="Button" parent="DialogueBox" unique_id=1849080301]
+layout_mode = 0
+offset_left = 564.0
+offset_top = 257.0
+offset_right = 744.0
+offset_bottom = 302.0
+text = "Fechar (Esc)"

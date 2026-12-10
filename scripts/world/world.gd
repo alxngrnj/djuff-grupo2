@@ -4,8 +4,39 @@ extends Node2D
 const CHARACTER_MENU_PATH := "res://scenes/character_menu/character_menu.tscn"
 const CAMPFIRE_SCENE_PATH := "res://scenes/CenaFogueira/Fogueira.tscn"
 
+<<<<<<< Updated upstream
 var _menu_open: bool = false
 var _transitioning_to_campfire := false
+=======
+## Quantos pixels a personagem precisa andar após derrotar o último inimigo
+## para disparar a cutscene rumo a fogueira.
+@export var distancia_para_cutscene: float = 420.0
+
+var _menu_open: bool = false
+var _transitioning_to_campfire := false
+var _enemy_queue: Array = []
+var _next_enemy_index: int = 1
+
+var _todos_inimigos_derrotados: bool = false
+var _distancia_percorrida: float = 0.0
+var _ultima_pos_player: Vector2 = Vector2.ZERO
+
+var camera: Camera2D
+var friends: Array[CharacterBody2D] = []
+var friend_names: Array[String] = ["Kai", "Astra", "bram"]
+var friend_sprite_folders: Array[String] = ["1", "3", "11"]
+var friend_offsets: Array[Vector2] = [
+	Vector2(-28, 18),
+	Vector2(28, 18),
+	Vector2(0, 38)
+]
+
+var friend_following: Array[bool] = [false, false, false]
+
+@export var follow_start_distance: float = 55.0
+@export var follow_stop_distance: float = 18.0
+@onready var player: CharacterBody2D = $player
+>>>>>>> Stashed changes
 
 
 func _unhandled_input(event: InputEvent) -> void:

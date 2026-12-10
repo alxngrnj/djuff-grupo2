@@ -4,6 +4,7 @@ extends Node
 @onready var anim_characters = $Characters/SpriteTemp1
 
 @onready var dialogue_manager = $DialogueManager
+@onready var options_panel: LabOptionsPanel = $LabOptionsPanel
 @onready var encerrar_cena: Label = $Botoes/EncerrarCena
 
 @onready var botoes = $Botoes
@@ -31,6 +32,14 @@ var noise = FastNoiseLite.new()
 var time_passed: float = 0.0
 
 var final_id: int = 1
+<<<<<<< Updated upstream
+=======
+var final_choice_container: VBoxContainer
+var vertice_choice_button: Button
+var aurora_choice_button: Button
+var conversar_mais_button: Button
+var confirmando_entrega_vertice: bool = false
+>>>>>>> Stashed changes
 
 
 func _ready() -> void:
@@ -48,6 +57,10 @@ func _ready() -> void:
 		opcoes_final.visible = false
 	
 	show_buttons(true)
+<<<<<<< Updated upstream
+=======
+	_configure_final_choice_buttons()
+>>>>>>> Stashed changes
 	
 	fade_rect.color.a = 1.0 # Tela preta
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE # Impede o fade de bloquear cliques
@@ -96,8 +109,13 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+<<<<<<< Updated upstream
 	# Bloqueia inputs durante a transição inicial, diálogos ou saída da cena
 	if not intro_concluida or dialogue_manager.is_dialogue_active or transicionando:
+=======
+	# Bloqueia inputs durante a transicao inicial, dialogos ou saída da cena
+	if not intro_concluida or aguardando_conversa_grupo or dialogue_manager.is_dialogue_active or dialogue_manager.is_interaction_active or options_panel.dialogue_box.visible or transicionando:
+>>>>>>> Stashed changes
 		return
 
 	# Verifica se o evento é uma tecla do teclado sendo pressionada
@@ -119,7 +137,73 @@ func _unhandled_input(event: InputEvent) -> void:
 			encerrar_fogueira()
 
 
+<<<<<<< Updated upstream
 #colocar dialogos nessa função
+=======
+func _show_campfire_prompt() -> void:
+	var prompt_layer := CanvasLayer.new()
+	prompt_layer.layer = 2
+	add_child(prompt_layer)
+
+	var prompt_root := Control.new()
+	prompt_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	prompt_layer.add_child(prompt_root)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	prompt_root.add_child(center)
+
+	var prompt := Label.new()
+	prompt.text = "Aperte [ENTER] para entregar o Nucleo, ou converse com seus amigos antes!"
+	prompt.custom_minimum_size = Vector2(1000, 60)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prompt.add_theme_font_size_override("font_size", 28)
+	prompt.modulate.a = 0.0
+	center.add_child(prompt)
+
+	var prompt_tween := create_tween()
+	prompt_tween.tween_property(prompt, "modulate:a", 1.0, 0.25)
+	prompt_tween.tween_interval(1.5)
+	prompt_tween.tween_property(prompt, "modulate:a", 0.0, 0.25)
+	prompt_tween.finished.connect(_on_campfire_prompt_finished.bind(prompt_layer))
+
+
+func _on_campfire_prompt_finished(prompt_layer: CanvasLayer) -> void:
+	prompt_layer.queue_free()
+	show_buttons(true, true)
+
+
+func _configure_final_choice_buttons() -> void:
+	final_choice_container = options_panel.computer_navigation
+	final_choice_container.hide()
+
+	vertice_choice_button = options_panel.quest_button
+	vertice_choice_button.text = "Entregar a Vertice"
+	vertice_choice_button.pressed.connect(_choose_final.bind(1))
+
+	aurora_choice_button = options_panel.contacts_button
+	aurora_choice_button.text = "Entregar a Aurora"
+	aurora_choice_button.pressed.connect(_on_secondary_final_choice)
+
+	conversar_mais_button = options_panel.computer_back_button
+	conversar_mais_button.reparent(final_choice_container)
+	conversar_mais_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	conversar_mais_button.text = "Conversar mais"
+	conversar_mais_button.pressed.connect(_continue_talking)
+
+
+func _iniciar_conversa_com_todos_apos_pausa() -> void:
+	await get_tree().create_timer(1.0, false).timeout
+	if transicionando or not aguardando_conversa_grupo:
+		return
+
+	aguardando_conversa_grupo = false
+	inicializar_conversa_com_todos()
+
+
+>>>>>>> Stashed changes
 func inicializar_conversas(id_personagem: String) -> void:
 	# Evita contar o mesmo personagem mais de uma vez na lista de personagens conversados
 	if id_personagem in ["Kai", "Sebastiao", "Sera"] and not id_personagem in personagens_conversados:
@@ -171,12 +255,79 @@ func show_buttons(estado: bool = true, com_fade: bool = false) -> void:
 
 func encerrar_fogueira() -> void:
 	if personagens_conversados.is_empty():
+<<<<<<< Updated upstream
 		Global.final_id = 1
+=======
+		_show_vertice_confirmation()
+>>>>>>> Stashed changes
 	elif personagens_conversados.size() < 3:
 		Global.final_id = 2
 	else:
+<<<<<<< Updated upstream
 		Global.final_id = 3
 		
+=======
+		_load_final(3)
+
+
+func _show_vertice_confirmation() -> void:
+	show_buttons(false)
+	confirmando_entrega_vertice = true
+	options_panel.contacts_box.hide()
+	options_panel.close_button.hide()
+	options_panel.computer_back_button.hide()
+	options_panel.open_options("Nucleo de Ancoragem", "Entregar o nucleo ao Vertice?")
+	vertice_choice_button.text = "SIM"
+	aurora_choice_button.text = "CONVERSAR MAIS"
+	conversar_mais_button.hide()
+	final_choice_container.show()
+	vertice_choice_button.grab_focus()
+
+
+func _show_final_choice() -> void:
+	show_buttons(false)
+	confirmando_entrega_vertice = false
+	options_panel.contacts_box.hide()
+	options_panel.close_button.hide()
+	options_panel.open_options("Nucleo de Ancoragem", "Para quem voce vai entregar o Nucleo?")
+	vertice_choice_button.text = "Entregar a Vertice"
+	aurora_choice_button.text = "Entregar a Aurora"
+	conversar_mais_button.text = "Conversar mais"
+	conversar_mais_button.show()
+	final_choice_container.show()
+	vertice_choice_button.grab_focus()
+
+
+func _on_secondary_final_choice() -> void:
+	if confirmando_entrega_vertice:
+		_continue_talking()
+	else:
+		_choose_final(2)
+
+
+func _choose_final(ending_id: int) -> void:
+	if not options_panel.dialogue_box.visible or ending_id not in [1, 2]:
+		return
+
+	confirmando_entrega_vertice = false
+	final_choice_container.hide()
+	options_panel.close_options()
+	_load_final(ending_id)
+
+
+func _continue_talking() -> void:
+	if not options_panel.dialogue_box.visible:
+		return
+
+	confirmando_entrega_vertice = false
+	final_choice_container.hide()
+	options_panel.close_options()
+	show_buttons(true)
+
+
+func _load_final(ending_id: int) -> void:
+	Global.final_id = ending_id
+>>>>>>> Stashed changes
 	Global.fogueira_concluida = true
 	transicionar_para_cena("res://scenes/finais/final_%d.tscn" % Global.final_id)
 
