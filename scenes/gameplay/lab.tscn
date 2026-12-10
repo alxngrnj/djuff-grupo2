@@ -399,20 +399,16 @@ position_smoothing_enabled = true
 [node name="AudioPC" type="AudioStreamPlayer" parent="Audio" unique_id=776421176]
 stream = ExtResource("10_g3cec")
 volume_db = -5.0
-bus = &"SFX"
 
 [node name="AudioPorta" type="AudioStreamPlayer" parent="Audio" unique_id=1714046535]
 stream = ExtResource("11_62d25")
-bus = &"SFX"
 
 [node name="AudioConfirmar" type="AudioStreamPlayer" parent="Audio" unique_id=430728645]
 stream = ExtResource("12_pyuby")
 volume_db = -5.0
-bus = &"SFX"
 
 [node name="AudioVoltar" type="AudioStreamPlayer" parent="Audio" unique_id=854265121]
 stream = ExtResource("13_p6i63")
 volume_db = -5.0
-bus = &"SFX"
 
 [node name="LabOptionsPanel" parent="." unique_id=337096657 instance=ExtResource("5_options_panel")]

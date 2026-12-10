@@ -32,6 +32,10 @@ const LINES := [
 
 
 func _ready() -> void:
+	MusicPlayer.stop_music()
+	MusicPlayer.stream = preload("res://assets/audio/lab.ogg")
+	MusicPlayer.start_music()
+	
 	dialogue_manager.start_dialogue(LINES)
 	await dialogue_manager.dialogue_finished
 	await SceneTransition.change_to_file(LAB_SCENE)

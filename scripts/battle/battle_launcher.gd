@@ -39,6 +39,9 @@ func start_battle(encounter: BattleEncounter) -> String:
 		PlayerData.reset_after_defeat()
 		SceneTransition.change_to_file(Global.SCENE_MAIN_MENU)
 	elif world != null and is_instance_valid(world):
+		MusicPlayer.stop_music()
+		MusicPlayer.stream = preload("res://assets/audio/exploração.ogg")
+		MusicPlayer.start_music()
 		world.process_mode = Node.PROCESS_MODE_INHERIT
 
 	battle_ended.emit(result)

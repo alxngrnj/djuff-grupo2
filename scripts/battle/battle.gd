@@ -170,6 +170,12 @@ func _ready() -> void:
 	_spawn_enemies()
 	_refresh_hud()
 	_run_battle()
+	MusicPlayer.stop_music()
+	if encounter.enemy_ids == ["monstro_02", "monstro_03"]:
+		MusicPlayer.stream = preload("res://assets/audio/boss.ogg")
+	else:
+		MusicPlayer.stream = preload("res://assets/audio/fight.ogg")
+	MusicPlayer.start_music()
 
 
 func _exit_tree() -> void:

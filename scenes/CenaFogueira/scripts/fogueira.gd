@@ -42,6 +42,10 @@ var confirmando_entrega_vertice: bool = false
 
 
 func _ready() -> void:
+	MusicPlayer.stop_music()
+	MusicPlayer.stream = preload("res://assets/audio/fogueira.ogg")
+	MusicPlayer.start_music()
+	
 	# Escala 1.0 nessa cena
 	escala_original = get_window().content_scale_factor
 	get_window().content_scale_factor = 1.0

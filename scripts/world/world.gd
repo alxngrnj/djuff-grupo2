@@ -57,6 +57,10 @@ func _open_menu() -> void:
 
 
 func _ready() -> void:
+	MusicPlayer.stop_music()
+	MusicPlayer.stream = preload("res://assets/audio/exploração.ogg")
+	MusicPlayer.start_music()
+	
 	# Inimigos em ordem (1, 2, 3 = ordem em que aparecem na lista de nós da cena).
 	# Só o primeiro fica ativo; cada vitória libera o próximo.
 	_enemy_queue = get_tree().get_nodes_in_group("overworld_enemy")
