@@ -71,7 +71,7 @@ func _process(_delta: float) -> void:
 			closest_name = object_name
 
 	if closest_distance <= 100.0:
-		prompt.text = "Pressione E ou Espaco para interagir: " + interactables[closest_name].label
+		prompt.text = ("Pressione E ou Espaco para interagir: " + interactables[closest_name].label).to_upper()
 		prompt.visible = true
 	else:
 		prompt.visible = false
@@ -266,7 +266,7 @@ func _show_quest_email() -> void:
 	content.add_child(_email_label("Anexo: descricao_do_alvo.pdf", 16, Color(0.42, 0.88, 0.93)))
 
 	var continue_button := Button.new()
-	continue_button.text = "Continuar"
+	continue_button.text = "Continuar".to_upper()
 	continue_button.custom_minimum_size = Vector2(180, 48)
 	continue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	continue_button.pressed.connect(func() -> void:
@@ -277,7 +277,7 @@ func _show_quest_email() -> void:
 
 func _email_label(text: String, font_size: int, color: Color = Color.WHITE) -> Label:
 	var label := Label.new()
-	label.text = text
+	label.text = text.to_upper()
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
@@ -307,7 +307,7 @@ func _show_contacts() -> void:
 		child.queue_free()
 	for contact in ["Kai", "Bram", "Astra"]:
 		var button := Button.new()
-		button.text = contact
+		button.text = contact.to_upper()
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.disabled = contact in friends_called
 		button.pressed.connect(_invite_friend.bind(contact))

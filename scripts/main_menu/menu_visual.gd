@@ -84,6 +84,7 @@ func _setup_title_sparks() -> void:
 	particle_material.emission_box_extents = Vector3(6, title_2.size.y / 2.0, 0)
 	sparks.process_material = particle_material
 	sparks.lifetime = 2.6
+	sparks.amount *= 2
 	sparks.position = Vector2(title_2.size.x, title_2.size.y / 2.0)
 	var particle_reach := particle_material.initial_velocity_max * sparks.lifetime
 	particle_reach += particle_material.gravity.length() * sparks.lifetime * sparks.lifetime / 2.0

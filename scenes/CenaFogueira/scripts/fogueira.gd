@@ -5,7 +5,6 @@ extends Node
 
 @onready var dialogue_manager = $DialogueManager
 @onready var options_panel: LabOptionsPanel = $LabOptionsPanel
-@onready var encerrar_cena: Label = $Botoes/EncerrarCena
 
 @onready var botoes = $Botoes
 @onready var input_p1: Sprite2D = $Botoes/P1/SpriteInputP1
@@ -125,11 +124,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		# A chama o P1
 		if event.keycode == KEY_A:
-			inicializar_conversas("Kai")
+			inicializar_conversas("Bram")
 			
 		# S chama o P2
 		elif event.keycode == KEY_S:
-			inicializar_conversas("Bram")
+			inicializar_conversas("Kai")
 			
 		# D chama o P3
 		elif event.keycode == KEY_D:
@@ -155,7 +154,7 @@ func _show_campfire_prompt() -> void:
 	prompt_root.add_child(center)
 
 	var prompt := Label.new()
-	prompt.text = "Aperte [ENTER] para entregar o Nucleo, ou converse com seus amigos antes!"
+	prompt.text = "Aperte [ENTER] para entregar o Nucleo, ou converse com seus amigos antes!".to_upper()
 	prompt.custom_minimum_size = Vector2(1000, 60)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -181,17 +180,17 @@ func _configure_final_choice_buttons() -> void:
 	final_choice_container.hide()
 
 	vertice_choice_button = options_panel.quest_button
-	vertice_choice_button.text = "Entregar a Vertice"
+	vertice_choice_button.text = "Entregar a Vertice".to_upper()
 	vertice_choice_button.pressed.connect(_choose_final.bind(1))
 
 	aurora_choice_button = options_panel.contacts_button
-	aurora_choice_button.text = "Entregar a Aurora"
+	aurora_choice_button.text = "Entregar a Aurora".to_upper()
 	aurora_choice_button.pressed.connect(_on_secondary_final_choice)
 
 	conversar_mais_button = options_panel.computer_back_button
 	conversar_mais_button.reparent(final_choice_container)
 	conversar_mais_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	conversar_mais_button.text = "Conversar mais"
+	conversar_mais_button.text = "Conversar mais".to_upper()
 	conversar_mais_button.pressed.connect(_continue_talking)
 
 
@@ -327,8 +326,6 @@ func show_buttons(estado: bool = true, com_fade: bool = false) -> void:
 		input_p2.visible = estado
 	if input_p3: 
 		input_p3.visible = estado
-	if encerrar_cena:
-		encerrar_cena.visible = estado
 
 
 func encerrar_fogueira() -> void:
@@ -360,9 +357,9 @@ func _show_final_choice() -> void:
 	options_panel.contacts_box.hide()
 	options_panel.close_button.hide()
 	options_panel.open_options("Nucleo de Ancoragem", "Para quem voce vai entregar o Nucleo?")
-	vertice_choice_button.text = "Entregar a Vertice"
-	aurora_choice_button.text = "Entregar a Aurora"
-	conversar_mais_button.text = "Conversar mais"
+	vertice_choice_button.text = "Entregar a Vertice".to_upper()
+	aurora_choice_button.text = "Entregar a Aurora".to_upper()
+	conversar_mais_button.text = "Conversar mais".to_upper()
 	conversar_mais_button.show()
 	final_choice_container.show()
 	vertice_choice_button.grab_focus()

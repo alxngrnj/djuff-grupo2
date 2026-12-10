@@ -41,8 +41,8 @@ func show_interaction(title: String, message: String) -> void:
 	current_line_index = 0
 	is_dialogue_active = false
 	is_interaction_active = true
-	name_text.text = title
-	dialogue_text.text = message
+	name_text.text = title.to_upper()
+	dialogue_text.text = message.to_upper()
 	dialogue_text.lines_skipped = 0
 	dialogue_box.visible = true
 	get_tree().paused = true
@@ -51,8 +51,8 @@ func show_interaction(title: String, message: String) -> void:
 func update_interaction(title: String, message: String) -> void:
 	if not is_interaction_active:
 		return
-	name_text.text = title
-	dialogue_text.text = message
+	name_text.text = title.to_upper()
+	dialogue_text.text = message.to_upper()
 	dialogue_text.lines_skipped = 0
 
 
@@ -111,9 +111,9 @@ func _atualizar_fala() -> void:
 	# Pega o dicionario com os dados da fala atual (nome e texto) baseado no índice
 	var fala_atual = dialogue_lines[current_line_index]
 	# Atualiza o Label do nome do personagem no jogo
-	name_text.text = fala_atual["nome"]
+	name_text.text = str(fala_atual["nome"]).to_upper()
 	# Atualiza o Label com o texto do dialogo
-	dialogue_text.text = fala_atual["texto"]
+	dialogue_text.text = str(fala_atual["texto"]).to_upper()
 	# Reseta para comecar a ler a nova fala
 	dialogue_text.lines_skipped = 0
 

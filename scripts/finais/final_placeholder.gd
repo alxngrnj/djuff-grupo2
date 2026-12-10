@@ -3,8 +3,12 @@ extends Control
 @export_range(1, 4, 1) var ending_id: int = 1
 
 const FADE_DURATION := 0.4
+const OUTRO_FADE_DURATION := 1.0
 const FIRST_LINE_ONLY_DURATION := 1.25
 const BOTH_LINES_DURATION := 2.5
+const MENU_LOGO_FONT = preload("res://assets/fonts/Cyberphont/Cyberphont 2.0.ttf")
+const MENU_LOGO_CYAN := Color("45f5e7")
+const MENU_LOGO_PINK := Color("ff397d")
 const ENDINGS := {
 	1: [
 		{
@@ -92,6 +96,10 @@ const ENDINGS := {
 @onready var first_label: Label = $CenterContainer/Content/First
 @onready var second_label: Label = $CenterContainer/Content/Second
 @onready var back_button := get_node_or_null("BackButton") as Button
+@onready var outro_logo := get_node_or_null("HBoxContainer") as HBoxContainer
+@onready var outro_title_1 := get_node_or_null("HBoxContainer/VBoxContainer/Title1") as Label
+@onready var outro_title_2 := get_node_or_null("HBoxContainer/VBoxContainer/Title2") as Label
+@onready var thank_you_label := get_node_or_null("ThankYou") as Label
 
 
 func _ready() -> void:
@@ -114,6 +122,12 @@ func _ready() -> void:
 	
 	if back_button != null:
 		back_button.hide()
+	if ending_id == 4:
+		if outro_logo == null or outro_title_1 == null or outro_title_2 == null or thank_you_label == null:
+			push_error("Final 3b requires outro title and thank-you labels.")
+			return
+		_configure_outro()
+
 	for line in ENDINGS[ending_id]:
 		if line is Dictionary:
 			narration_label.hide()
@@ -133,9 +147,43 @@ func _ready() -> void:
 		await SceneTransition.change_to_file("res://scenes/finais/final_3b.tscn")
 		return
 
+	if ending_id == 4:
+		await _show_outro()
+
 	if back_button != null:
 		back_button.show()
 		back_button.grab_focus()
+
+
+func _configure_outro() -> void:
+	for label: Label in [outro_title_1, outro_title_2]:
+		label.add_theme_font_override("font", MENU_LOGO_FONT)
+		label.add_theme_color_override("font_shadow_color", MENU_LOGO_PINK)
+		label.add_theme_constant_override("shadow_offset_x", 3)
+		label.add_theme_constant_override("shadow_offset_y", 2)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	outro_title_1.text = "crafting"
+	outro_title_1.add_theme_font_size_override("font_size", 50)
+	outro_title_1.add_theme_color_override("font_color", MENU_LOGO_CYAN)
+	outro_title_2.text = "ANARCHY"
+	outro_title_2.add_theme_font_size_override("font_size", 55)
+	outro_title_2.add_theme_color_override("font_color", Color("f2faff"))
+	outro_logo.z_index = 4
+	thank_you_label.z_index = 4
+
+
+func _show_outro() -> void:
+	var intro := create_tween().set_parallel(true)
+	outro_logo.modulate.a = 0.0
+	thank_you_label.modulate.a = 0.0
+	outro_logo.show()
+	thank_you_label.show()
+	intro.tween_property(outro_logo, "modulate:a", 1.0, OUTRO_FADE_DURATION)
+	intro.tween_property(thank_you_label, "modulate:a", 1.0, OUTRO_FADE_DURATION)
+	await intro.finished
+	await get_tree().create_timer(BOTH_LINES_DURATION).timeout
 
 
 func _show_timed_pair(lines: Dictionary) -> void:

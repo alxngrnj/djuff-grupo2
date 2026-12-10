@@ -17,15 +17,15 @@ func _ready() -> void:
 
 
 func open_options(title: String, message: String) -> void:
-	name_text.text = title
-	message_text.text = message
+	name_text.text = title.to_upper()
+	message_text.text = message.to_upper()
 	dialogue_box.visible = true
 	get_tree().paused = true
 
 
 func update_options(title: String, message: String) -> void:
-	name_text.text = title
-	message_text.text = message
+	name_text.text = title.to_upper()
+	message_text.text = message.to_upper()
 
 
 func close_options() -> void:

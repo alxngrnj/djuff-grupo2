@@ -1475,13 +1475,6 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="LabelSettings" id="LabelSettings_twkuq"]
-font_size = 22
-outline_size = 6
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b8aap"]
-
 [sub_resource type="Gradient" id="Gradient_nibba"]
 colors = PackedColorArray(0.9965741, 0.9584927, 0.74906427, 1, 0, 0, 0, 0)
 
@@ -1786,21 +1779,6 @@ centered = false
 
 [node name="Botoes" type="Node2D" parent="." unique_id=470153797]
 
-[node name="EncerrarCena" type="Label" parent="Botoes" unique_id=574221913]
-offset_left = 590.0
-offset_top = 261.0
-offset_right = 835.0001
-offset_bottom = 341.0
-scale = Vector2(0.5, 0.5)
-text = "ENCERRAR CONVERSA"
-label_settings = SubResource("LabelSettings_twkuq")
-horizontal_alignment = 1
-
-[node name="Sprite2D" type="Sprite2D" parent="Botoes/EncerrarCena" unique_id=654874833]
-position = Vector2(122, 55)
-scale = Vector2(0.671875, 0.671875)
-texture = SubResource("CompressedTexture2D_b8aap")
-
 [node name="P1" type="Node2D" parent="Botoes" unique_id=1496817901]
 
 [node name="SpriteInputP1" type="Sprite2D" parent="Botoes/P1" unique_id=1623446425]
@@ -1835,7 +1813,7 @@ offset_left = 310.0
 offset_top = 374.0
 offset_right = 603.0
 offset_bottom = 446.0
-text = "Entregar para o contratante"
+text = "ENTREGAR PARA O CONTRATANTE"
 icon = ExtResource("3_r6xa7")
 
 [node name="Opcao2" type="Button" parent="Botoes/OpcoesFinal" unique_id=1149010935]
@@ -1844,7 +1822,7 @@ offset_left = 677.0
 offset_top = 373.0
 offset_right = 961.0
 offset_bottom = 445.0
-text = "Entregar para o grupo rival"
+text = "ENTREGAR PARA O GRUPO RIVAL"
 icon = ExtResource("5_dw1ew")
 icon_alignment = 2
 
@@ -1972,4 +1950,3 @@ process_mode = 3
 stream = ExtResource("26_clu60")
 volume_db = -5.0
 autoplay = true
-bus = &"SFX"

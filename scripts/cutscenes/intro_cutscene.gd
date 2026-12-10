@@ -5,23 +5,23 @@ const FADE_DURATION := 0.4
 const FIRST_LINE_ONLY_DURATION := 1.25
 const BOTH_LINES_DURATION := 2.5
 const NARRATION := [
-	"por geracoes, a humanidade tem vivido atras de muros",
+	"POR GERACOES, A HUMANIDADE TEM VIVIDO ATRAS DE MUROS",
 	{
-		"first":"la fora, a natureza recuperou o mundo",
-		"second": "aqui dentro, a magia virou tecnologia",
+		"first":"LA FORA, A NATUREZA RECUPEROU O MUNDO",
+		"second": "AQUI DENTRO, A MAGIA VIROU TECNOLOGIA",
 	},
 	{
-		"first": "cada cidade se fechou em si mesma",
-		"second": "e poucos sabem o que existe alem da fronteira"
+		"first": "CADA CIDADE SE FECHOU EM SI MESMA",
+		"second": "E POUCOS SABEM O QUE EXISTE ALEM DA FRONTEIRA"
 	},
 	{
-		"first": "em prisma, o grupo vertice controla a infraestrutura",
-		"second": "uma resistencia armada surge, conhecida como aurora"
+		"first": "EM PRISMA, O GRUPO VERTICE CONTROLA A INFRAESTRUTURA",
+		"second": "UMA RESISTENCIA ARMADA SURGE, CONHECIDA COMO AURORA"
 	},
-	"a tensao nas ruas se tornou impossivel de ignorar",
+	"A TENSAO NAS RUAS SE TORNOU IMPOSSIVEL DE IGNORAR",
 	{
-		"first": "e o futuro de prisma vai ser decidido",
-		"second": "por alguem que nunca teve motivo pra sair"
+		"first": "E O FUTURO DE PRISMA VAI SER DECIDIDO",
+		"second": "POR ALGUEM QUE NUNCA TEVE MOTIVO PRA SAIR"
 	}
 ]
 

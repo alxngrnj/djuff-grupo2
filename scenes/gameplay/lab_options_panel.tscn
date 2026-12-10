@@ -47,7 +47,7 @@ offset_left = 124.0
 offset_top = 28.0
 offset_right = 408.0
 offset_bottom = 72.0
-text = "Computador"
+text = "COMPUTADOR"
 label_settings = SubResource("LabelSettings_title")
 
 [node name="MessageText" type="Label" parent="DialogueBox" unique_id=646745516]
@@ -61,7 +61,7 @@ offset_right = -43.0
 offset_bottom = -164.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Selecione uma opcao para continuar"
+text = "SELECIONE UMA OPCAO PARA CONTINUAR"
 label_settings = SubResource("LabelSettings_message")
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -85,12 +85,12 @@ offset_bottom = 281.0
 [node name="QuestButton" type="Button" parent="DialogueBox/ComputerNavigation" unique_id=67808679]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "checar email"
+text = "CHECAR EMAIL"
 
 [node name="ContactsButton" type="Button" parent="DialogueBox/ComputerNavigation" unique_id=623539707]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Contatos"
+text = "CONTATOS"
 
 [node name="ComputerBackButton" type="Button" parent="DialogueBox" unique_id=1081356257]
 visible = false
@@ -99,7 +99,7 @@ offset_left = 64.0
 offset_top = 258.0
 offset_right = 314.0
 offset_bottom = 303.0
-text = "Voltar ao computador"
+text = "VOLTAR AO COMPUTADOR"
 
 [node name="CloseButton" type="Button" parent="DialogueBox" unique_id=1849080301]
 layout_mode = 0
@@ -107,4 +107,4 @@ offset_left = 564.0
 offset_top = 257.0
 offset_right = 744.0
 offset_bottom = 302.0
-text = "Fechar (Esc)"
+text = "FECHAR (ESC)"

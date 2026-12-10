@@ -4,7 +4,7 @@ uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_l
 
 uniform float scanline_opacity : hint_range(0.0, 1.0) = 0.35;
 uniform float scanline_count : hint_range(50.0, 1000.0) = 240.0;
-uniform float aberration : hint_range(0.0, 0.02) = 0.003;
+uniform float aberration : hint_range(0.0, 0.02) = 0.002;
 uniform float brightness : hint_range(0.5, 2.0) = 1.15;
 
 void fragment() {

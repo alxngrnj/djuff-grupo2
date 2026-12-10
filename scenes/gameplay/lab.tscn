@@ -289,7 +289,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_t6rqj")
 region_enabled = true
 region_rect = Rect2(386.6046, 161.68971, 59.843933, 29.921951)
-metadata/interaction_label = "Computador"
+metadata/interaction_label = "COMPUTADOR"
 
 [node name="ComputerScreen" type="Sprite2D" parent="Interactables/Computer" unique_id=1869271476]
 position = Vector2(-7.1525574e-06, -22.555557)
@@ -313,7 +313,7 @@ offset_left = 252.0
 offset_top = 416.0
 offset_right = 412.0
 offset_bottom = 446.0
-text = "Computador"
+text = "COMPUTADOR"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
@@ -324,7 +324,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_t6rqj")
 region_enabled = true
 region_rect = Rect2(384, 64, 96, 31.995422)
-metadata/interaction_label = "Mesa de ingredientes"
+metadata/interaction_label = "MESA DE INGREDIENTES"
 
 [node name="IngredientsLabel" type="Label" parent="Interactables" unique_id=197942550]
 visible = false
@@ -332,7 +332,7 @@ offset_left = 710.0
 offset_top = 527.0
 offset_right = 876.0
 offset_bottom = 550.0
-text = "Mesa de ingredientes"
+text = "MESA DE INGREDIENTES"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
@@ -343,7 +343,7 @@ skew = -0.24783675
 texture = ExtResource("2_t6rqj")
 region_enabled = true
 region_rect = Rect2(611, 97, 26, 30)
-metadata/interaction_label = "Porta-retrato"
+metadata/interaction_label = "PORTA-RETRATO"
 
 [node name="PortraitLabel" type="Label" parent="Interactables" unique_id=1951241340]
 visible = false
@@ -351,7 +351,7 @@ offset_left = 42.0
 offset_top = 434.0
 offset_right = 202.0
 offset_bottom = 464.0
-text = "Porta-retrato"
+text = "PORTA-RETRATO"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
@@ -363,7 +363,7 @@ skew = -0.9424778
 texture = ExtResource("2_t6rqj")
 region_enabled = true
 region_rect = Rect2(195, 242, 42, 46)
-metadata/interaction_label = "Porta"
+metadata/interaction_label = "PORTA"
 
 [node name="DoorLabel" type="Label" parent="Interactables" unique_id=1379910448]
 visible = false
@@ -371,7 +371,7 @@ offset_left = 981.0
 offset_top = 549.0
 offset_right = 1141.0
 offset_bottom = 579.0
-text = "Porta"
+text = "PORTA"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 

@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://bmh7rnju5ttam" path="res://scenes/CenaFogueira/scripts/dialogue_manager.gd" id="1_s0r3w"]
 [ext_resource type="AudioStream" uid="uid://bbw4fqcvencx8" path="res://assets/sfx/bitcade_ui_select.wav" id="2_8gfpv"]
 [ext_resource type="Texture2D" uid="uid://bnp0qs10le3j1" path="res://assets/UI/dialog.png" id="2_dialog"]
-
-[ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="3_vt323"]
+[ext_resource type="FontFile" uid="uid://xxk7051cxa8n" path="res://assets/fonts/VT323-Regular.ttf" id="3_vt323"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3sytw"]
 font = ExtResource("3_vt323")
@@ -44,13 +43,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 58.0
+offset_left = 61.0
 offset_top = 177.0
-offset_right = -35.0
+offset_right = -37.0
 offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Dialogue Text"
+text = "DIALOGUE TEXT"
 label_settings = SubResource("LabelSettings_3sytw")
 autowrap_mode = 3
 clip_text = true
@@ -62,7 +61,7 @@ offset_left = 124.0
 offset_top = 28.0
 offset_right = 408.0
 offset_bottom = 72.0
-text = "Personagem"
+text = "PERSONAGEM"
 label_settings = SubResource("LabelSettings_nibba")
 
 [node name="AudioAvancar" type="AudioStreamPlayer" parent="." unique_id=977835042]
